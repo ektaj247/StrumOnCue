@@ -132,6 +132,33 @@ Decided by the user 2026-11-29 ("go with your recommendations"): RL moves to the
 
 **Check before building it: does the frozen scene run in MuJoCo Warp?** (2026-11-29, MuJoCo and MuJoCo Warp 3.8.1 as on CARC, laptop RTX 4060.) C, G, Em, Dm7, E7 and Fmaj7 held for 2 s from their calibrated pose, natively and in Warp at 2 ms and at the RL's 4 ms with implicitfast: all held with the same contacts in all three (Em's first finger rests on the fretboard inside its own fret, allowed by the fretboard rule). Speed: about 74,000 physics steps/s with 4096 copies on the laptop GPU.
 
+### First runs on the human-like setup: seeds 42, 1 and 2 (2026-11-30, commit `c4e1cc9`)
+
+The first runs on the setup above. Run names `v2-s42`, `v2-s1`, `v2-s2` in W&B project `strum-on-cue`; checkpoints `logs/rsl_rl/strum_fret/2026-11-30_11-21-18_v2-s<seed>/model_2999.pt`, copied to `/project2/seita_1951/jrajan/strum-runs/`.
+
+**What broke before it ran** (found on CPU before the first CARC job, mjlab 1.4.0, MuJoCo Warp 3.8.1; both fixed in `c4e1cc9`):
+
+1. *The policy could not reach 24 of the 26 chords.* The action mapped the coupled-distal tendon target onto 0 to 2.0, the range used for the palm-down hand. In the human-like grip 24 chords hold with a tendon command between 2.0 and 2.67, so even the calibrated command was clipped and the fingertips lifted 5 to 24 mm off the strings within 0.5 s. Self-check 1 failed for those 24 chords (Am and Dsus2 passed). Native MuJoCo at the RL's 4 ms step and implicitfast integrator held every chord tested, which ruled out the physics settings. Fix: `FretActionCfg.tendon_range` is now the tendon actuators' full control range, 0 to 3.1415. All 26 chords then held 100% of the time in self-check 1.
+2. *The batched evaluation crashed on its second batch.* A contact buffer was replaced by a new tensor inside `torch.inference_mode`, and the next batch's reset, outside it, could not write to it. Fix: the buffer is updated in place. Checked with a 66-change dev evaluation in four batches, the last one padded.
+
+**Smoke test** (CARC job 15124411, debug A40, 1024 environments, 20 iterations): self-check passed on the GPU, no NaN terminations, 1.22 s per iteration.
+
+**Training** (jobs 15131803, 15131805, 15131807; one V100 each, 4096 environments, 3000 iterations): 2 h 46 min, about 28,600 steps/s, 2.8 to 3.4 s per iteration. Self-check passed on the GPU in all three. No NaN terminations, no sensor overflow. The A40, A100 and L40S queues were full on 2026-11-30, so the runs used V100s; the GPU type changes speed, not the result.
+
+Training-time metrics at the end, seed 42 (with exploration noise): chord correct 55.6% of the time, chord changes held 28.7%, clean 3.4%, holds kept 14.0%, mean unwanted force 0.80 N, mean action noise 0.38. Over training, changes held rose from 0.13 at iteration 300 to 0.29 at 3000 and was still rising slowly; clean stayed between 0.02 and 0.05 throughout.
+
+**Development changes** (`rl_eval.py --split dev`, 66 changes never trained on, 256 rollouts each, no exploration noise):
+
+| Seed | CARC job | Held | Clean | Terminated early |
+|---|---|---:|---:|---:|
+| 42 | 15143800 | 0.443 | 0.082 | 0 |
+| 1 | 15143801 | 0.451 | 0.106 | 0 |
+| 2 | not yet scored (queue) | | | |
+
+**Reading.** The two seeds agree to within a point on held and three points on clean. Failures are mostly stray contact, not wrong notes. In the failing dev changes listed by seed 1's evaluation, each required finger was on its string and fret 87 to 100% of the judged second (mostly above 95%), with its pad 2 to 7 mm from the calibrated spot, well inside a fret. But unwanted contact was present 7 to 13% of that second, and a change counts as held only if the whole chord is correct with no unwanted contact for 95% of it. The low hold rate has the same cause. More training alone is unlikely to fix this: clean did not improve over the 3000 iterations.
+
+**Next** (proposed, not yet decided): record which shapes the unwanted contact involves (another string, the fretboard outside the finger's fret, or another finger), then make one change for the next run based on that, most likely a stronger unwanted-contact penalty. Decided on dev results only; the held-out split is untouched.
+
 ## Ideas from published work (to adopt at the table freeze; 2026-11-23)
 
 Listed with sources and reasons in [final_report.md, section 7.7](final_report.md#77-ideas-from-published-work-to-adopt-when-rl-training-resumes-documented-2026-11-23): finger-to-string assignment in the observation (two-stage RL piano curriculum in mjlab, Biomimetics 2026), a two-stage curriculum with a finger-speed limit (same), extra weight for multi-finger chords (same), an open-string clearance term (Synchronize Dual Hands, arXiv 2409.16629), look-ahead and tempo variation for songs (same). Not implemented here: each changes the reward or observation, and must go in before any held-out evaluation.
