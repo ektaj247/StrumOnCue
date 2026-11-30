@@ -1,0 +1,334 @@
+<mujoco model="strum_geometry_v0">
+  <compiler angle="radian" meshdir="../../../external/mjlab_hand/src/mjlab_hand/robot/shadow_hand/xmls/assets" autolimits="true" />
+  <option cone="elliptic" impratio="10" timestep="0.002" gravity="2.53901483 9.47573236 0" />
+  <default>
+    <default class="left_hand">
+      <mesh scale="0.001 0.001 0.001" />
+      <joint axis="1 0 0" damping="0.05" armature="0.0002" frictionloss="0.01" />
+      <position forcerange="-1 1" />
+      <default class="wrist">
+        <joint damping="0.5" />
+        <default class="wrist_y">
+          <joint axis="0 -1 0" range="-0.523599 0.174533" />
+          <position kp="10" ctrlrange="-0.523599 0.174533" forcerange="-10 10" />
+        </default>
+        <default class="wrist_x">
+          <joint range="-0.698132 0.488692" />
+          <position kp="8" ctrlrange="-0.698132 0.488692" forcerange="-5 5" />
+        </default>
+      </default>
+      <default class="thumb">
+        <default class="thbase">
+          <joint axis="0 0 1" range="-1.0472 1.0472" />
+          <position kp="0.4" ctrlrange="-1.0472 1.0472" forcerange="-3 3" />
+        </default>
+        <default class="thproximal">
+          <joint axis="-1 0 0" range="0 1.22173" />
+          <position ctrlrange="0 1.22173" forcerange="-2 2" />
+        </default>
+        <default class="thhub">
+          <joint axis="-1 0 0" range="-0.20944 0.20944" />
+          <position kp="0.5" ctrlrange="-0.20944 0.20944" />
+        </default>
+        <default class="thmiddle">
+          <joint axis="0 -1 0" range="-0.698132 0.698132" />
+          <position kp="1.5" ctrlrange="-0.698132 0.698132" />
+        </default>
+        <default class="thdistal">
+          <joint range="-0.261799 1.5708" />
+          <position ctrlrange="-0.261799 1.5708" />
+        </default>
+      </default>
+      <default class="metacarpal">
+        <joint axis="0.573576 0 0.819152" range="0 0.785398" />
+        <position ctrlrange="0 0.785398" />
+      </default>
+      <default class="knuckle">
+        <joint axis="0 -1 0" range="-0.349066 0.349066" />
+        <position ctrlrange="-0.349066 0.349066" />
+      </default>
+      <default class="proximal">
+        <joint range="-0.261799 1.5708" />
+        <position ctrlrange="-0.261799 1.5708" />
+      </default>
+      <default class="middle_distal">
+        <joint range="0 1.5708" />
+        <position kp="0.5" ctrlrange="0 3.1415" />
+      </default>
+      <default class="plastic">
+        <geom solimp="0.5 0.99 0.0001" solref="0.005 1" />
+        <default class="plastic_visual">
+          <geom type="mesh" material="black" contype="0" conaffinity="0" group="2" />
+        </default>
+        <default class="plastic_collision">
+          <geom group="3" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="black" specular="0.5" shininess="0.25" rgba="0.16355 0.16355 0.16355 1" />
+    <material name="gray" specular="0.0" shininess="0.25" rgba="0.80848 0.80848 0.80848 1" />
+    <material name="metallic" specular="0" shininess="0.25" rgba="0.9 0.9 0.9 1" />
+    <mesh class="left_hand" file="forearm_0.obj" />
+    <mesh class="left_hand" file="forearm_1.obj" />
+    <mesh class="left_hand" file="forearm_collision.obj" />
+    <mesh class="left_hand" file="wrist.obj" scale="-0.001 0.001 0.001" />
+    <mesh class="left_hand" file="palm.obj" scale="-0.001 0.001 0.001" />
+    <mesh class="left_hand" file="f_knuckle.obj" />
+    <mesh class="left_hand" file="f_proximal.obj" />
+    <mesh class="left_hand" file="f_middle.obj" />
+    <mesh class="left_hand" file="f_distal_pst.obj" />
+    <mesh class="left_hand" file="lf_metacarpal.obj" scale="-0.001 0.001 0.001" />
+    <mesh class="left_hand" file="th_proximal.obj" />
+    <mesh class="left_hand" file="th_middle.obj" />
+    <mesh class="left_hand" file="th_distal_pst.obj" />
+  </asset>
+  <worldbody>
+    <body name="lh_forearm" childclass="left_hand" quat="0.7864727121098132 -0.02109042417861956 -0.0539871595175394 -0.614899385039397" pos="0.057645802757827366 -0.08256240248046738 -0.19672465711724335">
+      <joint name="lh_slide" type="slide" pos="0 0 0" axis="0.237968266 0.969480398 -0.0589818778" range="-0.015 0.12" damping="20" armature=".05" /><joint name="lh_shift" type="slide" pos="0 0 0" axis="-0.96492595 0.242907881 0.0995674286" range="-0.03 0.03" damping="20" armature=".05" /><joint name="lh_lift" type="slide" pos="0 0 0" axis="0.110855833 0.0332192562 0.993281161" range="-0.03 0.03" damping="20" armature=".05" /><inertial mass="3" pos="0 0 0.09" diaginertia="0.0138 0.0138 0.00744" />
+      <geom class="plastic_visual" mesh="forearm_0" material="gray" name="lh_forearm_geom_0" />
+      <geom class="plastic_visual" mesh="forearm_1" name="lh_forearm_geom_1" />
+      <geom class="plastic_collision" type="mesh" mesh="forearm_collision" name="lh_forearm_geom_2" />
+      <geom class="plastic_collision" size="0.035 0.035 0.035" pos="0.01 0.0 0.181" quat="0.380188 0.924909 0 0" type="box" name="lh_forearm_geom_3" />
+      <body name="lh_wrist" pos="0.01 0 0.21301" quat="1 0 0 1">
+        <inertial mass="0.1" pos="0 0 0.029" quat="0.5 0.5 0.5 0.5" diaginertia="6.4e-05 4.38e-05 3.5e-05" />
+        <joint class="wrist_y" name="lh_WRJ2" />
+        <geom class="plastic_visual" mesh="wrist" material="metallic" name="lh_wrist_geom_0" />
+        <geom size="0.0135 0.015" quat="0.499998 0.5 0.5 -0.500002" type="cylinder" class="plastic_collision" name="lh_wrist_geom_1" />
+        <geom size="0.011 0.005" pos="0.026 0 0.034" quat="1 0 1 0" type="cylinder" class="plastic_collision" name="lh_wrist_geom_2" />
+        <geom size="0.011 0.005" pos="-0.031 0 0.034" quat="1 0 1 0" type="cylinder" class="plastic_collision" name="lh_wrist_geom_3" />
+        <geom size="0.0135 0.009 0.005" pos="0.021 0 0.011" quat="-0.923879 0 0.382684 0" type="box" class="plastic_collision" name="lh_wrist_geom_4" />
+        <geom size="0.0135 0.009 0.005" pos="-0.026 0 0.01" quat="-0.923879 0 -0.382684 0" type="box" class="plastic_collision" name="lh_wrist_geom_5" />
+        <body name="lh_palm" pos="0 0 0.034">
+          <inertial mass="0.3" pos="0 0 0.035" quat="1 0 0 1" diaginertia="0.0005287 0.0003581 0.000191" />
+          <joint class="wrist_x" name="lh_WRJ1" />
+          <geom class="plastic_visual" mesh="palm" name="lh_palm_geom_0" />
+          <geom size="0.031 0.0035 0.049" pos="-0.011 0.0085 0.038" type="box" class="plastic_collision" name="lh_palm_geom_1" />
+          <geom size="0.018 0.0085 0.049" pos="0.002 -0.0035 0.038" type="box" class="plastic_collision" name="lh_palm_geom_2" />
+          <geom size="0.013 0.0085 0.005" pos="-0.029 -0.0035 0.082" type="box" class="plastic_collision" name="lh_palm_geom_3" />
+          <geom size="0.013 0.007 0.009" pos="-0.0265 -0.001 0.07" quat="0.987241 0.0990545 0.0124467 -0.124052" type="box" class="plastic_collision" name="lh_palm_geom_4" />
+          <geom size="0.0105 0.0135 0.0112" pos="-0.0315 -0.0085 0.001" type="box" class="plastic_collision" name="lh_palm_geom_5" />
+          <geom size="0.011 0.0025 0.015" pos="-0.0125 -0.015 0.004" quat="-0.971338 0 0 -0.237703" type="box" class="plastic_collision" name="lh_palm_geom_6" />
+          <geom size="0.009 0.012 0.002" pos="-0.011 0 0.089" type="box" class="plastic_collision" name="lh_palm_geom_7" />
+          <geom size="0.01 0.012 0.02" pos="0.03 0 0.009" type="box" class="plastic_collision" name="lh_palm_geom_8" />
+          <body name="lh_ffknuckle" pos="-0.033 0 0.095">
+            <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+            <joint name="lh_FFJ4" class="knuckle" axis="0 1 0" />
+            <geom pos="0 0 0.0005" class="plastic_visual" mesh="f_knuckle" material="metallic" name="lh_ffknuckle_geom_0" />
+            <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="plastic_collision" name="lh_ffknuckle_geom_1" />
+            <body name="lh_ffproximal">
+              <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+              <joint name="lh_FFJ3" class="proximal" />
+              <geom class="plastic_visual" mesh="f_proximal" name="lh_ffproximal_geom_0" />
+              <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="plastic_collision" name="lh_ffproximal_geom_1" />
+              <body name="lh_ffmiddle" pos="0 0 0.045">
+                <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                <joint name="lh_FFJ2" class="middle_distal" />
+                <geom class="plastic_visual" mesh="f_middle" name="lh_ffmiddle_geom_0" />
+                <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="plastic_collision" name="lh_ffmiddle_geom_1" />
+                <body name="lh_ffdistal" pos="0 0 0.025">
+                  <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                  <joint name="lh_FFJ1" class="middle_distal" />
+                  <geom class="plastic_visual" mesh="f_distal_pst" name="lh_ffdistal_geom_0" />
+                  <geom class="plastic_collision" type="mesh" mesh="f_distal_pst" name="lh_ffdistal_geom_1" solref="0.01 1.0" solimp="0.3 0.95 0.002 0.5 2.0" solmix="100.0" />
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="lh_mfknuckle" pos="-0.011 0 0.099">
+            <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+            <joint name="lh_MFJ4" class="knuckle" axis="0 1 0" />
+            <geom pos="0 0 0.0005" class="plastic_visual" mesh="f_knuckle" material="metallic" name="lh_mfknuckle_geom_0" />
+            <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="plastic_collision" name="lh_mfknuckle_geom_1" />
+            <body name="lh_mfproximal">
+              <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+              <joint name="lh_MFJ3" class="proximal" />
+              <geom class="plastic_visual" mesh="f_proximal" name="lh_mfproximal_geom_0" />
+              <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="plastic_collision" name="lh_mfproximal_geom_1" />
+              <body name="lh_mfmiddle" pos="0 0 0.045">
+                <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                <joint name="lh_MFJ2" class="middle_distal" />
+                <geom class="plastic_visual" mesh="f_middle" name="lh_mfmiddle_geom_0" />
+                <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="plastic_collision" name="lh_mfmiddle_geom_1" />
+                <body name="lh_mfdistal" pos="0 0 0.025">
+                  <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                  <joint name="lh_MFJ1" class="middle_distal" />
+                  <geom class="plastic_visual" mesh="f_distal_pst" name="lh_mfdistal_geom_0" />
+                  <geom class="plastic_collision" type="mesh" mesh="f_distal_pst" name="lh_mfdistal_geom_1" solref="0.01 1.0" solimp="0.3 0.95 0.002 0.5 2.0" solmix="100.0" />
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="lh_rfknuckle" pos="0.011 0 0.095">
+            <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+            <joint name="lh_RFJ4" class="knuckle" />
+            <geom pos="0 0 0.0005" class="plastic_visual" mesh="f_knuckle" material="metallic" name="lh_rfknuckle_geom_0" />
+            <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="plastic_collision" name="lh_rfknuckle_geom_1" />
+            <body name="lh_rfproximal">
+              <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+              <joint name="lh_RFJ3" class="proximal" />
+              <geom class="plastic_visual" mesh="f_proximal" name="lh_rfproximal_geom_0" />
+              <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="plastic_collision" name="lh_rfproximal_geom_1" />
+              <body name="lh_rfmiddle" pos="0 0 0.045">
+                <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                <joint name="lh_RFJ2" class="middle_distal" />
+                <geom class="plastic_visual" mesh="f_middle" name="lh_rfmiddle_geom_0" />
+                <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="plastic_collision" name="lh_rfmiddle_geom_1" />
+                <body name="lh_rfdistal" pos="0 0 0.025">
+                  <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                  <joint name="lh_RFJ1" class="middle_distal" />
+                  <geom class="plastic_visual" mesh="f_distal_pst" name="lh_rfdistal_geom_0" />
+                  <geom class="plastic_collision" type="mesh" mesh="f_distal_pst" name="lh_rfdistal_geom_1" solref="0.01 1.0" solimp="0.3 0.95 0.002 0.5 2.0" solmix="100.0" />
+                  <site name="ring_surface_reference" pos="0.0015937886722241451 0.001111998688502065 0.031919788256894184" size=".002" rgba="0 1 .2 1" />
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="lh_lfmetacarpal" pos="0.033 0 0.02071">
+            <inertial mass="0.03" pos="0 0 0.04" quat="1 0 0 1" diaginertia="1.638e-05 1.45e-05 4.272e-06" />
+            <joint name="lh_LFJ5" class="metacarpal" axis="0.573576 0 -0.819152" />
+            <geom class="plastic_visual" mesh="lf_metacarpal" name="lh_lfmetacarpal_geom_0" />
+            <geom size="0.011 0.012 0.025" pos="-0.002 0 0.033" type="box" class="plastic_collision" name="lh_lfmetacarpal_geom_1" />
+            <body name="lh_lfknuckle" pos="0 0 0.06579">
+              <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+              <joint name="lh_LFJ4" class="knuckle" />
+              <geom pos="0 0 0.0005" class="plastic_visual" mesh="f_knuckle" material="metallic" name="lh_lfknuckle_geom_0" />
+              <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="plastic_collision" name="lh_lfknuckle_geom_1" />
+              <body name="lh_lfproximal">
+                <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+                <joint name="lh_LFJ3" class="proximal" />
+                <geom class="plastic_visual" mesh="f_proximal" name="lh_lfproximal_geom_0" />
+                <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="plastic_collision" name="lh_lfproximal_geom_1" />
+                <body name="lh_lfmiddle" pos="0 0 0.045">
+                  <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                  <joint name="lh_LFJ2" class="middle_distal" />
+                  <geom class="plastic_visual" mesh="f_middle" name="lh_lfmiddle_geom_0" />
+                  <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="plastic_collision" name="lh_lfmiddle_geom_1" />
+                  <body name="lh_lfdistal" pos="0 0 0.025">
+                    <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                    <joint name="lh_LFJ1" class="middle_distal" />
+                    <geom class="plastic_visual" mesh="f_distal_pst" name="lh_lfdistal_geom_0" />
+                    <geom class="plastic_collision" type="mesh" mesh="f_distal_pst" name="lh_lfdistal_geom_1" solref="0.01 1.0" solimp="0.3 0.95 0.002 0.5 2.0" solmix="100.0" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="lh_thbase" pos="-0.034 -0.00858 0.029" quat="0 -0.382683 0 0.92388">
+            <inertial mass="0.01" pos="0 0 0" diaginertia="1.6e-07 1.6e-07 1.6e-07" />
+            <joint name="lh_THJ5" class="thbase" />
+            <geom class="plastic_collision" size="0.013" name="lh_thbase_geom_0" />
+            <body name="lh_thproximal">
+              <inertial mass="0.04" pos="0 0 0.019" diaginertia="1.36e-05 1.36e-05 3.13e-06" />
+              <joint name="lh_THJ4" class="thproximal" />
+              <geom class="plastic_visual" mesh="th_proximal" name="lh_thproximal_geom_0" />
+              <geom class="plastic_collision" size="0.0105 0.009" pos="0 0 0.02" type="capsule" name="lh_thproximal_geom_1" />
+              <body name="lh_thhub" pos="0 0 0.038">
+                <inertial mass="0.005" pos="0 0 0" diaginertia="1e-06 1e-06 3e-07" />
+                <joint name="lh_THJ3" class="thhub" />
+                <geom size="0.011" class="plastic_collision" name="lh_thhub_geom_0" />
+                <body name="lh_thmiddle">
+                  <inertial mass="0.02" pos="0 0 0.016" diaginertia="5.1e-06 5.1e-06 1.21e-06" />
+                  <joint name="lh_THJ2" class="thmiddle" />
+                  <geom class="plastic_visual" mesh="th_middle" name="lh_thmiddle_geom_0" />
+                  <geom size="0.009 0.009" pos="0 0 0.012" type="capsule" class="plastic_collision" name="lh_thmiddle_geom_1" />
+                  <geom size="0.01" pos="0 0 0.03" class="plastic_collision" name="lh_thmiddle_geom_2" />
+                  <body name="lh_thdistal" pos="0 0 0.032" quat="1 0 0 -1">
+                    <inertial mass="0.017" pos="0 0 0.0145588" quat="1 0 0 1" diaginertia="2.37794e-06 2.27794e-06 1e-06" />
+                    <joint name="lh_THJ1" class="thdistal" />
+                    <geom class="plastic_visual" mesh="th_distal_pst" name="lh_thdistal_geom_0" />
+                    <geom class="plastic_collision" type="mesh" mesh="th_distal_pst" name="lh_thdistal_geom_1" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <light pos="0.2 -0.3 1" dir="0 0 -1" />
+    <body name="ukulele" pos="0 -.12 .12">
+      <geom name="neck" type="box" pos="0.1 0 -0.01" size="0.1 0.022 0.01" rgba=".36 .19 .09 1" />
+      <geom name="body_proxy" type="ellipsoid" pos=".29 0 -.035" size=".105 .075 .035" rgba=".62 .34 .14 1" />
+      <geom name="fret_visual_0" type="capsule" fromto="0 -0.022 0.0005 0 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_1" type="capsule" fromto="0.0213838868683 -0.022 0.0005 0.0213838868683 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_2" type="capsule" fromto="0.0415675883885 -0.022 0.0005 0.0415675883885 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_3" type="capsule" fromto="0.0606184657883 -0.022 0.0005 0.0606184657883 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_4" type="capsule" fromto="0.0786000996001 -0.022 0.0005 0.0786000996001 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_5" type="capsule" fromto="0.095572501855 -0.022 0.0005 0.095572501855 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="string_G" type="capsule" fromto="0 -0.0145 0.0016 0.381 -0.02 0.0054" size="0.00045" rgba=".88 .88 .77 1" friction=".7 .01 .001" />
+      <site name="target_G_1" pos="0.0183838868683 -0.0147653841936 0.00223335635197" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_G_2" pos="0.0385675883885 -0.0150567499636 0.00243466361122" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_G_3" pos="0.0576184657883 -0.0153317626295 0.00262467236219" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_G_4" pos="0.0756000996001 -0.0155913400205 0.00280401674142" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_G_5" pos="0.092572501855 -0.015836348452 0.00297329529409" size=".0008" rgba=".2 .7 .9 .35" />
+      <geom name="string_C" type="capsule" fromto="0 -0.00483333333333 0.0016 0.381 -0.00666666666667 0.0054" size="0.00045" rgba=".88 .88 .77 1" friction=".7 .01 .001" />
+      <site name="target_C_1" pos="0.0183838868683 -0.00492179473121 0.00223335635197" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_C_2" pos="0.0385675883885 -0.00501891665454 0.00243466361122" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_C_3" pos="0.0576184657883 -0.00511058754316 0.00262467236219" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_C_4" pos="0.0756000996001 -0.00519711334016 0.00280401674142" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_C_5" pos="0.092572501855 -0.00527878281732 0.00297329529409" size=".0008" rgba=".2 .7 .9 .35" />
+      <geom name="string_E" type="capsule" fromto="0 0.00483333333333 0.0016 0.381 0.00666666666667 0.0054" size="0.00045" rgba=".88 .88 .77 1" friction=".7 .01 .001" />
+      <site name="target_E_1" pos="0.0183838868683 0.00492179473121 0.00223335635197" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_E_2" pos="0.0385675883885 0.00501891665454 0.00243466361122" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_E_3" pos="0.0576184657883 0.00511058754316 0.00262467236219" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_E_4" pos="0.0756000996001 0.00519711334016 0.00280401674142" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_E_5" pos="0.092572501855 0.00527878281732 0.00297329529409" size=".0008" rgba=".2 .7 .9 .35" />
+      <geom name="string_A" type="capsule" fromto="0 0.0145 0.0016 0.381 0.02 0.0054" size="0.00045" rgba=".88 .88 .77 1" friction=".7 .01 .001" />
+      <site name="target_A_1" pos="0.0183838868683 0.0147653841936 0.00223335635197" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_A_2" pos="0.0385675883885 0.0150567499636 0.00243466361122" size=".0025" rgba="1 .2 .1 1" />
+      <site name="target_A_3" pos="0.0576184657883 0.0153317626295 0.00262467236219" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_A_4" pos="0.0756000996001 0.0155913400205 0.00280401674142" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_A_5" pos="0.092572501855 0.015836348452 0.00297329529409" size=".0008" rgba=".2 .7 .9 .35" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="lh_wrist" body2="lh_forearm" />
+    <exclude body1="lh_thproximal" body2="lh_thmiddle" />
+  <exclude body1="world" body2="lh_forearm" /></contact>
+  <tendon>
+    <fixed name="lh_FFJ0">
+      <joint joint="lh_FFJ2" coef="1" />
+      <joint joint="lh_FFJ1" coef="1" />
+    </fixed>
+    <fixed name="lh_MFJ0">
+      <joint joint="lh_MFJ2" coef="1" />
+      <joint joint="lh_MFJ1" coef="1" />
+    </fixed>
+    <fixed name="lh_RFJ0">
+      <joint joint="lh_RFJ2" coef="1" />
+      <joint joint="lh_RFJ1" coef="1" />
+    </fixed>
+    <fixed name="lh_LFJ0">
+      <joint joint="lh_LFJ2" coef="1" />
+      <joint joint="lh_LFJ1" coef="1" />
+    </fixed>
+  </tendon>
+  <equality><joint name="lh_FF_distal_coupling" joint1="lh_FFJ1" joint2="lh_FFJ2" polycoef="0 1 0 0 0" /><joint name="lh_MF_distal_coupling" joint1="lh_MFJ1" joint2="lh_MFJ2" polycoef="0 1 0 0 0" /><joint name="lh_RF_distal_coupling" joint1="lh_RFJ1" joint2="lh_RFJ2" polycoef="0 1 0 0 0" /><joint name="lh_LF_distal_coupling" joint1="lh_LFJ1" joint2="lh_LFJ2" polycoef="0 1 0 0 0" /></equality><actuator>
+    <position name="lh_A_WRJ2" joint="lh_WRJ2" class="wrist_y" />
+    <position name="lh_A_WRJ1" joint="lh_WRJ1" class="wrist_x" />
+    <position name="lh_A_THJ5" joint="lh_THJ5" class="thbase" />
+    <position name="lh_A_THJ4" joint="lh_THJ4" class="thproximal" />
+    <position name="lh_A_THJ3" joint="lh_THJ3" class="thhub" />
+    <position name="lh_A_THJ2" joint="lh_THJ2" class="thmiddle" />
+    <position name="lh_A_THJ1" joint="lh_THJ1" class="thdistal" />
+    <position name="lh_A_FFJ4" joint="lh_FFJ4" class="knuckle" />
+    <position name="lh_A_FFJ3" joint="lh_FFJ3" class="proximal" />
+    <position name="lh_A_FFJ0" tendon="lh_FFJ0" class="middle_distal" />
+    <position name="lh_A_MFJ4" joint="lh_MFJ4" class="knuckle" />
+    <position name="lh_A_MFJ3" joint="lh_MFJ3" class="proximal" />
+    <position name="lh_A_MFJ0" tendon="lh_MFJ0" class="middle_distal" />
+    <position name="lh_A_RFJ4" joint="lh_RFJ4" class="knuckle" />
+    <position name="lh_A_RFJ3" joint="lh_RFJ3" class="proximal" />
+    <position name="lh_A_RFJ0" tendon="lh_RFJ0" class="middle_distal" />
+    <position name="lh_A_LFJ5" joint="lh_LFJ5" class="metacarpal" />
+    <position name="lh_A_LFJ4" joint="lh_LFJ4" class="knuckle" />
+    <position name="lh_A_LFJ3" joint="lh_LFJ3" class="proximal" />
+    <position name="lh_A_LFJ0" tendon="lh_LFJ0" class="middle_distal" />
+  <position name="lh_A_slide" joint="lh_slide" kp="3000.0" kv="150.0" ctrlrange="-0.015 0.12" forcerange="-150 150" /><position name="lh_A_shift" joint="lh_shift" kp="3000.0" kv="150.0" ctrlrange="-0.03 0.03" forcerange="-150 150" /><position name="lh_A_lift" joint="lh_lift" kp="3000.0" kv="150.0" ctrlrange="-0.03 0.03" forcerange="-150 150" /></actuator>
+  <statistic center=".20 -.06 .17" extent=".6" />
+  <keyframe>
+    <key name="candidate" qpos="-8.124409160926665e-07 -1.9343182210453974e-05 3.929253183332489e-05 -2.096234229493977e-05 1.400393132731074e-05 -2.702596957092656e-07 1.2000003426662544 0.7001089458193318 0.6998915316178879 0.12834158589075959 1.1971115326821353 1.2406391715753589 1.2406505787946218 -0.30000039770438375 0.5999990451465055 0.6997972677865102 0.7002018722465831 2.96203386184036e-07 2.7353333617496553e-07 1.2000003870014282 0.7001092724454983 0.6998912079557381 9.375935220169289e-09 -4.295091168520143e-09 1.4232950085059555e-08 -2.2098837660655223e-09 1.5510901473834481e-09" ctrl="0.03468064829582889 0.049677399747548076 -3.469446951953614e-17 0.029609586216782335 0.01898257939878009 -0.002911667289263379 -0.0009725192291015258 -0.00197358561664452 1.205509402433749 1.3965711751105019 0.1269781160329993 1.2083481731942085 2.479316553841681 -0.2924715111837565 0.618828284073726 1.4018109256688187 0.04063997445968111 0.001973585616644527 1.205509402433749 1.3965711751105019 -0.0032110074183356787 -0.011983642859170978 -2.6070456069331445e-12" qvel="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" time="0" />
+  </keyframe>
+</mujoco>

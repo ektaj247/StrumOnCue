@@ -1,0 +1,125 @@
+{
+  "notes": {
+    "tp": 160,
+    "fp": 0,
+    "fn": 0,
+    "f1": 1.0,
+    "matched_mean_absolute_onset_error_ms": 1.698717853257515
+  },
+  "mean_signed_onset_error_ms": -1.4100172545936784,
+  "onset_error_range_ms": [
+    -3.5269321147328725,
+    1.9612421750032638
+  ],
+  "expected_notes": 160,
+  "detected_notes": 160,
+  "mutes": 0,
+  "mutes_touching_all_strings": 0,
+  "mute_position": null,
+  "deepest_mute_overlap_mm": null,
+  "returns_squeezed": 0,
+  "max_tracking_error_mm": 5.599727631880047,
+  "song": "riptide",
+  "bpm": 130.0,
+  "pattern": "D.D..UDU",
+  "cycles": null,
+  "route": [
+    "Am",
+    "G",
+    "C",
+    "Am",
+    "G",
+    "C"
+  ],
+  "changes": [
+    {
+      "from": "Am",
+      "to": "G",
+      "change_starts_s": 2.1744107436506486,
+      "window_s": 0.15771697423716446,
+      "first_stroke_s": 2.3461538461538463,
+      "arm_move": {
+        "lh_A_WRJ2": -0.0006050409984943786,
+        "lh_A_WRJ1": -0.0014175029807761974
+      },
+      "ready_s": 2.339999999999964,
+      "ready_margin_ms": 14.277361593312499,
+      "sounds_right_from_s": 2.339999999999964,
+      "after_change_start_ms": 165.58925634931532
+    },
+    {
+      "from": "G",
+      "to": "C",
+      "change_starts_s": 4.020564589804495,
+      "window_s": 0.15771697423716446,
+      "first_stroke_s": 4.1923076923076925,
+      "arm_move": {
+        "lh_A_WRJ2": 0.00014079970394089564,
+        "lh_A_WRJ1": 0.0004028670979170229
+      },
+      "ready_s": 4.183999999999761,
+      "ready_margin_ms": 16.431207747361398,
+      "sounds_right_from_s": 4.183999999999761,
+      "after_change_start_ms": 163.43541019526597
+    },
+    {
+      "from": "C",
+      "to": "Am",
+      "change_starts_s": 7.712872282112187,
+      "window_s": 0.15771697423716535,
+      "first_stroke_s": 7.884615384615385,
+      "arm_move": {
+        "lh_A_WRJ2": 0.00046424129455348295,
+        "lh_A_WRJ1": 0.0010146358828591745
+      },
+      "ready_s": 7.875999999999355,
+      "ready_margin_ms": 16.738900055460526,
+      "sounds_right_from_s": 7.875999999999355,
+      "after_change_start_ms": 163.12771788716773
+    },
+    {
+      "from": "Am",
+      "to": "G",
+      "change_starts_s": 9.559026128266034,
+      "window_s": 0.15771697423716446,
+      "first_stroke_s": 9.730769230769232,
+      "arm_move": {
+        "lh_A_WRJ2": -0.0006050409984943786,
+        "lh_A_WRJ1": -0.0014175029807761974
+      },
+      "ready_s": 9.723999999999917,
+      "ready_margin_ms": 14.892746208744256,
+      "sounds_right_from_s": 9.723999999999917,
+      "after_change_start_ms": 164.97387173388313
+    },
+    {
+      "from": "G",
+      "to": "C",
+      "change_starts_s": 11.40517997441988,
+      "window_s": 0.1577169742371627,
+      "first_stroke_s": 11.576923076923077,
+      "arm_move": {
+        "lh_A_WRJ2": 0.00014079970394089564,
+        "lh_A_WRJ1": 0.0004028670979170229
+      },
+      "ready_s": 11.568000000000533,
+      "ready_margin_ms": 17.046592361973367,
+      "sounds_right_from_s": 11.568000000000533,
+      "after_change_start_ms": 162.8200255806522
+    }
+  ],
+  "changes_ready": 5,
+  "changes_total": 5,
+  "tightest_window_ms": 157.71697423716267,
+  "early_s": 0.0,
+  "settle_s": 0.0,
+  "feedforward_s": 0.045,
+  "arm_gain": 1.0,
+  "lookahead_s": null,
+  "shift_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "calibration": "outputs/holds-final"
+}

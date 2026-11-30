@@ -1,0 +1,529 @@
+{
+  "scope": "Fixed-mount chords reached from the rest pose, then initialized holds; no chord transitions, strumming, robustness, or RL.",
+  "planner": "ik",
+  "distal_coupling": true,
+  "fretboard_rule": "assigned fingertip may touch the fretboard within its own fret",
+  "hover_m": 0.01,
+  "approach_times_s": {
+    "lift": 0.5,
+    "move": 1.0,
+    "press": 0.5,
+    "hold": 5.0
+  },
+  "profile": "ek",
+  "parameters": {
+    "scale_length": 0.381,
+    "nut_spread": 0.029,
+    "saddle_spread": 0.04,
+    "nut_height": 0.0016,
+    "saddle_height": 0.0054,
+    "string_radius": 0.00045,
+    "neck_width": 0.044,
+    "neck_depth": 0.02,
+    "neck_length": 0.2,
+    "n_frets": 5,
+    "press_rule": "behind_fret",
+    "press_offset": 0.003,
+    "fret_top": 0.001,
+    "fret_radius": 0.0005
+  },
+  "mujoco_version": "3.16.0",
+  "force_threshold_N": 0.01,
+  "settle_s": 0.5,
+  "required_hold_fraction": 0.95,
+  "thresholds_provisional": true,
+  "all_pass": true,
+  "chords": {
+    "C": {
+      "accepted": true,
+      "fingering": [
+        [
+          "RF",
+          "A",
+          3
+        ]
+      ],
+      "press_depth_m": -0.00075,
+      "trials": [
+        {
+          "trial": 0,
+          "press_depth_m": -0.00075,
+          "approach": {
+            "pass": true,
+            "press_depth_m": -0.00075,
+            "ik_error_mm": {
+              "RF": 1.3811561217018184e-14
+            },
+            "pad_x_mm": {
+              "RF": 57.61846554910397
+            },
+            "warnings": {},
+            "phases": [
+              {
+                "phase": "reach",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 0.0,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "A": 0.0
+                }
+              },
+              {
+                "phase": "press",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 0.028,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "A": 0.0030608567372896753
+                }
+              },
+              {
+                "phase": "hold",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 1.0,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "A": 0.16872582666459504
+                }
+              }
+            ]
+          },
+          "screen": {
+            "pass": true,
+            "completed": true,
+            "seconds": 10.0,
+            "hold_fraction": 1.0,
+            "unwanted_fraction": 0.0,
+            "unwanted_pairs": [],
+            "warnings": {},
+            "max_joint_drift_deg": 7.416538738672728e-05,
+            "mean_target_forces_N": {
+              "A": 0.16288645820275757
+            }
+          },
+          "verification": {
+            "pass": true,
+            "completed": true,
+            "seconds": 60.0,
+            "hold_fraction": 1.0,
+            "unwanted_fraction": 0.0,
+            "unwanted_pairs": [],
+            "warnings": {},
+            "max_joint_drift_deg": 7.416540156245949e-05,
+            "mean_target_forces_N": {
+              "A": 0.16288656176787414
+            }
+          }
+        }
+      ],
+      "verification": {
+        "pass": true,
+        "completed": true,
+        "seconds": 60.0,
+        "hold_fraction": 1.0,
+        "unwanted_fraction": 0.0,
+        "unwanted_pairs": [],
+        "warnings": {},
+        "max_joint_drift_deg": 7.416540156245949e-05,
+        "mean_target_forces_N": {
+          "A": 0.16288656176787414
+        }
+      },
+      "source_sha256": "d458033d67eb077b6aab0a05f5d002cf2ea55e2ad66263bbecc9022851504fae",
+      "scene_sha256": "dc583e48f784dedfb9053e08d0129d5ed8dfdece19aec80d03e3b88b3a793beb",
+      "moved_from": "outputs\\holds-pad-arm10-parts\\holds-C\\C"
+    },
+    "G": {
+      "accepted": true,
+      "fingering": [
+        [
+          "FF",
+          "C",
+          2
+        ],
+        [
+          "RF",
+          "E",
+          3
+        ],
+        [
+          "MF",
+          "A",
+          2
+        ]
+      ],
+      "press_depth_m": -0.00075,
+      "trials": [
+        {
+          "trial": 0,
+          "press_depth_m": -0.00075,
+          "approach": {
+            "pass": true,
+            "press_depth_m": -0.00075,
+            "ik_error_mm": {
+              "FF": 2.4387560799351062e-14,
+              "RF": 2.9288485938030742e-12,
+              "MF": 9.078858071346792e-15
+            },
+            "pad_x_mm": {
+              "FF": 27.38388686827477,
+              "RF": 57.61846578833751,
+              "MF": 38.56758838853073
+            },
+            "warnings": {},
+            "phases": [
+              {
+                "phase": "reach",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 0.0,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "C": 0.0,
+                  "E": 0.0,
+                  "A": 0.0
+                }
+              },
+              {
+                "phase": "press",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 0.016,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "C": 0.0039027790704700724,
+                  "E": 0.0031791050749403215,
+                  "A": 0.0016136363989265243
+                }
+              },
+              {
+                "phase": "hold",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 1.0,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "C": 0.13846035668002143,
+                  "E": 0.15980846647818114,
+                  "A": 0.14086576818535548
+                }
+              }
+            ]
+          },
+          "screen": {
+            "pass": true,
+            "completed": true,
+            "seconds": 10.0,
+            "hold_fraction": 1.0,
+            "unwanted_fraction": 0.0,
+            "unwanted_pairs": [],
+            "warnings": {},
+            "max_joint_drift_deg": 0.0005700374981055327,
+            "mean_target_forces_N": {
+              "C": 0.13268545246249552,
+              "E": 0.15255360344796812,
+              "A": 0.1358090204415882
+            }
+          },
+          "verification": {
+            "pass": true,
+            "completed": true,
+            "seconds": 60.0,
+            "hold_fraction": 1.0,
+            "unwanted_fraction": 0.0,
+            "unwanted_pairs": [],
+            "warnings": {},
+            "max_joint_drift_deg": 0.0005700390408653865,
+            "mean_target_forces_N": {
+              "C": 0.13268416624007456,
+              "E": 0.15255084172254152,
+              "A": 0.13580815196506799
+            }
+          }
+        }
+      ],
+      "verification": {
+        "pass": true,
+        "completed": true,
+        "seconds": 60.0,
+        "hold_fraction": 1.0,
+        "unwanted_fraction": 0.0,
+        "unwanted_pairs": [],
+        "warnings": {},
+        "max_joint_drift_deg": 0.0005700390408653865,
+        "mean_target_forces_N": {
+          "C": 0.13268416624007456,
+          "E": 0.15255084172254152,
+          "A": 0.13580815196506799
+        }
+      },
+      "source_sha256": "f02443337b40ef646a92a9bd6311dca051d376a09a491093e654ffb4a24eac10",
+      "scene_sha256": "1eb47ba3fd85425c0c6cae8683c01f0df056645a309f993fc0c6614b20e44b68",
+      "moved_from": "outputs\\holds-pad-arm10-parts\\holds-G3\\G"
+    },
+    "Em": {
+      "accepted": true,
+      "fingering": [
+        [
+          "FF",
+          "A",
+          2
+        ],
+        [
+          "MF",
+          "E",
+          3
+        ],
+        [
+          "RF",
+          "C",
+          4
+        ]
+      ],
+      "press_depth_m": -0.00075,
+      "trials": [
+        {
+          "trial": 0,
+          "press_depth_m": -0.00075,
+          "approach": {
+            "pass": true,
+            "press_depth_m": -0.00075,
+            "ik_error_mm": {
+              "FF": 0.010992226329847123,
+              "MF": 0.00011000008461109781,
+              "RF": 9.585074593427432e-11
+            },
+            "pad_x_mm": {
+              "FF": 29.94599664545883,
+              "MF": 57.532188831695294,
+              "RF": 75.60009958352303
+            },
+            "warnings": {},
+            "phases": [
+              {
+                "phase": "reach",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 0.0,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "A": 0.0,
+                  "E": 0.0,
+                  "C": 0.0
+                }
+              },
+              {
+                "phase": "press",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 0.112,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "A": 0.0272778397817281,
+                  "E": 0.04068084586376743,
+                  "C": 0.017607627626697802
+                }
+              },
+              {
+                "phase": "hold",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 1.0,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "A": 0.17864999590363825,
+                  "E": 0.2656137816495188,
+                  "C": 0.21668099295835277
+                }
+              }
+            ]
+          },
+          "screen": {
+            "pass": true,
+            "completed": true,
+            "seconds": 10.0,
+            "hold_fraction": 1.0,
+            "unwanted_fraction": 0.0,
+            "unwanted_pairs": [],
+            "warnings": {},
+            "max_joint_drift_deg": 0.0037158022559579252,
+            "mean_target_forces_N": {
+              "A": 0.14983043795335987,
+              "E": 0.2603377354409258,
+              "C": 0.20262304113980711
+            }
+          },
+          "verification": {
+            "pass": true,
+            "completed": true,
+            "seconds": 60.0,
+            "hold_fraction": 1.0,
+            "unwanted_fraction": 0.0,
+            "unwanted_pairs": [],
+            "warnings": {},
+            "max_joint_drift_deg": 0.0037158855725724724,
+            "mean_target_forces_N": {
+              "A": 0.14977303825711033,
+              "E": 0.2603366222131206,
+              "C": 0.20262077938913414
+            }
+          }
+        }
+      ],
+      "verification": {
+        "pass": true,
+        "completed": true,
+        "seconds": 60.0,
+        "hold_fraction": 1.0,
+        "unwanted_fraction": 0.0,
+        "unwanted_pairs": [],
+        "warnings": {},
+        "max_joint_drift_deg": 0.0037158855725724724,
+        "mean_target_forces_N": {
+          "A": 0.14977303825711033,
+          "E": 0.2603366222131206,
+          "C": 0.20262077938913414
+        }
+      },
+      "source_sha256": "d458033d67eb077b6aab0a05f5d002cf2ea55e2ad66263bbecc9022851504fae",
+      "scene_sha256": "826350582818e4a1fa74129708767d7caa2723aa4d0a826ed4336e8fc506730d",
+      "moved_from": "outputs\\holds-pad-arm10-parts\\holds-Em\\Em"
+    },
+    "Dsus2": {
+      "accepted": true,
+      "fingering": [
+        [
+          "MF",
+          "G",
+          2
+        ],
+        [
+          "RF",
+          "C",
+          2
+        ]
+      ],
+      "press_depth_m": -0.00075,
+      "trials": [
+        {
+          "trial": 0,
+          "press_depth_m": -0.00075,
+          "approach": {
+            "pass": true,
+            "press_depth_m": -0.00075,
+            "ik_error_mm": {
+              "MF": 1.9263828256173905e-10,
+              "RF": 1.4340339747852406e-09
+            },
+            "pad_x_mm": {
+              "MF": 27.383886868220415,
+              "RF": 38.567588389912885
+            },
+            "warnings": {},
+            "phases": [
+              {
+                "phase": "reach",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 0.0,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "G": 0.0,
+                  "C": 0.0
+                }
+              },
+              {
+                "phase": "press",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 0.0,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "G": 0.00876145854117353,
+                  "C": 0.0
+                }
+              },
+              {
+                "phase": "hold",
+                "completed": true,
+                "pass": true,
+                "target_contact_fraction": 1.0,
+                "unwanted_fraction": 0.0,
+                "unwanted_pairs": [],
+                "mean_target_forces_N": {
+                  "G": 0.1532566655999091,
+                  "C": 0.11473836915332476
+                }
+              }
+            ]
+          },
+          "screen": {
+            "pass": true,
+            "completed": true,
+            "seconds": 10.0,
+            "hold_fraction": 1.0,
+            "unwanted_fraction": 0.0,
+            "unwanted_pairs": [],
+            "warnings": {},
+            "max_joint_drift_deg": 0.00041029648147218947,
+            "mean_target_forces_N": {
+              "G": 0.14599058292539005,
+              "C": 0.10820984560115672
+            }
+          },
+          "verification": {
+            "pass": true,
+            "completed": true,
+            "seconds": 60.0,
+            "hold_fraction": 1.0,
+            "unwanted_fraction": 0.0,
+            "unwanted_pairs": [],
+            "warnings": {},
+            "max_joint_drift_deg": 0.00041029828709216544,
+            "mean_target_forces_N": {
+              "G": 0.14598994352514866,
+              "C": 0.10820771605738862
+            }
+          }
+        }
+      ],
+      "verification": {
+        "pass": true,
+        "completed": true,
+        "seconds": 60.0,
+        "hold_fraction": 1.0,
+        "unwanted_fraction": 0.0,
+        "unwanted_pairs": [],
+        "warnings": {},
+        "max_joint_drift_deg": 0.00041029828709216544,
+        "mean_target_forces_N": {
+          "G": 0.14598994352514866,
+          "C": 0.10820771605738862
+        }
+      },
+      "source_sha256": "d458033d67eb077b6aab0a05f5d002cf2ea55e2ad66263bbecc9022851504fae",
+      "scene_sha256": "353e353fdc786af0420a1d10143d4527401c9776e381985726a48c0eb2551a71",
+      "moved_from": "outputs\\holds-pad-arm10-parts\\holds-Dsus2\\Dsus2"
+    }
+  },
+  "parallel_parts": [
+    "outputs\\holds-pad-arm10-parts\\holds-C",
+    "outputs\\holds-pad-arm10-parts\\holds-G3",
+    "outputs\\holds-pad-arm10-parts\\holds-Em",
+    "outputs\\holds-pad-arm10-parts\\holds-Dsus2"
+  ]
+}

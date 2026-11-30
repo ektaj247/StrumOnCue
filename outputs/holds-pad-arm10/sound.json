@@ -1,0 +1,85 @@
+{
+  "rule": "Per string, at each moment of the 60 s hold (replayed from the run's saved scene, the same hold verification uses):\n  - the string is stopped at the highest fret where the hand presses it with at least PRESS_N (0.01 N, the strict\n    rule's force threshold) inside that fret, summed over all contact points there (any part of the hand); no such\n    press means the open string;\n  - it is muted if anything of the hand touches it (at least TOUCH_N, 1 mN) between that fret and the bridge,\n    for an open string anywhere between the nut and the bridge;\n  - touches on the nut side of the stopping fret, finger-on-finger and palm contacts are ignored: they do not change\n    the sound.\nA chord passes when all four strings sound their target fret (unlisted strings: open) for at least 95% of the hold\nafter the first 0.5 s, the strict rule's hold fraction. Approach contacts are not judged: only the held chord is\nstrummed. Not modelled (same as the strict rule): force needed for a clean note (about 1-3 N on a real nylon\nstring), buzzing, string bending.",
+  "press_N": 0.01,
+  "touch_N": 0.001,
+  "required_fraction": 0.95,
+  "seconds": 60.0,
+  "chords": {
+    "C": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 0,
+        "E": 0,
+        "A": 3
+      },
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true
+    },
+    "G": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 2,
+        "E": 3,
+        "A": 2
+      },
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true
+    },
+    "Em": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 4,
+        "E": 3,
+        "A": 2
+      },
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true
+    },
+    "Dsus2": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 2,
+        "E": 0,
+        "A": 0
+      },
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true
+    }
+  }
+}

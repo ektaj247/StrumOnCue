@@ -1,0 +1,107 @@
+[
+  {
+    "notes": {
+      "tp": 64,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 1.3823284286155706
+    },
+    "mean_signed_onset_error_ms": -0.1378597113681646,
+    "onset_error_range_ms": [
+      -3.181548202182527,
+      1.9632496168693336
+    ],
+    "expected_notes": 64,
+    "detected_notes": 64,
+    "mutes": 0,
+    "mutes_touching_all_strings": 0,
+    "mute_position": null,
+    "deepest_mute_overlap_mm": null,
+    "returns_squeezed": 0,
+    "max_tracking_error_mm": 5.140937801314291,
+    "song": "benchmark-P1",
+    "pattern": "D.D.D.D.",
+    "bpm": 110,
+    "slot_s": 0.2727272727272727,
+    "cycles": 4,
+    "chord": "C",
+    "sweep_s": 0.05,
+    "advance_s": 0.014,
+    "overshoot_m": 0.01,
+    "lift_m": 0.008,
+    "mute_hold_s": 0.06,
+    "timestep_s": 0.002,
+    "scene": "outputs/holds-final/C/scene.xml"
+  },
+  {
+    "notes": {
+      "tp": 128,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 1.6821411796625676
+    },
+    "mean_signed_onset_error_ms": -1.6821411796625676,
+    "onset_error_range_ms": [
+      -3.457579240640385,
+      -0.5038278950975084
+    ],
+    "expected_notes": 128,
+    "detected_notes": 128,
+    "mutes": 0,
+    "mutes_touching_all_strings": 0,
+    "mute_position": null,
+    "deepest_mute_overlap_mm": null,
+    "returns_squeezed": 0,
+    "max_tracking_error_mm": 5.285572762420067,
+    "song": "benchmark-P2",
+    "pattern": "DUDUDUDU",
+    "bpm": 110,
+    "slot_s": 0.2727272727272727,
+    "cycles": 4,
+    "chord": "C",
+    "sweep_s": 0.05,
+    "advance_s": 0.014,
+    "overshoot_m": 0.01,
+    "lift_m": 0.008,
+    "mute_hold_s": 0.06,
+    "timestep_s": 0.002,
+    "scene": "outputs/holds-final/C/scene.xml"
+  },
+  {
+    "notes": {
+      "tp": 96,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 1.529748314251938
+    },
+    "mean_signed_onset_error_ms": -1.122849615753625,
+    "onset_error_range_ms": [
+      -3.4054217753798355,
+      1.7882035813363562
+    ],
+    "expected_notes": 96,
+    "detected_notes": 96,
+    "mutes": 0,
+    "mutes_touching_all_strings": 0,
+    "mute_position": null,
+    "deepest_mute_overlap_mm": null,
+    "returns_squeezed": 0,
+    "max_tracking_error_mm": 5.241905343861958,
+    "song": "benchmark-P3",
+    "pattern": "D.DU.UDU",
+    "bpm": 110,
+    "slot_s": 0.2727272727272727,
+    "cycles": 4,
+    "chord": "C",
+    "sweep_s": 0.05,
+    "advance_s": 0.014,
+    "overshoot_m": 0.01,
+    "lift_m": 0.008,
+    "mute_hold_s": 0.06,
+    "timestep_s": 0.002,
+    "scene": "outputs/holds-final/C/scene.xml"
+  }
+]

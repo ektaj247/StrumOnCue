@@ -1,0 +1,280 @@
+[
+  {
+    "notes": {
+      "tp": 144,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 1.6122592062017795
+    },
+    "mean_signed_onset_error_ms": 0.4256120476299043,
+    "onset_error_range_ms": [
+      -3.1380345940613674,
+      5.2935204055000185
+    ],
+    "expected_notes": 144,
+    "detected_notes": 144,
+    "mutes": 0,
+    "mutes_touching_all_strings": 0,
+    "mute_position": null,
+    "deepest_mute_overlap_mm": null,
+    "returns_squeezed": 0,
+    "max_tracking_error_mm": 6.237238708947452,
+    "contact_notes": {
+      "tp": 134,
+      "fp": 0,
+      "fn": 10,
+      "f1": 0.9640287769784173,
+      "matched_mean_absolute_onset_error_ms": 12.790603421974488
+    },
+    "plucks": 134,
+    "pluck_peak_N": [
+      0.4466525224271578,
+      3.872957473026891,
+      9.28973195107568
+    ],
+    "contact_mutes_on_all_strings": "0/0",
+    "mute_force_N": {},
+    "song": "viva-la-vida",
+    "pattern": "d.d.d.dd.d.dd.d.",
+    "bpm": 138,
+    "depth_m": 0.002,
+    "pairs": 48,
+    "peak_N_by_kind": {
+      "soft": 3.872957473026891
+    }
+  },
+  {
+    "notes": {
+      "tp": 80,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 1.7266299325374546
+    },
+    "mean_signed_onset_error_ms": -1.470054912523161,
+    "onset_error_range_ms": [
+      -3.520265288090574,
+      1.8869065098865434
+    ],
+    "expected_notes": 80,
+    "detected_notes": 80,
+    "mutes": 0,
+    "mutes_touching_all_strings": 0,
+    "mute_position": null,
+    "deepest_mute_overlap_mm": null,
+    "returns_squeezed": 0,
+    "max_tracking_error_mm": 5.6016327368305365,
+    "contact_notes": {
+      "tp": 79,
+      "fp": 0,
+      "fn": 1,
+      "f1": 0.9937106918238994,
+      "matched_mean_absolute_onset_error_ms": 10.628818384370435
+    },
+    "plucks": 79,
+    "pluck_peak_N": [
+      1.082482016302505,
+      3.654856280600971,
+      8.936100905963492
+    ],
+    "contact_mutes_on_all_strings": "0/0",
+    "mute_force_N": {},
+    "song": "cant-help-falling-in-love",
+    "pattern": "D.dudu",
+    "bpm": 67,
+    "depth_m": 0.002,
+    "pairs": 48,
+    "peak_N_by_kind": {
+      "firm": 4.316624949275466,
+      "soft": 3.5750100759191414
+    }
+  },
+  {
+    "notes": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 1.221573195661886
+    },
+    "mean_signed_onset_error_ms": -0.3983082564039189,
+    "onset_error_range_ms": [
+      -3.0252783973213626,
+      1.7974307921626576
+    ],
+    "expected_notes": 32,
+    "detected_notes": 32,
+    "mutes": 8,
+    "mutes_touching_all_strings": 8,
+    "mute_position": {
+      "y_mm": 0.0,
+      "drop_mm": 4.25
+    },
+    "deepest_mute_overlap_mm": -2.737074256709114,
+    "returns_squeezed": 0,
+    "max_tracking_error_mm": 4.8483026633494575,
+    "contact_notes": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 9.78514801976084
+    },
+    "plucks": 32,
+    "pluck_peak_N": [
+      0.17255332392431164,
+      6.636344757096593,
+      12.16003734384126
+    ],
+    "contact_mutes_on_all_strings": "7/8",
+    "mute_force_N": {
+      "1.008": {
+        "G": 8.458,
+        "C": 1.227,
+        "E": 0.22,
+        "A": 7.767
+      },
+      "2.025": {
+        "G": 8.038,
+        "C": 1.052,
+        "E": 0.277,
+        "A": 7.342
+      },
+      "3.042": {
+        "G": 7.464,
+        "C": 0.937,
+        "E": 0.312,
+        "A": 6.991
+      },
+      "4.059": {
+        "G": 6.939,
+        "C": 1.014,
+        "E": 0.777,
+        "A": 6.604
+      },
+      "5.076": {
+        "G": 6.646,
+        "C": 0.782,
+        "E": 0.407,
+        "A": 6.51
+      },
+      "6.093": {
+        "G": 6.529,
+        "C": 0.885,
+        "E": 0.0,
+        "A": 6.034
+      },
+      "7.11": {
+        "G": 6.213,
+        "C": 1.004,
+        "E": 0.132,
+        "A": 5.612
+      },
+      "8.127": {
+        "G": 5.779,
+        "C": 0.963,
+        "E": 0.494,
+        "A": 5.234
+      }
+    },
+    "song": "stand-by-me",
+    "pattern": "D.mD..m.",
+    "bpm": 118,
+    "depth_m": 0.002,
+    "pairs": 48,
+    "peak_N_by_kind": {
+      "firm": 6.636344757096593
+    }
+  },
+  {
+    "notes": {
+      "tp": 80,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 1.6672052787198992
+    },
+    "mean_signed_onset_error_ms": -1.4171243699841658,
+    "onset_error_range_ms": [
+      -3.3963490162856047,
+      1.8285225315826104
+    ],
+    "expected_notes": 80,
+    "detected_notes": 80,
+    "mutes": 0,
+    "mutes_touching_all_strings": 0,
+    "mute_position": null,
+    "deepest_mute_overlap_mm": null,
+    "returns_squeezed": 0,
+    "max_tracking_error_mm": 5.358730894620356,
+    "contact_notes": {
+      "tp": 79,
+      "fp": 0,
+      "fn": 1,
+      "f1": 0.9937106918238994,
+      "matched_mean_absolute_onset_error_ms": 11.825796231482157
+    },
+    "plucks": 79,
+    "pluck_peak_N": [
+      1.2199368234972188,
+      4.497125350172454,
+      10.504885734447766
+    ],
+    "contact_mutes_on_all_strings": "0/0",
+    "mute_force_N": {},
+    "song": "riptide",
+    "pattern": "D.D..UDU",
+    "bpm": 102,
+    "depth_m": 0.002,
+    "pairs": 48,
+    "peak_N_by_kind": {
+      "firm": 4.497125350172454
+    }
+  },
+  {
+    "notes": {
+      "tp": 96,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 1.4076089140846484
+    },
+    "mean_signed_onset_error_ms": -0.8838027342575396,
+    "onset_error_range_ms": [
+      -3.0252783973213626,
+      1.9813142213220836
+    ],
+    "expected_notes": 96,
+    "detected_notes": 96,
+    "mutes": 0,
+    "mutes_touching_all_strings": 0,
+    "mute_position": null,
+    "deepest_mute_overlap_mm": null,
+    "returns_squeezed": 0,
+    "max_tracking_error_mm": 4.8483026633494575,
+    "contact_notes": {
+      "tp": 96,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "matched_mean_absolute_onset_error_ms": 11.849844945837345
+    },
+    "plucks": 96,
+    "pluck_peak_N": [
+      2.2894181771391224,
+      3.938136543032799,
+      9.672598516153524
+    ],
+    "contact_mutes_on_all_strings": "0/0",
+    "mute_force_N": {},
+    "song": "fly-me-to-the-moon",
+    "pattern": "D.DU.UDU",
+    "bpm": 120,
+    "depth_m": 0.002,
+    "pairs": 48,
+    "peak_N_by_kind": {
+      "firm": 3.938136543032799
+    }
+  }
+]

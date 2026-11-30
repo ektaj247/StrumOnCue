@@ -1,0 +1,1573 @@
+{
+  "rule": "Per string, at each moment of the 60 s hold (replayed from the run's saved scene, the same hold verification uses):\n  - the string is stopped at the highest fret where the hand presses it with at least PRESS_N (0.01 N, the strict\n    rule's force threshold) inside that fret, summed over all contact points there (any part of the hand); no such\n    press means the open string;\n  - it is muted if anything of the hand touches it (at least TOUCH_N, 1 mN) between that fret and the bridge,\n    for an open string anywhere between the nut and the bridge;\n  - touches on the nut side of the stopping fret, finger-on-finger and palm contacts are ignored: they do not change\n    the sound.\nBesides pass/fail (the one success rule), three measures are reported (user, 2026-11-29: switch to this design):\n  * contact cleanliness: fraction of the hold (and of the way in, from calibration's kept trial) with unwanted contact\n    of 0.01 N or more (the strict rule's bookkeeping: anything other than allowed note contacts), and its peak force;\n  * force margin: each target string's mean pressing force; the weakest divided by 1 N (REAL_PRESS_N), the low end of\n    what a real nylon string needs;\n  * ready margin (chord changes in songs): in song_player.py.\nA chord passes when all four strings sound their target fret (unlisted strings: open) for at least 95% of the hold\nafter the first 0.5 s, the strict rule's hold fraction. Approach contacts are not judged: only the held chord is\nstrummed. Not modelled (same as the strict rule): force needed for a clean note (about 1-3 N on a real nylon\nstring), buzzing, string bending.",
+  "press_N": 0.01,
+  "touch_N": 0.001,
+  "required_fraction": 0.95,
+  "seconds": 60.0,
+  "chords": {
+    "A": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 1,
+        "E": 0,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.08750855435976045,
+        "C": 0.1006669081718248
+      },
+      "weakest_press_N": 0.08750855435976045,
+      "force_margin": 0.08750855435976045,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "A7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 1,
+        "E": 0,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "C": 0.11316673487415281
+      },
+      "weakest_press_N": 0.11316673487415281,
+      "force_margin": 0.11316673487415281,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Am": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 0,
+        "E": 0,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.09986940588615516
+      },
+      "weakest_press_N": 0.09986940588615516,
+      "force_margin": 0.09986940588615516,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Am7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 0,
+        "E": 0,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {},
+      "weakest_press_N": null,
+      "force_margin": null,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Amaj7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 1,
+        "C": 1,
+        "E": 0,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.0958255235447451,
+        "C": 0.13465152637904432
+      },
+      "weakest_press_N": 0.0958255235447451,
+      "force_margin": 0.0958255235447451,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "B": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 4,
+        "C": 3,
+        "E": 2,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 13.74564003412034,
+      "hold_unwanted_pairs": {
+        "lh_rfdistal_geom_1 + string_C": 4530,
+        "lh_ffproximal_geom_1 + lh_palm_geom_3": 4527,
+        "lh_ffmiddle_geom_1 + lh_mfdistal_geom_1": 4518
+      },
+      "press_N": {
+        "E": 0.0,
+        "A": 0.0,
+        "C": 0.6239278833681741,
+        "G": 0.0
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 0.23865546218487396,
+        "E": 0.0,
+        "A": 0.0
+      },
+      "string_wrong": {
+        "G": {
+          "fret 2 (ffdistal)": 0.76,
+          "open": 0.24
+        },
+        "C": {
+          "fret 4 (rfdistal)": 0.761344537815126
+        },
+        "E": {
+          "open": 0.7605042016806722,
+          "fret 3 (mfdistal)": 0.23932773109243696
+        },
+        "A": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.812,
+      "approach_unwanted_pairs": [
+        "lh_ffmiddle_geom_1 + lh_mfmiddle_geom_1",
+        "lh_mfmiddle_geom_1 + lh_rfmiddle_geom_1",
+        "lh_mfmiddle_geom_1 + lh_rfproximal_geom_1"
+      ]
+    },
+    "B7": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 3,
+        "E": 2,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 13.17574167836917,
+      "hold_unwanted_pairs": {
+        "lh_ffproximal_geom_1 + lh_palm_geom_3": 5950,
+        "lh_ffmiddle_geom_1 + lh_mfdistal_geom_1": 5950
+      },
+      "press_N": {
+        "G": 0.0,
+        "E": 0.0,
+        "A": 0.0,
+        "C": 0.37947656612830494
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 1.0,
+        "E": 0.0,
+        "A": 0.0
+      },
+      "string_wrong": {
+        "G": {
+          "open": 1.0
+        },
+        "E": {
+          "open": 1.0
+        },
+        "A": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.432,
+      "approach_unwanted_pairs": [
+        "lh_ffmiddle_geom_1 + lh_mfmiddle_geom_1"
+      ]
+    },
+    "Bb": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 3,
+        "C": 2,
+        "E": 1,
+        "A": 1
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 38.387066331817685,
+      "hold_unwanted_pairs": {
+        "lh_ffproximal_geom_1 + lh_palm_geom_3": 5950,
+        "lh_rfdistal_geom_1 + string_G": 5602,
+        "lh_lfproximal_geom_1 + lh_rfproximal_geom_1": 5572
+      },
+      "press_N": {
+        "E": 0.0,
+        "A": 0.0,
+        "C": 0.06983658285667119,
+        "G": 0.0
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 1.0,
+        "E": 0.0,
+        "A": 0.0
+      },
+      "string_wrong": {
+        "G": {
+          "fret 4 (rfdistal)": 0.9415126050420168,
+          "open": 0.05848739495798319
+        },
+        "E": {
+          "open": 1.0
+        },
+        "A": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 1.0,
+      "approach_unwanted_pairs": [
+        "lh_ffproximal_geom_1 + lh_palm_geom_3",
+        "lh_lfmiddle_geom_1 + lh_rfmiddle_geom_1",
+        "lh_lfmiddle_geom_1 + lh_rfproximal_geom_1"
+      ]
+    },
+    "Bbm": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 3,
+        "C": 1,
+        "E": 1,
+        "A": 1
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 38.508118481486406,
+      "hold_unwanted_pairs": {
+        "lh_ffproximal_geom_1 + lh_palm_geom_3": 5950,
+        "lh_rfdistal_geom_1 + string_G": 5603,
+        "lh_lfproximal_geom_1 + lh_rfproximal_geom_1": 5572
+      },
+      "press_N": {
+        "C": 0.0,
+        "E": 0.0,
+        "A": 0.0,
+        "G": 0.0
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 0.0,
+        "E": 0.0,
+        "A": 0.0
+      },
+      "string_wrong": {
+        "G": {
+          "fret 4 (rfdistal)": 0.9416806722689076,
+          "open": 0.058319327731092434
+        },
+        "C": {
+          "open": 1.0
+        },
+        "E": {
+          "open": 1.0
+        },
+        "A": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 1.0,
+      "approach_unwanted_pairs": [
+        "lh_ffproximal_geom_1 + lh_palm_geom_3",
+        "lh_lfmiddle_geom_1 + lh_rfmiddle_geom_1",
+        "lh_lfmiddle_geom_1 + lh_rfproximal_geom_1"
+      ]
+    },
+    "Bm": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 4,
+        "C": 2,
+        "E": 2,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 0.3691123541008968,
+      "hold_unwanted_pairs": {
+        "lh_rfdistal_geom_1 + string_C": 5950
+      },
+      "press_N": {
+        "C": 0.0,
+        "E": 0.0,
+        "A": 0.0,
+        "G": 0.0035519568423032265
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 0.0,
+        "E": 0.0,
+        "A": 0.0
+      },
+      "string_wrong": {
+        "G": {
+          "muted by rfdistal": 1.0
+        },
+        "C": {
+          "fret 4 (rfdistal)": 1.0
+        },
+        "E": {
+          "open": 1.0
+        },
+        "A": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.204,
+      "approach_unwanted_pairs": [
+        "lh_rfdistal_geom_1 + string_C"
+      ]
+    },
+    "Bm7": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 2,
+        "E": 2,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.0,
+        "C": 0.0,
+        "E": 0.0,
+        "A": 0.30146489793448566
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 0.0,
+        "E": 0.0,
+        "A": 1.0
+      },
+      "string_wrong": {
+        "G": {
+          "open": 1.0
+        },
+        "C": {
+          "open": 1.0
+        },
+        "E": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.188,
+      "approach_unwanted_pairs": [
+        "lh_ffproximal_geom_1 + lh_palm_geom_3"
+      ]
+    },
+    "C": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 0,
+        "E": 0,
+        "A": 3
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "A": 0.15010325044308284
+      },
+      "weakest_press_N": 0.15010325044308284,
+      "force_margin": 0.15010325044308284,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "C#m": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 1,
+        "C": 1,
+        "E": 0,
+        "A": 4
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.09040807452043653,
+        "C": 0.12752984489301988,
+        "A": 0.27834350155185356
+      },
+      "weakest_press_N": 0.09040807452043653,
+      "force_margin": 0.09040807452043653,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "C7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 0,
+        "E": 0,
+        "A": 1
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "A": 0.0904623500433468
+      },
+      "weakest_press_N": 0.0904623500433468,
+      "force_margin": 0.0904623500433468,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Caug": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 1,
+        "C": 0,
+        "E": 0,
+        "A": 3
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.0931339110282916,
+        "A": 0.1398182633861413
+      },
+      "weakest_press_N": 0.0931339110282916,
+      "force_margin": 0.0931339110282916,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Cm": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 3,
+        "E": 3,
+        "A": 3
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 37.179529934492,
+      "hold_unwanted_pairs": {
+        "lh_ffproximal_geom_1 + lh_palm_geom_3": 5950
+      },
+      "press_N": {
+        "C": 0.0,
+        "E": 0.0,
+        "A": 0.0
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 0.0,
+        "E": 0.0,
+        "A": 0.0
+      },
+      "string_wrong": {
+        "C": {
+          "open": 1.0
+        },
+        "E": {
+          "open": 1.0
+        },
+        "A": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.464,
+      "approach_unwanted_pairs": [
+        "lh_ffproximal_geom_1 + lh_palm_geom_3"
+      ]
+    },
+    "Cm_ring": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 3,
+        "E": 3,
+        "A": 3
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "C": 0.0,
+        "E": 0.0,
+        "A": 0.39734772061692625
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 0.0,
+        "E": 0.0,
+        "A": 1.0
+      },
+      "string_wrong": {
+        "C": {
+          "open": 1.0
+        },
+        "E": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Cmaj7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 0,
+        "E": 0,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "A": 0.12970215997762305
+      },
+      "weakest_press_N": 0.12970215997762305,
+      "force_margin": 0.12970215997762305,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Csus4": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 0,
+        "E": 1,
+        "A": 3
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "E": 0.1174155959658172,
+        "A": 0.14082588500494886
+      },
+      "weakest_press_N": 0.1174155959658172,
+      "force_margin": 0.1174155959658172,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "D": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 2,
+        "E": 2,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 1.6411203149777056,
+      "hold_unwanted_pairs": {
+        "lh_ffdistal_geom_1 + lh_mfdistal_geom_1": 5950,
+        "lh_rfdistal_geom_1 + string_E": 5950
+      },
+      "press_N": {
+        "G": 0.0,
+        "C": 0.06674790234212927,
+        "E": 0.0
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 1.0,
+        "E": 0.0,
+        "A": 1.0
+      },
+      "string_wrong": {
+        "G": {
+          "open": 1.0
+        },
+        "E": {
+          "fret 3 (rfdistal)": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.356,
+      "approach_unwanted_pairs": [
+        "lh_ffdistal_geom_1 + lh_mfdistal_geom_1",
+        "lh_rfdistal_geom_1 + string_E"
+      ]
+    },
+    "D7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 0,
+        "E": 2,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.09301254889866345,
+        "E": 0.11038050987972647
+      },
+      "weakest_press_N": 0.09301254889866345,
+      "force_margin": 0.09301254889866345,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Dbarre": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 2,
+        "E": 2,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 34.79796151888295,
+      "hold_unwanted_pairs": {
+        "lh_lfmetacarpal_geom_1 + lh_lfproximal_geom_1": 5950
+      },
+      "press_N": {
+        "G": 0.0,
+        "C": 0.10564413977598562,
+        "E": 0.0
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 1.0,
+        "E": 0.0,
+        "A": 1.0
+      },
+      "string_wrong": {
+        "G": {
+          "open": 1.0
+        },
+        "E": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 1.0,
+      "approach_unwanted_pairs": [
+        "lh_lfdistal_geom_1 + neck",
+        "lh_lfdistal_geom_1 + string_A",
+        "lh_lfdistal_geom_1 + string_C",
+        "lh_lfdistal_geom_1 + string_E",
+        "lh_lfmiddle_geom_1 + lh_rfproximal_geom_1",
+        "lh_lfproximal_geom_1 + lh_rfproximal_geom_1"
+      ]
+    },
+    "Dm": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 2,
+        "E": 1,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.11480609450466396,
+        "C": 0.07416291331147533,
+        "E": 0.3106553930969464
+      },
+      "weakest_press_N": 0.07416291331147533,
+      "force_margin": 0.07416291331147533,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Dm7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 2,
+        "E": 1,
+        "A": 3
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "E": 0.3078694795280655,
+        "G": 0.1102484992588388,
+        "C": 0.06871129710449028,
+        "A": 0.10448740701101095
+      },
+      "weakest_press_N": 0.06871129710449028,
+      "force_margin": 0.06871129710449028,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Dm7barre": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 2,
+        "E": 1,
+        "A": 3
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 26.9147853830271,
+      "hold_unwanted_pairs": {
+        "lh_mfproximal_geom_1 + lh_palm_geom_7": 5950
+      },
+      "press_N": {
+        "G": 0.0,
+        "C": 0.0,
+        "E": 0.07895944417282111,
+        "A": 0.0869333765537818
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 0.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {
+        "G": {
+          "open": 1.0
+        },
+        "C": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.268,
+      "approach_unwanted_pairs": [
+        "lh_mfproximal_geom_1 + lh_palm_geom_7"
+      ]
+    },
+    "Dsus2": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 2,
+        "E": 0,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.12361254124613916,
+        "C": 0.08250644093820723
+      },
+      "weakest_press_N": 0.08250644093820723,
+      "force_margin": 0.08250644093820723,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Dsus2barre": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 2,
+        "E": 0,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.04233069927196153,
+        "C": 0.018706092562258452
+      },
+      "weakest_press_N": 0.018706092562258452,
+      "force_margin": 0.018706092562258452,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "E": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 1,
+        "C": 4,
+        "E": 0,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.09717067552857575,
+        "A": 0.13469400387824018,
+        "C": 0.07829077314663815
+      },
+      "weakest_press_N": 0.07829077314663815,
+      "force_margin": 0.07829077314663815,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "E7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 1,
+        "C": 2,
+        "E": 0,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.2911189568897298,
+        "C": 0.04832554716429551,
+        "A": 0.1376496737332142
+      },
+      "weakest_press_N": 0.04832554716429551,
+      "force_margin": 0.04832554716429551,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Eb": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 3,
+        "E": 3,
+        "A": 1
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 0.062285139634572315,
+      "hold_unwanted_pairs": {
+        "lh_lfdistal_geom_1 + string_E": 5950
+      },
+      "press_N": {
+        "A": 0.09698809845356587,
+        "C": 0.13926177988513527,
+        "E": 0.0
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 0.0,
+        "A": 1.0
+      },
+      "string_wrong": {
+        "E": {
+          "fret 4 (lfdistal)": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Ebarre": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 4,
+        "C": 4,
+        "E": 4,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 40.09440721037847,
+      "hold_unwanted_pairs": {
+        "lh_palm_geom_2 + lh_rfproximal_geom_1": 5950
+      },
+      "press_N": {
+        "A": 0.3562230982267788,
+        "G": 0.0,
+        "C": 0.0,
+        "E": 0.0
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 0.0,
+        "C": 0.0,
+        "E": 0.0,
+        "A": 1.0
+      },
+      "string_wrong": {
+        "G": {
+          "open": 1.0
+        },
+        "C": {
+          "open": 1.0
+        },
+        "E": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.376,
+      "approach_unwanted_pairs": [
+        "lh_palm_geom_2 + lh_rfproximal_geom_1"
+      ]
+    },
+    "Ebbarre": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 3,
+        "E": 3,
+        "A": 1
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 32.974276719204425,
+      "hold_unwanted_pairs": {
+        "lh_palm_geom_2 + lh_rfproximal_geom_1": 5950
+      },
+      "press_N": {
+        "A": 0.09561888985473944,
+        "C": 0.0,
+        "E": 0.0
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 0.0,
+        "E": 0.0,
+        "A": 1.0
+      },
+      "string_wrong": {
+        "C": {
+          "open": 1.0
+        },
+        "E": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.308,
+      "approach_unwanted_pairs": [
+        "lh_palm_geom_2 + lh_rfproximal_geom_1"
+      ]
+    },
+    "Em": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 4,
+        "E": 3,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "A": 0.15137280229867603,
+        "E": 0.2271722099769979,
+        "C": 0.16329913665772772
+      },
+      "weakest_press_N": 0.15137280229867603,
+      "force_margin": 0.15137280229867603,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Em7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 2,
+        "E": 0,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "C": 0.11588795754583113,
+        "A": 0.12481583501046217
+      },
+      "weakest_press_N": 0.11588795754583113,
+      "force_margin": 0.11588795754583113,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "F": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 0,
+        "E": 1,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.09098384469993796,
+        "E": 0.1172081118442325
+      },
+      "weakest_press_N": 0.09098384469993796,
+      "force_margin": 0.09098384469993796,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "F#m": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 1,
+        "E": 2,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.07401821463254724,
+        "C": 0.34657149537020066,
+        "E": 0.08904862373590143
+      },
+      "weakest_press_N": 0.07401821463254724,
+      "force_margin": 0.07401821463254724,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Fm": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 1,
+        "C": 0,
+        "E": 1,
+        "A": 3
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "G": 0.1387054561486064,
+        "E": 0.08621891046152459,
+        "A": 0.1184467915857067
+      },
+      "weakest_press_N": 0.08621891046152459,
+      "force_margin": 0.08621891046152459,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Fmaj7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 2,
+        "C": 4,
+        "E": 1,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "E": 0.15584391199291098,
+        "G": 0.07308615486950164,
+        "C": 0.07574058634691602
+      },
+      "weakest_press_N": 0.07308615486950164,
+      "force_margin": 0.07308615486950164,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "G": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 2,
+        "E": 3,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "C": 0.1087833610829189,
+        "E": 0.12200314410729268,
+        "A": 0.11741248706293654
+      },
+      "weakest_press_N": 0.1087833610829189,
+      "force_margin": 0.1087833610829189,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "G7": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 2,
+        "E": 1,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "C": 0.06963889546525354,
+        "E": 0.3039809737176214,
+        "A": 0.14524377867657087
+      },
+      "weakest_press_N": 0.06963889546525354,
+      "force_margin": 0.06963889546525354,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Gm": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 2,
+        "E": 3,
+        "A": 1
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "A": 0.09300387550515536,
+        "C": 0.08804119816837051,
+        "E": 0.11977669073263228
+      },
+      "weakest_press_N": 0.08804119816837051,
+      "force_margin": 0.08804119816837051,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Gm7": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 2,
+        "E": 1,
+        "A": 1
+      },
+      "hold_unwanted_fraction": 1.0,
+      "hold_unwanted_peak_N": 31.34713715319776,
+      "hold_unwanted_pairs": {
+        "lh_ffproximal_geom_1 + lh_palm_geom_3": 5950
+      },
+      "press_N": {
+        "E": 0.0,
+        "A": 0.0,
+        "C": 0.08447982391010998
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 0.0,
+        "A": 0.0
+      },
+      "string_wrong": {
+        "E": {
+          "open": 1.0
+        },
+        "A": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.264,
+      "approach_unwanted_pairs": [
+        "lh_ffproximal_geom_1 + lh_palm_geom_3"
+      ]
+    },
+    "Gmaj7": {
+      "pass": false,
+      "sound_fraction": 0.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 2,
+        "E": 2,
+        "A": 2
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "C": 0.0,
+        "E": 0.06038600260349815,
+        "A": 0.026195237689466754
+      },
+      "weakest_press_N": 0.0,
+      "force_margin": 0.0,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 0.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {
+        "C": {
+          "open": 1.0
+        }
+      },
+      "strict_pass": false,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    },
+    "Gsus2": {
+      "pass": true,
+      "sound_fraction": 1.0,
+      "samples": 5950,
+      "target_frets": {
+        "G": 0,
+        "C": 2,
+        "E": 3,
+        "A": 0
+      },
+      "hold_unwanted_fraction": 0.0,
+      "hold_unwanted_peak_N": 0.0,
+      "hold_unwanted_pairs": {},
+      "press_N": {
+        "C": 0.2748224544916419,
+        "E": 0.11086338634874351
+      },
+      "weakest_press_N": 0.11086338634874351,
+      "force_margin": 0.11086338634874351,
+      "string_fraction": {
+        "G": 1.0,
+        "C": 1.0,
+        "E": 1.0,
+        "A": 1.0
+      },
+      "string_wrong": {},
+      "strict_pass": true,
+      "approach_unwanted_fraction": 0.0,
+      "approach_unwanted_pairs": []
+    }
+  }
+}
