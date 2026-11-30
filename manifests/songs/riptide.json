@@ -1,0 +1,15 @@
+{
+  "title": "Riptide",
+  "artist": "Vance Joy",
+  "bpm": 102,
+  "bpm_note": "About 102 BPM; source not checked yet.",
+  "meter": "4/4",
+  "pattern": "D.D..UDU",
+  "pattern_note": "Eighth-note slots; one cycle is one bar. Once on Am, once on G, twice on C (user, confirmed 2026-11-21 and 2026-11-28).",
+  "substitutions": {},
+  "sections": {
+    "loop": {"cycles": ["Am@1", "G@1", "C@1", "C@1"], "note": "Intro, verses, pre-chorus and chorus use this loop; the bridge adds Fmaj7 (not written yet)."}
+  },
+  "form": ["loop", "loop"],
+  "sources": ["Ultimate Guitar ukulele chart 1391193 (capo 1 on the record; no capo modelled)"]
+}

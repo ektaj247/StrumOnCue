@@ -1,0 +1,24 @@
+{
+  "title": "Fly Me to the Moon",
+  "artist": "Frank Sinatra",
+  "status": "Confirmed by the user 2026-11-29 (chart from Ultimate Guitar)",
+  "bpm": 120,
+  "meter": "4/4",
+  "pattern": "D.DU.UDU",
+  "pattern_note": "Island strum, confirmed by the user 2026-11-29. One cycle = one bar.",
+  "substitutions": {},
+  "sections": {
+    "a": {"cycles": ["Am@1", "Dm7@1", "G7@1", "Cmaj7@1", "F@1", "Dm@1", "E7@1", "Am@1 A7@5"],
+          "note": "Fly me to the moon ... on Jupiter and Mars. One chord per bar, Am and A7 sharing the last bar (as in the standard 16-bar form)."},
+    "b1": {"cycles": ["Dm7@1", "G7@1", "C@1", "Am@1", "Dm7@1", "G7@1", "C@1", "E@1"],
+           "note": "In other words, hold my hand / In other words, baby kiss me."},
+    "b2": {"cycles": ["Dm7@1", "G7@1", "C@1", "Am@1 E7@5", "Dm7@1", "G7@1", "Fm@1", "C@1"],
+           "note": "In other words, please be true / In other words, I love you (chart: Fm C at the end)."},
+    "instrumental": {"cycles": ["Am@1", "Dm7@1", "G7@1", "Cmaj7@1", "F@1", "Dm@1", "E@1", "Am@1", "Dm7@1", "G7@1", "Em@1 A7@5", "E7@1", "Dm7@1", "G7@1", "C@1", "C@1"],
+                     "note": "Chart: Am Dm7 G7 Cmaj7 F Dm E Am Dm7 G7 Em A7 E7 Dm7 G7 C. Bar grouping is our reading."},
+    "ending": {"cycles": ["Am@1", "Dm7@1", "G7@1", "Cmaj7@1", "F@1", "Dm@1", "E7@1", "Am@1 A7@5", "Dm7@1", "G7@1", "C@1", "Am@1", "Dm7@1", "G7@1", "Dm7@1", "G@1 G7@5", "C@1", "C@1"],
+               "note": "Last verse and the extended ending: Dm7 G7 / Dm7 G G7 C."}
+  },
+  "form": ["a", "b1", "a", "b2", "instrumental", "ending"],
+  "sources": ["Ultimate Guitar chords 335196 (ver 2, key Am, no capo), fetched 2026-11-29. Chart notes: Am7, Dm7 and Fmaj7 suggested as options."]
+}

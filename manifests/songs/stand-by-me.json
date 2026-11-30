@@ -1,0 +1,19 @@
+{
+  "title": "Stand By Me",
+  "artist": "Ben E. King",
+  "status": "Confirmed by the user 2026-11-29 (chart from Ultimate Guitar)",
+  "bpm": 118,
+  "bpm_note": "Ultimate Guitar suggests 120, UkuTabs about 118.",
+  "meter": "4/4",
+  "pattern": "D.mD..m.",
+  "pattern_note": "One cycle = one bar; m = mute by the strumming hand (user, 2026-11-28).",
+  "substitutions": {"D": "Dsus2"},
+  "sections": {
+    "progression": {"cycles": ["A@1", "A@1", "F#m@1", "F#m@1", "D@1", "E@1", "A@1", "A@1"],
+                    "note": "Chart lines: A (When the night has come) / F#m (And the land is dark) / D E A. Bar counts are our reading: A 2, F#m 2, D 1, E 1, A 2 (the usual 8-bar loop)."},
+    "intro": {"cycles": ["A@1", "A@1", "F#m@1", "F#m@1", "D@1", "E@1", "A@1", "A@1"], "note": "Chart: A F#m D E A."}
+  },
+  "form": ["intro", "progression", "progression", "progression", "progression", "progression", "progression", "progression", "progression", "progression", "progression", "progression"],
+  "form_note": "Chart: intro, verse 1 (2 loops), chorus (1), verse 2 (2), chorus (1), instrumental (2), chorus (1), outro (1, fades). Every section is the same loop.",
+  "sources": ["Ultimate Guitar chords 73005 (key A, no capo), fetched 2026-11-29"]
+}

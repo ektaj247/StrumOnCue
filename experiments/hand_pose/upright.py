@@ -46,6 +46,25 @@ def rotation(neck_tilt_deg=NECK_TILT):
     return raise_neck @ UPRIGHT
 
 
+def real_gravity_seed(source, output, neck_tilt_deg=NECK_TILT, g=9.81):
+    """Copy a seed, setting gravity to where 'straight down' points in the ukulele's frame once the scene
+    stands upright. Calibrated in this flat scene, the hands then feel real gravity when shown upright."""
+    import os
+    import shutil
+    source, output = Path(source), Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    down = rotation(neck_tilt_deg).T @ np.array([0., 0., -g])
+    for f in sorted(source.glob('x_30-*.xml')):
+        root = ET.parse(f).getroot()
+        comp = root.find('compiler')
+        comp.set('meshdir', os.path.relpath((source / comp.get('meshdir', '')).resolve(), output))
+        root.find('option').set('gravity', ' '.join(f'{v:.9g}' for v in down))
+        ET.ElementTree(root).write(output / f.name)
+    shutil.copy2(source / 'summary.json', output / 'summary.json')
+    print('gravity in the flat scene:', np.round(down, 3), '-> straight down once upright')
+    return output
+
+
 def stand_upright(root, neck_tilt_deg=NECK_TILT, height=HEIGHT):
     rot = rotation(neck_tilt_deg)
     quat = np.zeros(4)
@@ -57,8 +76,12 @@ def stand_upright(root, neck_tilt_deg=NECK_TILT, height=HEIGHT):
             world.remove(child)
             rig.append(child)
     world.append(rig)
-    gravity = rot @ np.array([0., 0., -9.81])
-    root.find('option').set('gravity', ' '.join(f'{v:.9g}' for v in gravity))
+    # Turn the scene's own gravity with it (MuJoCo's default if unset). For a scene calibrated with
+    # real_gravity_seed() this gives straight down; for the original flat calibration, it keeps the
+    # physics identical to calibration (gravity into the back of the instrument).
+    option = root.find('option')
+    flat = np.array((option.get('gravity') or '0 0 -9.81').split(), dtype=float)
+    option.set('gravity', ' '.join(f'{v:.9g}' for v in rot @ flat))
 
 
 def wrapped(original, root, repo, **kwargs):
@@ -69,6 +92,11 @@ def wrapped(original, root, repo, **kwargs):
 
 def install():
     bimanual.add_right_hand = functools.partial(wrapped, bimanual.add_right_hand)
+
+
+if __name__ == '__main__':
+    # python experiments/hand_pose/upright.py <seed in> <seed out>   (real-gravity seed)
+    real_gravity_seed(sys.argv[1], sys.argv[2])
 
 
 def front_camera(camera, m, d, distance=.75, offset=(.17, .02, 0.)):

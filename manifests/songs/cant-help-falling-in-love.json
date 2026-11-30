@@ -1,0 +1,18 @@
+{
+  "title": "Can't Help Falling in Love",
+  "artist": "Elvis Presley",
+  "status": "Confirmed by the user 2026-11-29 (chart from Ultimate Guitar)",
+  "bpm": 67,
+  "meter": "3/4",
+  "pattern": "D.dudu",
+  "pattern_note": "Cozy waltz, one cycle = one 3/4 bar (confirmed 2026-11-21). Six eighth-note slots (1 & 2 & 3 &); in the intro the G takes beat 3 (slot 5).",
+  "substitutions": {},
+  "sections": {
+    "intro": {"cycles": ["C@1 G@5", "C@1"], "note": "Chart: | C G | C |."},
+    "verse": {"cycles": ["C@1", "Em@1", "Am@1", "Am@1", "F@1", "C@1", "G@1", "G@1", "F@1", "G@1", "Am@1", "F@1", "C@1", "G@1", "C@1", "C@1"],
+              "note": "Chart lines: C Em Am F C G (Wise men say only fools rush in) / F G Am F C G C (But I can't help falling in love with you). One chord per bar with Am, G and the final C held two bars is our reading; the chart does not give bar lengths."}
+  },
+  "form": ["intro", "verse", "verse"],
+  "left_out": "Chorus (Em B7 ... A7 Dm7 G): B7 fails on this hand. Verse 3 repeats the verse.",
+  "sources": ["Ultimate Guitar ukulele chords 1482967 (capo 2 on the chart; no capo modelled), 67 BPM, fetched 2026-11-29"]
+}

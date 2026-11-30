@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="886" height="770" viewBox="0 0 886 770" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<style>.title{font-size:18px;font-weight:600;text-anchor:middle;fill:#222}.frets{font-size:11px;text-anchor:middle;fill:#666}.small{font-size:10px;text-anchor:middle;fill:#777}.string{stroke:#555;stroke-width:1.2}.fret{stroke:#999;stroke-width:1}.nut{stroke:#222;stroke-width:5}.open{fill:none;stroke:#555;stroke-width:1.4}.fingertip{fill:#7a1f2b}.bar{fill:#b8860b;opacity:.9}.dot{font-size:12px;font-weight:700;text-anchor:middle;fill:#fff}.line{font-size:10.5px;fill:#333}.status{font-size:10.5px;font-weight:600}</style>
+<rect width="886" height="770" fill="#fff"/>
+<text x="12" y="28" font-size="18" font-weight="600" fill="#222">Viva la Vida (Coldplay): strum chart</text>
+<text x="12" y="50" font-size="12" fill="#444">Pattern d.d.d.dd.d.dd.d. on repeat, 138 BPM: each slot is an eighth note (0.217 s), one cycle is 16 slots (two bars, 3.48 s).</text>
+<text x="12" y="68" font-size="12" fill="#444">D is played as Dsus2 (2 2 0 0): D fails physics on this hand; Dsus2 is a common substitute and passes.</text>
+<g transform="translate(0,80)">
+<text x="90.0" y="28" class="title">C</text>
+<text x="90.0" y="46" class="frets">0 0 0 3</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="150.0" r="11" class="fingertip"/>
+<text x="135" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">ring fingertip: A3</text>
+<text x="8" y="260" class="status" fill="#666666"></text>
+</g>
+<g transform="translate(190,80)">
+<text x="90.0" y="28" class="title">Dsus2 (D in the original)</text>
+<text x="90.0" y="46" class="frets">2 2 0 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">M</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">R</text>
+<text x="8" y="234" class="line">middle fingertip: G2</text>
+<text x="8" y="248" class="line">ring fingertip: C2</text>
+<text x="8" y="260" class="status" fill="#666666"></text>
+</g>
+<g transform="translate(380,80)">
+<text x="90.0" y="28" class="title">G</text>
+<text x="90.0" y="46" class="frets">0 2 3 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">I</text>
+<circle cx="105" cy="150.0" r="11" class="fingertip"/>
+<text x="105" y="155.0" class="dot">R</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">M</text>
+<text x="8" y="234" class="line">index fingertip: C2</text>
+<text x="8" y="248" class="line">ring fingertip: E3</text>
+<text x="8" y="262" class="line">middle fingertip: A2</text>
+<text x="8" y="260" class="status" fill="#666666"></text>
+</g>
+<g transform="translate(570,80)">
+<text x="90.0" y="28" class="title">Em</text>
+<text x="90.0" y="46" class="frets">0 4 3 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">I</text>
+<circle cx="105" cy="150.0" r="11" class="fingertip"/>
+<text x="105" y="155.0" class="dot">M</text>
+<circle cx="75" cy="182.0" r="11" class="fingertip"/>
+<text x="75" y="187.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: A2</text>
+<text x="8" y="248" class="line">middle fingertip: E3</text>
+<text x="8" y="262" class="line">ring fingertip: C4</text>
+<text x="8" y="260" class="status" fill="#666666"></text>
+</g>
+<text x="12" y="370" font-size="11" fill="#555">slot</text>
+<text x="12" y="386" font-size="11" fill="#555">count</text>
+<text x="143.0" y="370" font-size="11" text-anchor="middle" fill="#555">1</text>
+<text x="143.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="700">1</text>
+<text x="189.0" y="370" font-size="11" text-anchor="middle" fill="#555">2</text>
+<text x="189.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="400">&amp;</text>
+<text x="235.0" y="370" font-size="11" text-anchor="middle" fill="#555">3</text>
+<text x="235.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="700">2</text>
+<text x="281.0" y="370" font-size="11" text-anchor="middle" fill="#555">4</text>
+<text x="281.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="400">&amp;</text>
+<text x="327.0" y="370" font-size="11" text-anchor="middle" fill="#555">5</text>
+<text x="327.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="700">3</text>
+<text x="373.0" y="370" font-size="11" text-anchor="middle" fill="#555">6</text>
+<text x="373.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="400">&amp;</text>
+<text x="419.0" y="370" font-size="11" text-anchor="middle" fill="#555">7</text>
+<text x="419.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="700">4</text>
+<text x="465.0" y="370" font-size="11" text-anchor="middle" fill="#555">8</text>
+<text x="465.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="400">&amp;</text>
+<text x="511.0" y="370" font-size="11" text-anchor="middle" fill="#555">9</text>
+<text x="511.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="700">1</text>
+<text x="557.0" y="370" font-size="11" text-anchor="middle" fill="#555">10</text>
+<text x="557.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="400">&amp;</text>
+<text x="603.0" y="370" font-size="11" text-anchor="middle" fill="#555">11</text>
+<text x="603.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="700">2</text>
+<text x="649.0" y="370" font-size="11" text-anchor="middle" fill="#555">12</text>
+<text x="649.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="400">&amp;</text>
+<text x="695.0" y="370" font-size="11" text-anchor="middle" fill="#555">13</text>
+<text x="695.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="700">3</text>
+<text x="741.0" y="370" font-size="11" text-anchor="middle" fill="#555">14</text>
+<text x="741.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="400">&amp;</text>
+<text x="787.0" y="370" font-size="11" text-anchor="middle" fill="#555">15</text>
+<text x="787.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="700">4</text>
+<text x="833.0" y="370" font-size="11" text-anchor="middle" fill="#555">16</text>
+<text x="833.0" y="386" font-size="12" text-anchor="middle" fill="#222" font-weight="400">&amp;</text>
+<line x1="120" y1="394" x2="120" y2="624" stroke="#999" stroke-width="1.5"/>
+<line x1="488" y1="394" x2="488" y2="624" stroke="#999" stroke-width="1.5"/>
+<line x1="856" y1="394" x2="856" y2="624" stroke="#999" stroke-width="1.5"/>
+<text x="12" y="426" font-size="12" font-weight="600" fill="#222">cycle 1</text>
+<rect x="122" y="404" width="318" height="30" rx="6" fill="#7a1f2b"/>
+<text x="130" y="424" font-size="14" font-weight="700" fill="#fff">C  (7 slots)</text>
+<rect x="444" y="404" width="410" height="30" rx="6" fill="#b8860b"/>
+<text x="452" y="424" font-size="14" font-weight="700" fill="#fff">Dsus2  (9 slots)</text>
+<line x1="143.0" y1="454" x2="143.0" y2="486" stroke="#222" stroke-width="3"/>
+<path d="M136.0,477 L143.0,486 L150.0,477" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="189.0" cy="470" r="3" fill="#bbb"/>
+<line x1="235.0" y1="454" x2="235.0" y2="486" stroke="#222" stroke-width="3"/>
+<path d="M228.0,477 L235.0,486 L242.0,477" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="281.0" cy="470" r="3" fill="#bbb"/>
+<line x1="327.0" y1="454" x2="327.0" y2="486" stroke="#222" stroke-width="3"/>
+<path d="M320.0,477 L327.0,486 L334.0,477" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="373.0" cy="470" r="3" fill="#bbb"/>
+<line x1="419.0" y1="454" x2="419.0" y2="486" stroke="#222" stroke-width="3"/>
+<path d="M412.0,477 L419.0,486 L426.0,477" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<line x1="465.0" y1="454" x2="465.0" y2="486" stroke="#222" stroke-width="3"/>
+<path d="M458.0,477 L465.0,486 L472.0,477" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="511.0" cy="470" r="3" fill="#bbb"/>
+<line x1="557.0" y1="454" x2="557.0" y2="486" stroke="#222" stroke-width="3"/>
+<path d="M550.0,477 L557.0,486 L564.0,477" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="603.0" cy="470" r="3" fill="#bbb"/>
+<line x1="649.0" y1="454" x2="649.0" y2="486" stroke="#222" stroke-width="3"/>
+<path d="M642.0,477 L649.0,486 L656.0,477" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<line x1="695.0" y1="454" x2="695.0" y2="486" stroke="#222" stroke-width="3"/>
+<path d="M688.0,477 L695.0,486 L702.0,477" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="741.0" cy="470" r="3" fill="#bbb"/>
+<line x1="787.0" y1="454" x2="787.0" y2="486" stroke="#222" stroke-width="3"/>
+<path d="M780.0,477 L787.0,486 L794.0,477" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="833.0" cy="470" r="3" fill="#bbb"/>
+<line x1="442" y1="398" x2="442" y2="494" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="12" y="546" font-size="12" font-weight="600" fill="#222">cycle 2</text>
+<rect x="122" y="524" width="318" height="30" rx="6" fill="#2b5d7a"/>
+<text x="130" y="544" font-size="14" font-weight="700" fill="#fff">G  (7 slots)</text>
+<rect x="444" y="524" width="410" height="30" rx="6" fill="#4f7a2b"/>
+<text x="452" y="544" font-size="14" font-weight="700" fill="#fff">Em  (9 slots)</text>
+<line x1="143.0" y1="574" x2="143.0" y2="606" stroke="#222" stroke-width="3"/>
+<path d="M136.0,597 L143.0,606 L150.0,597" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="189.0" cy="590" r="3" fill="#bbb"/>
+<line x1="235.0" y1="574" x2="235.0" y2="606" stroke="#222" stroke-width="3"/>
+<path d="M228.0,597 L235.0,606 L242.0,597" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="281.0" cy="590" r="3" fill="#bbb"/>
+<line x1="327.0" y1="574" x2="327.0" y2="606" stroke="#222" stroke-width="3"/>
+<path d="M320.0,597 L327.0,606 L334.0,597" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="373.0" cy="590" r="3" fill="#bbb"/>
+<line x1="419.0" y1="574" x2="419.0" y2="606" stroke="#222" stroke-width="3"/>
+<path d="M412.0,597 L419.0,606 L426.0,597" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<line x1="465.0" y1="574" x2="465.0" y2="606" stroke="#222" stroke-width="3"/>
+<path d="M458.0,597 L465.0,606 L472.0,597" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="511.0" cy="590" r="3" fill="#bbb"/>
+<line x1="557.0" y1="574" x2="557.0" y2="606" stroke="#222" stroke-width="3"/>
+<path d="M550.0,597 L557.0,606 L564.0,597" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="603.0" cy="590" r="3" fill="#bbb"/>
+<line x1="649.0" y1="574" x2="649.0" y2="606" stroke="#222" stroke-width="3"/>
+<path d="M642.0,597 L649.0,606 L656.0,597" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<line x1="695.0" y1="574" x2="695.0" y2="606" stroke="#222" stroke-width="3"/>
+<path d="M688.0,597 L695.0,606 L702.0,597" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="741.0" cy="590" r="3" fill="#bbb"/>
+<line x1="787.0" y1="574" x2="787.0" y2="606" stroke="#222" stroke-width="3"/>
+<path d="M780.0,597 L787.0,606 L794.0,597" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="833.0" cy="590" r="3" fill="#bbb"/>
+<line x1="442" y1="518" x2="442" y2="614" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="12" y="648" font-size="11" fill="#444">Arrow down: downstroke (G to A). Grey dot: no strum, the hand stays off the strings. Bold count: on the beat. Grey lines: bar lines.</text>
+<text x="12" y="665" font-size="11" fill="#444">Red dashed line: chord change inside the cycle. The other change is at slot 1 of the next cycle.</text>
+<text x="12" y="682" font-size="11" fill="#444">Intro, verses, interludes and outro: the C D G Em loop on repeat. Not in the demo: the chorus ending C D Bm Em (Bm fails).</text>
+<text x="12" y="699" font-size="11" fill="#444">Pattern and chord timing: the user (2026-11-23).</text>
+<text x="12" y="716" font-size="11" fill="#444">Chords: Ultimate Guitar ukulele chart 1383292 (capo 1 on the record; no capo modelled, so it sounds a semitone low).</text>
+<text x="12" y="733" font-size="11" fill="#444">Tempo: 138 BPM (Ultimate Guitar, Hooktheory).</text>
+</svg>

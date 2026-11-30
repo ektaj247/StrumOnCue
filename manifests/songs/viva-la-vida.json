@@ -1,0 +1,15 @@
+{
+  "title": "Viva la Vida",
+  "artist": "Coldplay",
+  "bpm": 138,
+  "meter": "4/4",
+  "pattern": "d.d.d.dd.d.dd.d.",
+  "pattern_note": "Eighth-note slots; one cycle is two bars. Chords change at slots 1 and 8 (7 + 9 slots). User, 2026-11-23.",
+  "substitutions": {"D": "Dsus2"},
+  "sections": {
+    "loop": {"cycles": ["C@1 Dsus2@8", "G@1 Em@8"], "note": "Intro, verses, interludes and outro all use this loop."}
+  },
+  "form": ["loop", "loop", "loop", "loop"],
+  "left_out": "Choruses: their last line needs Bm, which fails on this hand.",
+  "sources": ["Ultimate Guitar ukulele chart 1383292 (capo 1 on the record; no capo modelled)", "Tempo: Ultimate Guitar, Hooktheory"]
+}
