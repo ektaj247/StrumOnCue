@@ -2,7 +2,7 @@
 
 CSCI 645, Fall 2026. Ekta Jichkar and Jithin Rajan.
 
-This file collects everything we will need for the final report and the presentation. It starts from the proposal ([Final_Project_Proposal.pdf](../Final_Project_Proposal.pdf)) and records where the project has gone since, including work beyond the proposal.
+This file collects everything we will need for the final report and the presentation. The project is about **robot manipulation**; music is the testbed ([manipulation.md](manipulation.md)). What comes next: [roadmap.md](roadmap.md). Risks and trade-offs of each choice: [risks.md](risks.md). Index of all docs: [README.md](README.md). It starts from the proposal ([Final_Project_Proposal.pdf](Final_Project_Proposal.pdf)) and records where the project has gone since, including work beyond the proposal.
 
 How to use it:
 
@@ -14,7 +14,7 @@ How to use it:
 
 ## 0. Status at a glance
 
-Last updated: 2026-11-21. Demo: December 3.
+Last updated: 2026-11-23. Demo: December 3.
 
 | Part | Status | Source |
 |---|---|---|
@@ -26,16 +26,17 @@ Last updated: 2026-11-21. Demo: December 3.
 | RL environment, left hand, chords only | Built and checked | [rl-fretting.md](rl-fretting.md) |
 | RL Run 1 | Done: 80% of changes held, changes into G fail | [rl-fretting.md](rl-fretting.md) (run log on `jith`) |
 | RL Run 2 (fix for G) | Code on `jith` only, **results TODO** | commit `5f8b85f` |
-| Strum patterns P2, P3 and tempos 90, 110 | **TODO**: scripted strummer plays downstrokes at 70 BPM only | |
+| Strum patterns and tempos | Done as an experiment (2026-11-28): the swinging hand plays any pattern (down, up, mute) at any tempo; the benchmark's P1–P3 at 110 BPM and every demo pattern (67–138 BPM) play every note, onsets within ±5 ms. Chord changes during a pattern come with the song compiler | [experiments/hand_pose/README.md](../experiments/hand_pose/README.md), step 60 |
 | Timing (tempo or deadline) in the RL task | **TODO** | |
 | H1: event goals vs. symbolic goals | **TODO** | |
 | H2: one policy for both hands | **TODO**, **OPEN** whether to keep it | |
 | Held-out evaluation | **TODO**, deliberately not run until setup is frozen | |
 | Human-like fretting grip (scripted player) | Done as an experiment: all four chords verified with physics, 10/10 training changes, 240/240 notes with both hands. Not yet adopted into `strum/` | [experiments/hand_pose/README.md](../experiments/hand_pose/README.md) |
+| Chord table (frozen 2026-11-23) | **28 chords** pass physics in the human-like grip with real gravity and soft fingertip pad A, under both the sound rule (main score) and the strict rule (second score): 27 of 29 open chords (D and Eb fail) and barre Dsus2. Barre chords are closed: this hand cannot bend its fingertip joint backward on its own (controlled test: 1 of 14 feasible as built, 6 of 14 with that one freedom) | [chords/chord-table.md](chords/chord-table.md); hand-pose log steps 24–59 |
 | Swinging strumming hand, down and up strokes | Done as an experiment: 240/240 notes, mean onset error 0.36 ms | same |
 | Upright scene, red concert-ukulele look | Done as an experiment, visual only; results identical to the flat scene | same |
 | Video rendering | Works on Windows: 17 s, 1280x720, 30 fps clip (silent) | `outputs/demo/` (not in Git) |
-| Sound from detected notes | **TODO** | |
+| Sound from detected notes | Done as an experiment (2026-11-29): plucked-string synthesis from the detected notes, mutes stop notes; real-time video with sound | hand-pose log step 64 |
 | Report figures, slides | **TODO**. Demo stills and one clip exist. | |
 
 ---
@@ -69,14 +70,27 @@ This is a narrower, more testable version of the proposal's RQ. It treats the ri
 
 **OPEN:** decide with both of us whether the final report keeps H2 as a main result, a stretch goal, or a limitation. See [section 8](#8-beyond-the-proposal).
 
+### 2.4 Framing option: "Learning to Play Ukulele with Robot Hands" (proposed 2026-11-23, to decide)
+
+Luo et al. (2024, "Learning to Play Guitar with Robotic Hands") and Synchronize Dual Hands (arXiv 2409.16629, 2024) play guitar with RL, but treat strings as virtual: a string counts as pressed when any finger part comes within 6 mm of it. This project checks every chord with real contact (MuJoCo physics, at least 0.01 N on the right string inside the right fret for 95% of a 60 s hold, nothing else touching), and has found limits that a virtual-string setup cannot show (barre chords need a fingertip that bends backward; fingers crowd in three-finger shapes). A ukulele counterpart of Luo et al. with physical contact is a natural framing for the report and the demo.
+
+- **Research question it targets (RQ-B):** under physically simulated contact, which chords and song sections can a Shadow Hand fret, what limits the rest (the hand's kinematics, finger crowding, the contact model), and how close does a learned fretting policy come to the scripted reference on held-out songs?
+- **Value:** it turns the chord experiments (sections 6.1 and 8) into results rather than preparation, and gives the demo a clear claim. It complements the proposal's RQ (compositional generalization, section 2.2); it does not replace it.
+- **Cost now:** writing only; the experiments exist. The learned-policy part needs the RL work in section 7.
+- **Working title (user, 2026-11-28; may still change):** *Strum on Cue: Ukulele Playing with Dexterous Robot Hands*.
+- **Title options considered.** The user approved the framing but found "Learning to Play Ukulele with Robot Hands" too close to Luo et al. (2026-11-23). Options: (1) *Beyond Virtual Strings: Ukulele Playing with Dexterous Robot Hands under Real Contact*; (2) *Strum on Cue: Physically Grounded Ukulele Playing with Dexterous Robot Hands* (recommended; keeps the project name, can take (1) as its subtitle); (3) *What a Robot Hand Can Fret: Contact-Verified Chords and Songs on a Simulated Ukulele*; (4) *Fretting Under Contact: Two Dexterous Hands Playing Ukulele in Physics Simulation*.
+
+
 ---
 
 ## 3. Related work
 
-**TODO:** write up from [references.md](../references.md) and the proposal's reference list. Points to make:
+**TODO:** write up from [references.md](references.md) and the proposal's reference list. Points to make:
 
 - **Piano:** RoboPianist (two Shadow Hands in MuJoCo) and follow-ups: multi-song policies (PianoMime), scale (RP1M, Chen et al.), loudness (CANTABILE), diffusion policies (PANDORA), hardware (HandelBot). None test held-out combinations.
-- **Guitar:** Luo et al. learn fretting with RL and script plucking with IK; our H2 baseline adapts this. Xu and Wang synchronize separately trained hands but do not test held-out tasks.
+- **Guitar:** Luo et al. learn fretting with RL and script plucking with IK; our H2 baseline adapts this. Fingerings come from a brute-force search tuned to human habits. Xu and Wang (Synchronize Dual Hands, arXiv 2409.16629) synchronize separately trained hands but do not test held-out tasks. **Contact:** their strings are not simulated; a string counts as pressed when a finger part is within 6 mm, and a finger's middle or base segment may press only when within 5° of flat. Ours is physical contact with a force threshold and no other contact allowed, which is why we can report hand limits (barre chords, crowding) they cannot.
+- **Piano in mjlab:** a two-stage RL curriculum (Biomimetics 2026) trains a robot hand in mjlab, gives the policy an explicit finger-to-key assignment, and plays a real piano (F1 0.83–0.95). Ideas we adopt at RL time are listed in section 7.7.
+- **Hands:** robot hands built with a fingertip joint that bends backward (ARISTO Hand, arXiv 2605.30508) or with soft fingertip pads (PLATO Hand, arXiv 2602.05156); both relate to our barre finding. Details: [research/published-work.md](research/published-work.md).
 - **Drumming:** DexDrummer finds residual RL on a kinematic plan beats RL from scratch. This is relevant to us because we already have a working kinematic plan (the IK planner).
 - **Compositional generalization:** Gao et al. (RSS 2024).
 - **Tools:** MuJoCo, mjlab (GPU MuJoCo via MuJoCo Warp), mjlab_hand Shadow Hand task code, PPO.
@@ -181,7 +195,21 @@ What it took, each found by a failed check:
 - **Idle fingers move out of the way.** Otherwise the middle finger, reaching for the far G string at its sideways joint limit, hits the resting ring finger.
 - **The standard G fingering** (index C2, middle A2, ring E3) instead of the project's (middle C2, index A2). With the old fingering, the index finger rolled over the fret-2 wire.
 
-Adopting the grip into the project would change the planner (idle fingers) and the chord table (G fingering), so it belongs in the single table freeze (section 8). The full log of 23 steps, including two scripting bugs found by looking at pictures, is in [experiments/hand_pose/README.md](../experiments/hand_pose/README.md).
+Adopting the grip into the project would change the planner (idle fingers) and the chord table (G fingering), so it belongs in the single table freeze (section 8).
+
+**Ten chords (2026-11-21).** The roadmap's six extra chords (A, Dm, A7, C7, G7, E7) were added with the standard chart fingerings. In the same forearm pose, A, A7 and C7 passed at once. Dm, G7 and E7 failed: each needs two fingers on fret 2 and one on fret 1, and the far finger could not reach back. What was tried, in order:
+
+| Idea | Result | What it taught |
+|---|---|---|
+| Every other fingering (24 per chord) | none pass | The pose, not the fingering, is the limit |
+| Wrist tilt per chord | notes reached, but fingertips overlap by 2 mm | The wrist side-tilt hits its joint limit |
+| **Forearm slide along the neck** (−15 to +120 mm), plus tilt | all ten pass the static check; **8 of 10 with physics** | Sliding 9 mm toward the nut is what a player's arm does. The range is also sized for a capo later. |
+| Spreading the fingers before landing | not applied | The remaining failures happen after landing, not in transit |
+| Aim further behind the wire / wider shared-fret margin | **margin 3 mm: 9 of 10 with physics** (G7 now passes) | Fingers sharing a fret sit near a wire, and a settling fingertip rolls over it. No single setting helps every chord. |
+
+Result: C, Am, F, G, A, A7, C7, G7 and E7 are verified with physics in the human-like grip (72 chord changes among nine chords). The same nine pass with **real gravity** (straight down in the upright scene, calibrated for it), and both hands play 240/240 notes upright with real gravity.
+
+**More open-position chords.** Thirteen more chords within fret 3 and without barre were tested, chosen as minimal pairs and families (G, Gm, Gsus2 differ only on the A string; F#m and Amaj7 each differ from A on one string; Csus4 and Caug each add one finger to C). With real gravity, **18 of 23 chords** pass physics: C, Am, F, G, A, A7, C7, G7, E7, Gm, Em7, Cmaj7, D7, F#m, Amaj7, Csus4, Gsus2, Caug. The five that fail (Dm, D, Dsus2, Fm, Eb) put two or three fingers on fret 2 across the far strings, or use the little finger. Dm still fails, with its middle finger on fret 1. The forearm slide changes the planner, the RL scene and its action space, so adopting it belongs in the table freeze. The full log of 23 steps, including two scripting bugs found by looking at pictures, is in [experiments/hand_pose/README.md](../experiments/hand_pose/README.md).
 
 ---
 
@@ -245,6 +273,19 @@ Changes: (1) hold periods, where with probability 0.25 the new target equals the
 
 **TODO:** results. The code is on `jith` (commit `5f8b85f`), not yet on `main`.
 
+### 7.7 Ideas from published work, to adopt when RL training resumes (documented 2026-11-23)
+
+Not implemented yet: the RL code cannot be run on this machine (no mjlab), and each item changes the reward or the observation, so it belongs with the single table freeze and a test run.
+
+| Idea | Source | Why we would adopt it | Change |
+|---|---|---|---|
+| Tell the policy which finger presses which string | Two-stage RL piano curriculum in mjlab (Biomimetics 2026): a fingering grid in the observation and a per-finger reward | Our reward already scores each assigned finger (`reach`), but the observation gives only frets per string (7.1), so the policy must guess the assignment; the piano work found the explicit assignment reduced ambiguity | add a finger-to-string one-hot to the actor observation; or keep it as an ablation for H1 (goal format) |
+| Two-stage curriculum | same | Find the notes first with weak smoothness penalties, then resume from that checkpoint with stronger ones and a finger-speed limit (6.5 rad/s there); it also covers the "finger speed cap" item of the table freeze | stage 1: current weights with `action_rate` reduced; stage 2: resume, restore penalties, add a speed cap |
+| Weight multi-finger chords more | same (x1.08 for two keys, x1.15 for three or more) | Stabilizes learning of chords, which are all multi-finger here | scale `chord_ok` by the number of fretted strings |
+| Reward keeping open strings clear | Synchronize Dual Hands (arXiv 2409.16629): `min((d / 7 mm)^2, 1)` per open string, d = closest finger part | Our `clear` term only lifts unused fingertips; an open string is muted by any finger part touching it, which the unwanted-contact penalty catches only after contact | add one term per open string from the closest finger segment distance |
+| Look-ahead over the next chords with their timers | same (five future notes) | Songs (section 8) need the next chord early, to start moving before the deadline | stage 2 (timing) observation |
+| Tempo variation ±20 BPM in training | same | Robustness to tempo for songs | at the timing stage |
+
 ### 7.6 Figures to make
 
 - **TODO** Training curves from W&B (`transition_success`, `clean_success`, `chord_ok`).
@@ -271,6 +312,8 @@ Candidate directions, not yet committed. Each says what it would show and what i
 | **Human-like fretting grip** | The hand holds the neck as a player does. A more realistic contact problem, and the look the demo needs. | Done in the experiment; adoption needs a planner change and the standard G fingering | **Done (experiment)**, see 6.1 |
 | **Swinging strumming hand, down and up strokes** | Upstrokes as real notes, from a forearm swing instead of a sliding stage | Done in the experiment | **Done (experiment)** |
 | **Upright scene, concert-ukulele look** | Presentation only. Gravity is turned with the scene, so physics and results are unchanged. | Done in the experiment | **Done (experiment)** |
+| **Forearm slide and wrist tilt per chord** | The fretting arm shifts along the neck as a player's does; needed for low-fret chords, and later for a capo | Done in the experiment; adoption changes the RL action space | **Done (experiment)**, 9 of 10 chords |
+| **Bendable strings (deformable-object manipulation)** | Strings that bend under the finger and must be pressed onto the fret; the strumming hand brushes real strings. Turns the task into manipulating tensioned deformable linear objects, where force matters (roughly 1.5–2.5 N per string near fret 2, against 0.06–0.46 N today). | Several days. MuJoCo Warp (used by mjlab) has no mesh-to-flex contact, so the plan is a string of short rigid pieces and springs; Newton and Isaac Lab are free alternatives. Research and plan: [future/deformable-strings.md](future/deformable-strings.md) | **Planned next, after the current goals** |
 | **Single table freeze** | Collect every chord-table change (finger speed cap, six more chords, human-like grip, barre chords if they pass) into one table, so the policy is retrained once before the demo, not twice | Planning | **OPEN** |
 
 **Predictions first.** Before any held-out evaluation, we commit our predictions to `docs/`, so the git history shows they came first.
@@ -293,8 +336,9 @@ Candidate directions, not yet committed. Each says what it would show and what i
 - The fretting forearm and the ukulele are fixed in space. This models a supported-instrument robot, not a human grip.
 - Strings are rigid: no bending, plucking physics or audio.
 - The right hand does not collide with the strings; its notes come from geometric crossings.
-- The project's scripted strummer plays only downstrokes at 70 BPM so far. The experimental swinging hand adds upstrokes, still at 70 BPM.
-- In the upright presentation scene, gravity is turned with the instrument so the physics matches calibration. It points into the back of the ukulele, not toward the floor.
+- The project's scripted strummer plays only downstrokes at 70 BPM. The experimental swinging hand plays any pattern (down, up, mute) at any tested tempo (67–138 BPM), over a held chord; mutes rely on right-hand/string collisions being off (the hand overlaps a string by 3.2 mm), and loudness is not modelled.
+- In the first upright presentation scene, gravity was turned with the instrument so the physics matched calibration, pointing into the back of the ukulele. The nine-chord setting is now calibrated for real gravity (straight down when upright); the four-chord demo clip still uses the earlier setting.
+- The ukulele is fixed in space (no stand dynamics), and pressing forces are 0.06–0.46 N per string, well above the 0.01 N threshold but below what a real nylon string needs (about 1–3 N).
 - The left hand is the upstream Shadow Hand plus our J1 = J2 coupling.
 - Finger actuators are strong for their link masses, so movement times are unrealistically short.
 - Only two held-out chord changes.
@@ -319,7 +363,7 @@ Draft slide list:
 8. Fix for G (Run 2 or later).
 9. Timing results (ready margin, advance notice).
 10. Held-out results vs. matched training changes.
-11. Limitations and what we would do next.
+11. Limitations and what we would do next, led by the bendable-string experiment (deformable-object manipulation) and its results.
 
 Assets to produce: split grid, training curves, results bar charts, sound for the clips. Already made (in `outputs/demo/`, not in Git): stills of each chord mid-strum and the ukulele alone, and a 17 s C–Am–C clip of the upright scene, all from `experiments/hand_pose/render_demo.py`.
 
@@ -334,7 +378,16 @@ Assets to produce: split grid, training curves, results bar charts, sound for th
 - 2026-11-10: RL environment built; outside review found three evaluation faults, all fixed; Run 1 trained.
 - 2026-11-12: Run 2 changes committed on `jith`.
 - 2026-11-19: `main` merged into `ek`; this report started. Human-like grip experiment begun.
-- 2026-11-21: human-like grip verified with physics (4/4 chords, 10/10 changes, 240/240 notes); swinging strumming hand with upstrokes; upright scene and concert-ukulele look; first video rendered. Committed as `experiments/hand_pose/` (4184ac5).
+- 2026-11-21: human-like grip verified with physics (4/4 chords, 10/10 changes, 240/240 notes); swinging strumming hand with upstrokes; upright scene and concert-ukulele look; first video rendered. Committed as `experiments/hand_pose/` (4184ac5). Six more chords tried in the human-like grip; with a forearm slide, per-chord wrist tilt and a 3 mm shared-fret margin, 9 of 10 chords verified with physics (Dm fails). Found a label bug: calibration treats any label starting with "G" as G, which would turn G7 into G. Recalibrated the nine chords for real gravity (same 9/10); both hands 240/240 upright with real gravity. Decided to choose the ten-chord held-out groups before running new chord changes. Thirteen more open-position chords tested: 18 of 23 pass physics with real gravity. Checked bendable strings: possible in native MuJoCo, blocked in MuJoCo Warp by missing mesh-to-flex contact; planned as the next experiment after the current goals, starting from a string of linked rigid pieces.
+
+- 2026-11-21 (later): 6 mm nut-side margin for fingers sharing a fret: Dm passes for the first time; 20 of 23 open chords. Fret-4 chords added (Em, Fmaj7, E, C#m); 23 of 27 pass, Fmaj7 with the little finger on C4. Barre support built (one finger on several strings); 1 of 12 barre chords passes statically. Thumb clear-pose option and higher lift tested (higher lift rejected). Palm contact found to be a collision-shape artifact; a narrow exception prepared, decision pending. Song list final at seven. Risk register started ([risks.md](risks.md)); manipulation scope reviewed ([manipulation.md](manipulation.md)).
+- 2026-11-22/23: E and Fm pass (fingers spread before landing; planner keeps pressing fingers off the palm): 27 of 29 open chords under the strict rule. Barre chords got their own hand placement (two short forearm moves). The first barre physics run was void: the new move pushed the wrist into a floor plane that holds nothing up and that the static check ignored. With the floor out of reach, barre Dsus2 passes physics; the other 13 fail, the barre finger pressing at most one of its strings. The floor is now removed from all physics scenes, and the barre placement search runs once per chord instead of once per press depth.
+- 2026-11-23 (later): barre planner fixed to use the real fingertip shape; static check now rejects a barre finger pressing its strings unevenly. Tested the user's hypothesis that barre chords need a fingertip that bends backward: with only that freedom added, 6 of 14 barre chords become feasible against 1 of 14 for the real hand, using 16–30° of backward bend. Barre chords closed for this hand. Published work reviewed ([research/published-work.md](research/published-work.md)).
+- 2026-11-23 (evening): chord table frozen: 28 chords, soft fingertip pad A on the whole hand (same chords pass as with hard fingertips; closer to a human fingertip). The sound rule (what each string would sound) is now the main score, the strict rule the second ([risks.md](risks.md), entry 6). Demo set decided: Fly Me to the Moon, Riptide and Stand By Me (D as Dsus2) in full; Viva la Vida without the choruses (strum chart: [songs/viva-la-vida-strum.md](songs/viva-la-vida-strum.md)); Can't Help Falling in Love intro and verses; Death Bed and Hey, Soul Sister dropped. Title options listed (section 2.4).
+- 2026-11-28: working title *Strum on Cue: Ukulele Playing with Dexterous Robot Hands*. Strum patterns: Stand By Me `D.mD..m.` with mutes, Riptide `D.D..UDU` (user). Pattern player for the swinging hand: every demo pattern and the benchmark's P1–P3 at 110 BPM play every note, onsets within ±5 ms after a 14 ms command lead. Experiment design written up ([experiment-design.md](experiment-design.md)).
+- 2026-11-28 (later): song player for both hands with a new on-cue score (ready margin per chord change). Fingers trail their commands by 100–190 ms; a 45 ms velocity feed-forward fixed it: Riptide plays every note with all 5 changes ready 20–36 ms early; in Viva la Vida C→Dsus2 is never ready in its 144 ms (slow wrist and forearm placement motors). Repo tidied; repo-structure.md and references updated.
+- 2026-11-29: measures redesigned (sound rule plus cleanliness, force margin, ready margin). Sound synthesis and videos with sound (Riptide, Viva la Vida). Strumming tempo range: eighths to 240 BPM, back-to-back downs to 160, mutes to 138. Stiffer arm motors for Viva la Vida (recalibrated): C→Dsus2 still late (finger-limited). Three test factors (arm move, look-ahead, instrument shift) and a benchmark v2 draft with all demo patterns and tempos. Strumming with real contact (experiment). Song drafts from Ultimate Guitar for Stand By Me, Fly Me to the Moon, Can't Help Falling in Love (confirmed by the user the same day). Archive created. 60 s holds never caught a 10 s pass: 10 s for new runs.
+- 2026-11-29 (later): all five demo songs recorded with sound. Riptide (also at 160 BPM), Stand By Me and Can't Help Falling in Love: every note, every change on cue; Viva la Vida 11/15 (one late slot per cycle, accepted by the user); Fly Me to the Moon notes 97%, 24/69 changes on cue. Across the songs every change without an arm move was on cue (75/75); with an arm move 23/112 at default settings.
 
 ---
 

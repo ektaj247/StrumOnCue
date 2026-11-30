@@ -1,0 +1,119 @@
+# Repository structure
+
+Every folder and file, and what it is for. As of 2026-11-29. Generated files (`outputs/`, `logs/`) and private notes are listed at the end; only the outputs the demo, webpage and report need are in Git.
+
+Two code lines exist side by side until the human-like grip is adopted into the package (planned after the demo):
+
+- **`strum/`**: the project package, built for the first setup (fretting hand coming down from above, four chords). The RL task and the benchmark use it.
+- **`experiments/hand_pose/`**: everything since (human-like grip, 28 frozen chords, soft pads, sound rule, strumming patterns, demo rendering). It changes `strum/` only in memory, at run time.
+
+## Top level
+
+| Path | Purpose |
+|---|---|
+| `README.md` | What the project is, where it stands, how to install and run it |
+| `repo-structure.md` | This map |
+| `requirements.txt` | Python packages for the local environment |
+| `.gitignore`, `.gitmodules` | Ignored files; the Shadow Hand submodule |
+| `.vscode/` | Editor settings and two tasks: install requirements, run tests |
+| `external/mjlab_hand/` | Submodule: the Shadow Hand models (left and right) used by every scene |
+| `archive/` | Files no longer used or referred to, kept for the record: early palm-down scripts, superseded or rejected hand-pose scripts, old setup notes ([archive/README.md](archive/README.md)) |
+
+## `strum/`: the project package
+
+| File | Purpose |
+|---|---|
+| `ukulele.py` | Instrument geometry (strings, frets, scale), pitches, chord frets, and contact classification (which string and fret a contact point is on) |
+| `fretting.py` | Command line (`python -m strum.fretting`): `calibrate` a hold for each chord (approach, 10 s screen, 60 s verify, at several press depths), `verify`, `transition`, `coverage`, `view` |
+| `planner.py` | Inverse kinematics for the fretting hand: press and hover poses per finger |
+| `transitions.py` | Chord changes driven by the actuators, judged with the shared geometry; two-hand runs with strumming |
+| `tasks.py` | Chord routes and which changes are training changes |
+| `strumming.py` | The scripted strummer (downstrokes on a three-axis stage) and note detection and scoring (string crossings, F1, onset error) |
+| `bimanual.py` | Adds the strumming hand to a fretting scene |
+| `presentation.py` | Looks only: textures, ukulele body shape, lights, cameras (no collisions) |
+| `export_chords.py` | Writes the chord table the RL task trains against (`assets/rl_chords_v1.json`) |
+| `rl/` | The mjlab RL task: `scene.py` (hand and ukulele), `mdp.py` (actions, chord command, contacts, observations, rewards), `env_cfg.py` (environment and PPO settings), `chords.py` (chord table loader, `MAX_FRET`), `__init__.py` (registers the tasks) |
+
+## `experiments/hand_pose/`: human-like grip and everything since
+
+Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1–60, failures and lessons) and has the full file table. Groups:
+
+| Group | Files |
+|---|---|
+| Running experiments | `fretting_with_space.py` (entry point with option flags), `parallel_calibrate.py`, `parallel_static.py` |
+| Fretting hand options | `check_hand_pose.py` (pose search, static check), `idle_space.py`, `forearm_slide.py`, `wrist_tilt.py`, `press_offset.py`, `barre.py`, `barre_place.py`, `soft_pad.py`, `fingering_search.py`, `measure_pad_marker.py` |
+| Chord sets | `chords10.py`, `chords_more.py`, `chords_fret4.py`, `chords_last.py` |
+| Scoring and freezing | `sound_rule.py`, `freeze_table.py`, `fingering_rules.py` |
+| Pictures and pages | `chord_chart.py`, `strum_chart.py`, `draw_static.py`, `draw_chords.py`, `draw_contact.py`, `contact_marks.py`, `run_page.py`, `compare_page.py`, `barre_watch.py`, `render_poses.py` |
+| Strumming hand, songs, sound and presentation | `swing.py`, `strum_patterns.py`, `song_player.py`, `sound.py`, `arm_motors.py`, `upright.py`, `look.py`, `render_demo.py` |
+
+## `scripts/`
+
+| File | Purpose |
+|---|---|
+| `build_geometry_scene.py` | Builds the parameterized ukulele scene that calibration uses |
+| `build_fretting_scene.py` | Builds the earlier geometry-only scene; kept as the baseline that `check_geometry_integration.py` compares against |
+| `check_geometry_integration.py` | Checks geometry math, scene compilation and equivalence with the baseline |
+| `check_native_mujoco.py` | Smoke test that native MuJoCo steps and makes contact |
+| `build_manifest.py` | Generates the benchmark (`manifests/benchmark_v1.json`) |
+| `rl_train.py`, `rl_eval.py`, `rl_play.py`, `rl_selfcheck.py` | RL entry points: train, score a checkpoint on a split, watch a policy, contact bookkeeping checks |
+| `check_checkpoint.py` | Loads a Shadow Hand checkpoint and records a short GPU rollout (cluster smoke test) |
+| `visual_assets/koa_grain.png` | Wood texture for the looks |
+
+## `slurm/`: CARC job scripts
+
+| File | Purpose |
+|---|---|
+| `fret_train.sbatch` | Self-check, then train the fretting policy (settings by environment variables) |
+| `fret_eval.sbatch` | Score a checkpoint on the train or held-out split |
+| `check_checkpoint.sbatch`, `shadow_smoke.sbatch` | Cluster smoke tests |
+
+## Data
+
+| Path | Purpose |
+|---|---|
+| `assets/fretting_seed_v1/` | Forearm mount and fingerings for the first setup's four chords (calibration seeds) |
+| `assets/rl_chords_v1.json` | The RL chord table (first setup, four chords); to be replaced by an export of the frozen table |
+| `manifests/benchmark_v1.json` | The benchmark: 4 chords, 12 changes, patterns P1–P3, tempos 70/90/110, 108 tasks, the train/held-out split |
+| `manifests/songs/` | Song files for the player: tempo, strum pattern, chord at each slot per section. All five demo songs (the three from Ultimate Guitar confirmed by the user 2026-11-29) |
+| `tests/test_ukulele.py` | Unit tests of the instrument geometry (`python -m unittest discover -s tests`) |
+
+## `docs/`
+
+| Path | Purpose |
+|---|---|
+| `README.md` | Index of the documents |
+| `final_report.md` | Report draft: status, method, results, limitations, presentation plan, changelog |
+| `experiment-design.md` | The main experiment end to end: design, CARC, mjlab, results, evaluation, what must change |
+| `benchmark-v2.md` | Draft of the next benchmark: 8 patterns, demo tempos, the window each gives, three test factors, held-out design |
+| `roadmap.md` | What comes next; how the chord list was reached; songs, demo set, webpage |
+| `risks.md` | Risks and rewards of every major choice, and its log |
+| `manipulation.md` | Why this is a manipulation project; which decisions must be close to reality |
+| `rl-fretting.md` | The RL task in detail and its run log |
+| `chords/` | The frozen chord table (`chord-table.md`) and chart (`chord-chart.md`, `.svg`) |
+| `songs/` | Strum charts (Viva la Vida so far); song files for the player are in `manifests/songs/` |
+| `research/` | Published work, chord technique, ukulele technique for big hands |
+| `experiments/` | Write-ups of the first setup (holds, two hands, planner coverage, first demo) |
+| `future/` | Ideas after the current goals (bendable strings) |
+| `Final_Project_Proposal.pdf`, `references.md` | The course proposal; the reading list |
+
+## Outputs in Git (2026-11-29; the rules are in `.gitignore`)
+
+| Path | Purpose |
+|---|---|
+| `outputs/holds-final/` | **The frozen chord table** (in Git): each chord's calibrated `scene.xml`, plus `summary.json` (fingering, press depth, trials) and `sound.json` (sound rule and measures). Song player and chart read it |
+| `outputs/holds-pad-arm10/` | Viva la Vida's four chords calibrated with x10 stiffer arm motors (in Git), for its demo video |
+| `outputs/songs/<song>/video/` | One mp4 per demo song with picture and sound (in Git) |
+| `outputs/songs/<song>/holds-*/summary.json` | Each song run's scores: notes, chord changes on cue, arm moves (in Git; traces and note lists stay local) |
+| `outputs/strum-patterns/` | Strumming clips at quarter speed and the summaries of the pattern, benchmark and contact runs (in Git) |
+
+## Not in Git
+
+| Path | Purpose |
+|---|---|
+| `outputs/` (everything else) | Every run (superseded ones in `outputs/archive/`): calibrations (`holds-*`, with `-parts` folders holding each chord's own run and log), seeds (`hand-pose/seed-*`), pictures and pages (`hand-pose/`), strumming bench and clips (`strum-patterns/`), songs played with both hands (`songs/`), demo stills and video (`demo/`). The frozen calibration is `outputs/holds-final` |
+| `logs/`, `runs/`, `wandb/`, `checkpoints/` | Cluster logs and training output |
+| `.venv/` | Local Python environment |
+| `handout.md` | Private brief for starting a new session |
+| `Progress.md`, `notebook.md` | Private notes (background and record; task list), mid-November |
+| `MUJOCO_LOG.TXT` | MuJoCo's own warning log |

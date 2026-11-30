@@ -14,10 +14,13 @@ Our testbed is two simulated Shadow Hands playing a ukulele in MuJoCo. The left 
 
 ## Where we are
 
+As of 2026-11-29 (demo on December 3). Full status: [docs/final_report.md](docs/final_report.md#0-status-at-a-glance); what comes next: [docs/roadmap.md](docs/roadmap.md).
+
 - The ukulele model, the note detector and the benchmark are in place.
-- A scripted controller plays all four chords with the left hand and strums with the right. It passes every training chord change.
-- The RL environment for the left hand is built and the first training runs are under way. The task is described in [docs/rl-fretting.md](docs/rl-fretting.md).
-- Strum patterns and tempo are not part of the RL task yet, and the right hand is still scripted.
+- **Human-like grip** (experiment, [experiments/hand_pose/](experiments/hand_pose/README.md)): the fretting hand holds the neck from beneath, as a player does, with real gravity. **28 chords** pass physics with soft fingertip pads, frozen in [docs/chords/chord-table.md](docs/chords/chord-table.md). Barre chords other than Dsus2 are out of reach for this hand (its fingertip joint cannot bend backward on its own).
+- **Strumming hand** (experiment): swings from the elbow and plays any strum pattern (down, up, mute) at 67–138 BPM with every note on time.
+- **RL** for the fretting hand: built and run once on the earlier palm-down setup with four chords ([docs/rl-fretting.md](docs/rl-fretting.md)); moving it to the human-like grip and the frozen chords is next ([docs/experiment-design.md](docs/experiment-design.md)).
+- **Demo songs**: Fly Me to the Moon, Riptide, Stand By Me, parts of Viva la Vida and Can't Help Falling in Love ([docs/roadmap.md](docs/roadmap.md), section 3). All five play with both hands and synthesized sound; three play every note with every chord change on time ([experiments/hand_pose/README.md](experiments/hand_pose/README.md), step 69).
 
 ## The benchmark
 
@@ -96,7 +99,7 @@ python -m unittest discover -s tests -t . -v
 
 ## Running the scripted player
 
-Run from the repository root. Results are written to `outputs/`, which is not tracked.
+Run from the repository root. Results are written to `outputs/`, which is not tracked except for the frozen chord table, the demo videos and the run summaries (see `repo-structure.md`).
 
 ```bash
 # Geometry and scene checks
@@ -130,42 +133,18 @@ More detail is in [docs/experiments/ik-planner-coverage.md](docs/experiments/ik-
 
 A PPO policy controls the twelve finger actuators of the left hand at 50 Hz. Every few seconds it is given a new target chord, described as the fret to press on each string. It trains on ten chord changes; Am→G and F→C are held out.
 
-On the USC CARC cluster:
-
-```bash
-mkdir -p logs
-sbatch slurm/fret_train.sbatch
-sbatch --export=ALL,CHECKPOINT=<path to model_N.pt>,SPLIT=train slurm/fret_eval.sbatch
-```
-
-The task, reward and checks are described in [docs/rl-fretting.md](docs/rl-fretting.md). We only evaluate the held-out split once the training setup is frozen.
+How to run it on the USC CARC cluster, what comes back, and how it is evaluated: [docs/experiment-design.md](docs/experiment-design.md). The task, reward and checks: [docs/rl-fretting.md](docs/rl-fretting.md). We only evaluate the held-out split once the training setup is frozen.
 
 ## Repository layout
 
-| Path | Contents |
-|---|---|
-| `strum/ukulele.py` | Ukulele geometry, pitches and contact classification |
-| `strum/fretting.py` | Command line for calibrating, verifying and viewing chord holds |
-| `strum/planner.py` | Inverse kinematics planner for the fretting hand |
-| `strum/transitions.py`, `strum/tasks.py` | Chord changes and routes |
-| `strum/strumming.py`, `strum/bimanual.py` | Right-hand strumming, note detection and scoring |
-| `strum/presentation.py` | Textures, lighting and cameras |
-| `strum/export_chords.py` | Writes the chord table used in training |
-| `strum/rl/` | The mjlab task: scene, observations, rewards, PPO settings |
-| `scripts/` | Scene builders, checks, RL entry points and early diagnostics |
-| `slurm/` | Job scripts for CARC |
-| `assets/` | Seed hand placements and the chord table used in training |
-| `manifests/` | The benchmark |
-| `docs/` | Design notes and experiment write-ups |
-| `tests/` | Unit tests |
-| `references.md` | Reading list |
+Every folder and file, with its purpose: [repo-structure.md](repo-structure.md). In short: `strum/` is the package (first setup and the RL task), `experiments/hand_pose/` holds everything since (human-like grip, frozen chords, strumming patterns), `docs/` holds the report draft, plans and results, `slurm/` the CARC jobs.
 
 ## Limitations
 
-- The fretting forearm and the ukulele are fixed in space.
+- The ukulele is fixed in space; the fretting forearm slides only along short scripted rails per chord.
 - Strings are rigid, so there is no string bending, plucking physics or audio.
 - The right hand does not collide with the strings. Its notes come from geometric crossings.
-- The scripted strummer only plays downstrokes at 70 BPM for now.
+- The project's scripted strummer plays downstrokes at 70 BPM; the experimental swinging hand plays any pattern and tempo, but loudness is not modelled.
 - The left hand is the upstream Shadow Hand with the two outer joints of each finger coupled, which we added to stop the fingers drifting.
 - With four chords there are only two held-out chord changes, so held-out results on this benchmark rest on two cases.
 - All results are from simulation without noise or disturbances.

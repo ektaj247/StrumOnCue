@@ -74,16 +74,10 @@ An external review of commit dc99086 found three faults in the evaluation path. 
 2. The whole-hand sensor kept eight contacts and overflow was silent, and contact was read once per policy step. It now keeps sixteen, overflow is detected and fails the step, and unwanted force is checked every substep.
 3. `rl_eval.py` ignored early terminations, so a rollout that ended and was auto-reset could be scored on what happened afterwards. Such rollouts are now failures and their count is reported.
 
+## Ideas from published work (to adopt at the table freeze; 2026-11-23)
+
+Listed with sources and reasons in [final_report.md, section 7.7](final_report.md#77-ideas-from-published-work-to-adopt-when-rl-training-resumes-documented-2026-11-23): finger-to-string assignment in the observation (two-stage RL piano curriculum in mjlab, Biomimetics 2026), a two-stage curriculum with a finger-speed limit (same), extra weight for multi-finger chords (same), an open-string clearance term (Synchronize Dual Hands, arXiv 2409.16629), look-ahead and tempo variation for songs (same). Not implemented here: each changes the reward or observation, and must go in before any held-out evaluation.
+
 ## Train on CARC
 
-```bash
-# from the project root, after git pull
-mkdir -p logs
-sbatch --partition=debug --time=00:30:00 --export=ALL,ITERATIONS=20,NUM_ENVS=1024,RUN_NAME=smoke slurm/fret_train.sbatch
-sbatch slurm/fret_train.sbatch
-sbatch --export=ALL,CHECKPOINT=logs/rsl_rl/strum_fret/<run>/model_2999.pt,SPLIT=train slurm/fret_eval.sbatch
-```
-
-Curves to watch in W&B (project `strum-on-cue`): `Metrics/chord/transition_success`, `Metrics/chord/clean_success`, `Metrics/chord/chord_ok`, `Episode_Reward/chord_ok`, `Episode_Reward/unwanted`, `Episode_Metrics/substep_unwanted` (fraction of substeps with unwanted contact). Training metrics use the noisy exploring policy, so they sit below what `rl_eval.py` reports for the same checkpoint.
-
-Do not run `SPLIT=heldout` until rewards, observations and training length are frozen. Any change made after looking at held-out numbers invalidates them as a test.
+Commands, what comes back and how it is evaluated: [experiment-design.md](experiment-design.md), sections 3–6. Do not run `SPLIT=heldout` until rewards, observations and training length are frozen. Any change made after looking at held-out numbers invalidates them as a test.
