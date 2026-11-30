@@ -7,14 +7,16 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --gpus-per-task=a40:1
 #SBATCH --mem=24G
-#SBATCH --time=00:30:00
+#SBATCH --time=01:30:00
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err
 
 # Score a checkpoint on one split. Submit from the project root:
-#   sbatch --export=ALL,CHECKPOINT=logs/rsl_rl/strum_fret/<run>/model_2999.pt,SPLIT=train slurm/fret_eval.sbatch
-# SPLIT=heldout runs the two chord changes never seen in training. Run it
-# only after the training setup is frozen.
+#   sbatch --export=ALL,CHECKPOINT=logs/rsl_rl/strum_fret/<run>/model_2999.pt,SPLIT=dev slurm/fret_eval.sbatch
+#   ROLLOUTS sets rollouts per change (default 256); for SPLIT=train, ROLLOUTS=64 keeps it short.
+# SPLIT=dev scores the 66 development changes (as often as needed while tuning).
+# SPLIT=heldout scores the 66 final held-out changes: run it once, only after
+# the training setup is frozen. The train split (518 changes) takes longest.
 
 set -euo pipefail
 
@@ -29,5 +31,5 @@ export WANDB_MODE=disabled
 cd "$PROJECT_DIR"
 echo "host: $(hostname)   commit: $(git rev-parse --short HEAD)   checkpoint: ${CHECKPOINT:?Set CHECKPOINT}"
 
-"$PY" scripts/rl_eval.py --checkpoint "$CHECKPOINT" --split "$SPLIT" \
+"$PY" scripts/rl_eval.py --checkpoint "$CHECKPOINT" --split "$SPLIT" --rollouts "${ROLLOUTS:-256}" \
   --output "outputs/rl-eval-$SPLIT-$SLURM_JOB_ID"

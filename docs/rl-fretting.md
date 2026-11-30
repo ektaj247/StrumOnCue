@@ -1,5 +1,7 @@
 # RL stage 1: goal-conditioned chord fretting
 
+Status 2026-11-29: **the task moved to the human-like setup** (section "Human-like setup" below): the frozen 26-chord table, forearm under the neck, real gravity, soft fingertip pads, frets 0 to 4, scripted arm placement, a new 518 / 66 / 66 split. Sections from "What is being learned" to "Run log" describe the first, palm-down version (4 chords, frets 0 to 3), where Run 1 was trained; its contact rule, reward and bookkeeping carry over unchanged.
+
 Status 2026-11-10: environment built and checked on CPU; contact bookkeeping revised after an external code review (see "Review fixes"). No policy has been trained yet. Reward weights and PPO settings are first choices, not tuned.
 
 The hand is a **modified Shadow Hand model**: the upstream left hand plus a J1 = J2 coupling on each of the four fingers. Results here are for that coupled model, not the unchanged upstream hand.
@@ -113,6 +115,22 @@ The scripted planner is held and clean on all ten of these changes, so into-G is
 Two training changes at once, so run 2 cannot say which one mattered.
 
 Run 2 was not run on this setup. Its three changes carry over unchanged into the first run on the human-like setup (decided 2026-11-29, when RL moved to the frozen 28-chord table).
+
+## Human-like setup (2026-11-29)
+
+Decided by the user 2026-11-29 ("go with your recommendations"): RL moves to the frozen table; 26 chords; arm placement scripted; split proposed by Claude, approved by the user.
+
+**Chords.** The 28 frozen chords minus Am7 (all strings open: nothing to place) and Dsus2barre (one finger on two strings: the contact rules assume one fingertip per string). Frets 0 to 4, so the goal input is one-hot over 0..4 per string (20 numbers; was 16).
+
+**Hand and scene.** The RL hand entity is built from a frozen calibrated scene (`outputs/holds-final/<chord>/scene.xml`; all 26 are the same model apart from their highlight markers and start pose, checked): forearm under the neck on three slide joints with position motors, real gravity (in the flat calibration frame, so it points straight down once the scene stands upright), J1 = J2 coupling, soft fingertip pad A. Only the hand is kept from that scene; the ukulele is rebuilt from `strum.ukulele` and matches the frozen one to 4e-14 m (12 shapes). No floor.
+
+**Arm placement scripted.** The policy drives the same 12 finger actuators as before. Wrist, thumb, LFJ5 and the forearm slide, shift and lift take the target chord's calibrated command and switch when the target switches; the arm's position motors (kp 3000, kv 150) carry it there. Why: the question is about the fingers, and the action stays at 12 numbers. 418 of the 650 changes include an arm move (slide over 1 mm or wrist over 0.02 rad).
+
+**Split** (`manifests/rl_split_v2.json`, `python -m strum.rl_table split`, seed 20261129): every directed change is labelled by structure: fingers kept in place, fingers that move or land, fingers that lift, arm move yes/no (44 groups). In each group of 5 or more changes, 10% (at least one) are the final held-out test and as many again the development set; smaller groups train only. Result: 518 train, 66 dev, 66 held-out (43 of the 66 with an arm move). Every held-out change has training changes of exactly its structure, and every chord appears in training as source and target. `dev` may be scored as often as needed; `heldout` once, after the setup is frozen.
+
+**Chord table** (`assets/rl_chords_v2.json`, `python -m strum.rl_table export`): per chord the calibrated start pose settled for 1 s in native MuJoCo, then checked held under the contact rule (all 26 held, no unwanted contact), the full holding command, and where each fretting pad sits.
+
+**Check before building it: does the frozen scene run in MuJoCo Warp?** (2026-11-29, MuJoCo and MuJoCo Warp 3.8.1 as on CARC, laptop RTX 4060.) C, G, Em, Dm7, E7 and Fmaj7 held for 2 s from their calibrated pose, natively and in Warp at 2 ms and at the RL's 4 ms with implicitfast: all held with the same contacts in all three (Em's first finger rests on the fretboard inside its own fret, allowed by the fretboard rule). Speed: about 74,000 physics steps/s with 4096 copies on the laptop GPU.
 
 ## Ideas from published work (to adopt at the table freeze; 2026-11-23)
 

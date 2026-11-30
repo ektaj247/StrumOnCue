@@ -1,0 +1,6430 @@
+{
+ "schema": 1,
+ "made": "2026-11-29",
+ "seed": 20261129,
+ "rule": "Directed changes among the RL chords, labelled by structure (kept, moving, lifted, arm_move). In each structure group of 5 or more changes, 10% (at least one) are the final held-out test and as many again the development set; smaller groups train only. Run heldout once, after the training setup is frozen; dev may be scored repeatedly.",
+ "arm_move_rule": "slide, shift or lift over 1 mm, or a wrist turn over 0.02 rad",
+ "excluded_chords": {
+  "Am7": "no fretted string",
+  "Dsus2barre": "barre (one finger on two strings)"
+ },
+ "chords": {
+  "A": {
+   "frets": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "fingering": [
+    [
+     "MF",
+     "G",
+     2
+    ],
+    [
+     "FF",
+     "C",
+     1
+    ]
+   ]
+  },
+  "A7": {
+   "frets": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "fingering": [
+    [
+     "FF",
+     "C",
+     1
+    ]
+   ]
+  },
+  "Am": {
+   "frets": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "fingering": [
+    [
+     "MF",
+     "G",
+     2
+    ]
+   ]
+  },
+  "Amaj7": {
+   "frets": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "fingering": [
+    [
+     "MF",
+     "G",
+     1
+    ],
+    [
+     "FF",
+     "C",
+     1
+    ]
+   ]
+  },
+  "C": {
+   "frets": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "fingering": [
+    [
+     "RF",
+     "A",
+     3
+    ]
+   ]
+  },
+  "C#m": {
+   "frets": [
+    1,
+    1,
+    0,
+    4
+   ],
+   "fingering": [
+    [
+     "MF",
+     "G",
+     1
+    ],
+    [
+     "FF",
+     "C",
+     1
+    ],
+    [
+     "LF",
+     "A",
+     4
+    ]
+   ]
+  },
+  "C7": {
+   "frets": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "fingering": [
+    [
+     "FF",
+     "A",
+     1
+    ]
+   ]
+  },
+  "Caug": {
+   "frets": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "fingering": [
+    [
+     "FF",
+     "G",
+     1
+    ],
+    [
+     "RF",
+     "A",
+     3
+    ]
+   ]
+  },
+  "Cmaj7": {
+   "frets": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "fingering": [
+    [
+     "MF",
+     "A",
+     2
+    ]
+   ]
+  },
+  "Csus4": {
+   "frets": [
+    0,
+    0,
+    1,
+    3
+   ],
+   "fingering": [
+    [
+     "FF",
+     "E",
+     1
+    ],
+    [
+     "RF",
+     "A",
+     3
+    ]
+   ]
+  },
+  "D7": {
+   "frets": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "fingering": [
+    [
+     "FF",
+     "G",
+     2
+    ],
+    [
+     "MF",
+     "E",
+     2
+    ]
+   ]
+  },
+  "Dm": {
+   "frets": [
+    2,
+    2,
+    1,
+    0
+   ],
+   "fingering": [
+    [
+     "MF",
+     "G",
+     2
+    ],
+    [
+     "RF",
+     "C",
+     2
+    ],
+    [
+     "FF",
+     "E",
+     1
+    ]
+   ]
+  },
+  "Dm7": {
+   "frets": [
+    2,
+    2,
+    1,
+    3
+   ],
+   "fingering": [
+    [
+     "FF",
+     "E",
+     1
+    ],
+    [
+     "MF",
+     "G",
+     2
+    ],
+    [
+     "RF",
+     "C",
+     2
+    ],
+    [
+     "LF",
+     "A",
+     3
+    ]
+   ]
+  },
+  "Dsus2": {
+   "frets": [
+    2,
+    2,
+    0,
+    0
+   ],
+   "fingering": [
+    [
+     "MF",
+     "G",
+     2
+    ],
+    [
+     "RF",
+     "C",
+     2
+    ]
+   ]
+  },
+  "E": {
+   "frets": [
+    1,
+    4,
+    0,
+    2
+   ],
+   "fingering": [
+    [
+     "FF",
+     "G",
+     1
+    ],
+    [
+     "MF",
+     "A",
+     2
+    ],
+    [
+     "LF",
+     "C",
+     4
+    ]
+   ]
+  },
+  "E7": {
+   "frets": [
+    1,
+    2,
+    0,
+    2
+   ],
+   "fingering": [
+    [
+     "FF",
+     "G",
+     1
+    ],
+    [
+     "MF",
+     "C",
+     2
+    ],
+    [
+     "RF",
+     "A",
+     2
+    ]
+   ]
+  },
+  "Em": {
+   "frets": [
+    0,
+    4,
+    3,
+    2
+   ],
+   "fingering": [
+    [
+     "FF",
+     "A",
+     2
+    ],
+    [
+     "MF",
+     "E",
+     3
+    ],
+    [
+     "RF",
+     "C",
+     4
+    ]
+   ]
+  },
+  "Em7": {
+   "frets": [
+    0,
+    2,
+    0,
+    2
+   ],
+   "fingering": [
+    [
+     "FF",
+     "C",
+     2
+    ],
+    [
+     "MF",
+     "A",
+     2
+    ]
+   ]
+  },
+  "F": {
+   "frets": [
+    2,
+    0,
+    1,
+    0
+   ],
+   "fingering": [
+    [
+     "MF",
+     "G",
+     2
+    ],
+    [
+     "FF",
+     "E",
+     1
+    ]
+   ]
+  },
+  "F#m": {
+   "frets": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "fingering": [
+    [
+     "MF",
+     "G",
+     2
+    ],
+    [
+     "FF",
+     "C",
+     1
+    ],
+    [
+     "RF",
+     "E",
+     2
+    ]
+   ]
+  },
+  "Fm": {
+   "frets": [
+    1,
+    0,
+    1,
+    3
+   ],
+   "fingering": [
+    [
+     "FF",
+     "G",
+     1
+    ],
+    [
+     "MF",
+     "E",
+     1
+    ],
+    [
+     "LF",
+     "A",
+     3
+    ]
+   ]
+  },
+  "Fmaj7": {
+   "frets": [
+    2,
+    4,
+    1,
+    0
+   ],
+   "fingering": [
+    [
+     "FF",
+     "E",
+     1
+    ],
+    [
+     "MF",
+     "G",
+     2
+    ],
+    [
+     "LF",
+     "C",
+     4
+    ]
+   ]
+  },
+  "G": {
+   "frets": [
+    0,
+    2,
+    3,
+    2
+   ],
+   "fingering": [
+    [
+     "FF",
+     "C",
+     2
+    ],
+    [
+     "RF",
+     "E",
+     3
+    ],
+    [
+     "MF",
+     "A",
+     2
+    ]
+   ]
+  },
+  "G7": {
+   "frets": [
+    0,
+    2,
+    1,
+    2
+   ],
+   "fingering": [
+    [
+     "MF",
+     "C",
+     2
+    ],
+    [
+     "FF",
+     "E",
+     1
+    ],
+    [
+     "RF",
+     "A",
+     2
+    ]
+   ]
+  },
+  "Gm": {
+   "frets": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "fingering": [
+    [
+     "FF",
+     "A",
+     1
+    ],
+    [
+     "MF",
+     "C",
+     2
+    ],
+    [
+     "RF",
+     "E",
+     3
+    ]
+   ]
+  },
+  "Gsus2": {
+   "frets": [
+    0,
+    2,
+    3,
+    0
+   ],
+   "fingering": [
+    [
+     "FF",
+     "C",
+     2
+    ],
+    [
+     "RF",
+     "E",
+     3
+    ]
+   ]
+  }
+ },
+ "counts": {
+  "dev": 66,
+  "heldout": 66,
+  "train": 518
+ },
+ "changes": [
+  {
+   "source": "A7",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "A7",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "C",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Caug",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "D7",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "D7",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Em7",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "Gsus2",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Gsus2",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Csus4",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "Em7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "G",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "G",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "E7",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "E7",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "E7",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Am",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "C#m",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 3,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dm7",
+   "target": "A7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 3,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 3,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "C7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 3,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Dm7",
+   "target": "Cmaj7",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 3,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 3,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 3,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "C",
+   "kept": 0,
+   "moving": 1,
+   "lifted": 3,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "A7",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "A7",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "C7",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "D7",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "D7",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Em7",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "D7",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "F",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "A",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "Am",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Em",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "Em",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Em7",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "F",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Gm",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Gm",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "Gsus2",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "C#m",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "C#m",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Caug",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "E7",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "E7",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "F#m",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Fm",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "F",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "G",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "A",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Gm",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "C#m",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "Amaj7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dm7",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "D7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "Em7",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "E",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Dsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "Csus4",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Caug",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Gsus2",
+   "kept": 0,
+   "moving": 2,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "A",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "A7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "C",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "C",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "Csus4",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Csus4",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "F",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "A",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "A7",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "A7",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Amaj7",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Amaj7",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Amaj7",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "C",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "C7",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Caug",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "D7",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "D7",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "D7",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "E",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "F",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "F",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Fm",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Gm",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Gsus2",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Gsus2",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "C",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Caug",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Csus4",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dm",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Dm7",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dm7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Dm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Em",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "F#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "G7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Fm",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "E7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Em",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "G",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Gm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Gm",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "C#m",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Gsus2",
+   "target": "E",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Fm",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Fmaj7",
+   "kept": 0,
+   "moving": 3,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "A7",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "C",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "C#m",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "D7",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "E",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Dm7",
+   "kept": 0,
+   "moving": 4,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "A",
+   "target": "A7",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Am",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "C",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "C",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Cmaj7",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "F",
+   "target": "Am",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Amaj7",
+   "target": "A7",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Am",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Cmaj7",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "C7",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "A7",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Am",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Cmaj7",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "A7",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "F#m",
+   "target": "Am",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Am",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dm7",
+   "target": "Am",
+   "kept": 1,
+   "moving": 0,
+   "lifted": 3,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "F",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "A",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Am",
+   "target": "A",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "F",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C",
+   "target": "Caug",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "C",
+   "target": "Csus4",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Csus4",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "Em7",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "Caug",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "A",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Amaj7",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "Amaj7",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Dsus2",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "A",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "F",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "Gsus2",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "F",
+   "target": "Csus4",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Amaj7",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Gm",
+   "target": "Gsus2",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Em7",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Dsus2",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "C#m",
+   "target": "A",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "A",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Csus4",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "A",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dsus2",
+   "target": "F",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Em7",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Caug",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "Dsus2",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Dsus2",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "F",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "A",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Csus4",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "F",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "A",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "Csus4",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Caug",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Fm",
+   "target": "Caug",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Csus4",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Dsus2",
+   "kept": 1,
+   "moving": 1,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "F#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "C7",
+   "target": "Gm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "G",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "E",
+   "target": "Fmaj7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "E",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Gm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "G",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "Gsus2",
+   "target": "Gm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "C#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "A",
+   "target": "Dm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "A",
+   "target": "Fmaj7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "C#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "A7",
+   "target": "F#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Dm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "F#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Fmaj7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "E7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Cmaj7",
+   "target": "E",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "Dm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Csus4",
+   "target": "G7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dm",
+   "target": "F#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "Dm",
+   "target": "G7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "F#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "Fm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "E7",
+   "target": "Gm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "E",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "F#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "G7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Dm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "E",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Dm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Gm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "E7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Gm",
+   "target": "G7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "F#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "Fm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "C#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "E",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Caug",
+   "target": "Fm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Csus4",
+   "target": "Fmaj7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "F#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "G7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Fmaj7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E",
+   "target": "E7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "E",
+   "target": "G",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "E",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "Fm",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "Fmaj7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fm",
+   "target": "E7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "F#m",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "G7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "E",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "G7",
+   "target": "Fmaj7",
+   "kept": 1,
+   "moving": 2,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Fm",
+   "target": "Dm7",
+   "kept": 1,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "A",
+   "target": "Dm7",
+   "kept": 1,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Am",
+   "target": "Dm7",
+   "kept": 1,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "heldout"
+  },
+  {
+   "source": "Csus4",
+   "target": "Dm7",
+   "kept": 1,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "dev"
+  },
+  {
+   "source": "F#m",
+   "target": "Dm7",
+   "kept": 1,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "G7",
+   "target": "Dm7",
+   "kept": 1,
+   "moving": 3,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "C#m",
+   "target": "Amaj7",
+   "kept": 2,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Dsus2",
+   "kept": 2,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Em7",
+   "kept": 2,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "G",
+   "target": "Gsus2",
+   "kept": 2,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "F",
+   "kept": 2,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F#m",
+   "target": "A",
+   "kept": 2,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "F",
+   "kept": 2,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "Dsus2",
+   "kept": 2,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "F",
+   "kept": 2,
+   "moving": 0,
+   "lifted": 2,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Amaj7",
+   "target": "C#m",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Dm",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "E7",
+   "target": "G7",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Em7",
+   "target": "G",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "dev"
+  },
+  {
+   "source": "G7",
+   "target": "E7",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Gsus2",
+   "target": "G",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "heldout"
+  },
+  {
+   "source": "A",
+   "target": "F#m",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "Dm",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "Fmaj7",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Fmaj7",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "Fmaj7",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Dm",
+   "kept": 2,
+   "moving": 1,
+   "lifted": 1,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dsus2",
+   "target": "Dm7",
+   "kept": 2,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "F",
+   "target": "Dm7",
+   "kept": 2,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Fmaj7",
+   "target": "Dm7",
+   "kept": 2,
+   "moving": 2,
+   "lifted": 0,
+   "arm_move": true,
+   "split": "train"
+  },
+  {
+   "source": "Dm7",
+   "target": "Dm",
+   "kept": 3,
+   "moving": 0,
+   "lifted": 1,
+   "arm_move": false,
+   "split": "train"
+  },
+  {
+   "source": "Dm",
+   "target": "Dm7",
+   "kept": 3,
+   "moving": 1,
+   "lifted": 0,
+   "arm_move": false,
+   "split": "train"
+  }
+ ]
+}

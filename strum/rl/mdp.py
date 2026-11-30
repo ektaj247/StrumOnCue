@@ -58,9 +58,12 @@ class ChordTable:
             self.tendon_cmd[c] = ctrl[[target[x] for x in ACTION_TENDONS]]
         self.assigned = self.string >= 0
         self.edges = torch.tensor(table['fret_edges'], device=device)
+        # Everything the policy does not drive (wrist, thumb, LFJ5, forearm slide, shift and lift)
+        # holds the target chord's calibrated command: the arm placement is scripted (2026-11-29).
         fixed = [t for t in table['actuator_targets'] if t not in ACTION_JOINTS + ACTION_TENDONS]
         self.fixed_names = tuple(fixed)
-        self.fixed_cmd = torch.tensor([table['rest']['ctrl'][target[x]] for x in fixed], device=device)
+        self.fixed_cmd = torch.tensor([[table['chords'][name]['ctrl'][target[x]] for x in fixed]
+                                       for name in self.names], device=device)
         self.table = table
 
     def successors(self, split, device):
@@ -83,7 +86,9 @@ class FretActionCfg(ActionTermCfg):
     """Position targets for the twelve finger actuators.
 
     An action in [-1, 1] maps linearly onto each actuator's working range and
-    is low-pass filtered. Wrist, thumb and LFJ5 hold their rest command.
+    is low-pass filtered. Wrist, thumb, LFJ5 and the forearm slides are not
+    the policy's: they take the target chord's calibrated command, switching
+    when the target switches (scripted arm placement).
     """
     command_name: str = 'chord'
     ema_alpha: float = .5
@@ -135,7 +140,8 @@ class FretAction(ActionTerm):
         split = len(ACTION_JOINTS)
         self._entity.set_joint_position_target(self._target[:, :split], joint_ids=self._joint_ids)
         self._entity.set_tendon_len_target(self._target[:, split:], tendon_ids=self._tendon_ids)
-        self._entity.set_joint_position_target(self._chords.fixed_cmd.expand(self.num_envs, -1), joint_ids=self._fixed_ids)
+        target = self._env.command_manager.get_term(self.cfg.command_name).target
+        self._entity.set_joint_position_target(self._chords.fixed_cmd[target], joint_ids=self._fixed_ids)
 
     def reset(self, env_ids: torch.Tensor | slice | None = None) -> None:
         if env_ids is None:
@@ -442,7 +448,7 @@ def fingertip_pos(env: ManagerBasedRlEnv, scale: float = 20.) -> torch.Tensor:
 
 
 def goal_frets(env: ManagerBasedRlEnv) -> torch.Tensor:
-    """Target fret of each string, one-hot over frets 0..3 (0 is open)."""
+    """Target fret of each string, one-hot over frets 0..MAX_FRET (0 is open)."""
     return env.command_manager.get_command('chord')
 
 

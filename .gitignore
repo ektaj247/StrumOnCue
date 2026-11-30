@@ -28,12 +28,18 @@ outputs/strum-patterns/*/*
 !outputs/strum-patterns/final/summary.json
 !outputs/strum-patterns/benchmark/summary.json
 !outputs/strum-patterns/contact/summary.json
+# RL evaluation scores (small; the run log and report quote them)
+!outputs/rl-eval-*/
+outputs/rl-eval-*/*
+!outputs/rl-eval-*/summary.json
+!outputs/rl-eval-*/results.csv
 
 # Private notes: never commit
 private/
 notebook.md
 Progress.md
 handout.md
+docs/handoff-rl-v2.md
 
 # Python
 __pycache__/

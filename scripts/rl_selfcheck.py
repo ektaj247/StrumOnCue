@@ -19,12 +19,13 @@ from mjlab.envs import ManagerBasedRlEnv  # noqa: E402
 
 from strum.rl import mdp  # noqa: E402
 from strum.rl.env_cfg import make_fret_env_cfg  # noqa: E402
+from strum.rl.chords import load_table  # noqa: E402
 
 
 def main():
     device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
     cfg = make_fret_env_cfg()
-    cfg.scene.num_envs = 16
+    cfg.scene.num_envs = 2 * len(load_table()['chords'])      # every chord held twice
     cfg.events['reset_to_chord'].params['noise'] = 0.
     cfg.episode_length_s = 1e6
     cfg.commands['chord'].resampling_time_range = (1e6, 1e6)

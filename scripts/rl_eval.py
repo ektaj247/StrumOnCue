@@ -6,10 +6,13 @@ correctly fretted for at least 95% of the final second, and as clean when in
 addition no unwanted contact occurred at any point. A rollout that terminates
 for any reason before the period ends is a failure.
 
-    python scripts/rl_eval.py --checkpoint <model_N.pt> --split train
-    python scripts/rl_eval.py --checkpoint <model_N.pt> --split heldout
+    python scripts/rl_eval.py --checkpoint <model_N.pt> --split train --output <folder>
+    python scripts/rl_eval.py --checkpoint <model_N.pt> --split dev --output <folder>
+    python scripts/rl_eval.py --checkpoint <model_N.pt> --split heldout --output <folder>
 
-Run the held-out split only once the training setup is frozen.
+dev may be scored as often as needed while tuning. Run heldout only once,
+after the training setup is frozen. Chord changes are scored in batches of at
+most --max-envs simulated copies.
 """
 import argparse
 import csv
@@ -26,17 +29,18 @@ from mjlab.envs import ManagerBasedRlEnv  # noqa: E402
 from mjlab.rl import MjlabOnPolicyRunner, RslRlVecEnvWrapper  # noqa: E402
 
 from strum.rl import mdp  # noqa: E402
-from strum.rl.chords import load_table, pairs  # noqa: E402
+from strum.rl.chords import ROOT, TABLE, load_table, pairs  # noqa: E402
 from strum.rl.env_cfg import fret_ppo_cfg, make_fret_env_cfg  # noqa: E402
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkpoint', type=Path, required=True)
-    parser.add_argument('--split', choices=['train', 'heldout'], required=True)
+    parser.add_argument('--split', choices=['train', 'dev', 'heldout'], required=True)
     parser.add_argument('--rollouts', type=int, default=256, help='rollouts per chord change')
     parser.add_argument('--period', type=float, default=3., help='seconds allowed per chord change')
     parser.add_argument('--seed', type=int, default=0)
+    parser.add_argument('--max-envs', type=int, default=4096, help='simulated copies per batch')
     parser.add_argument('--device', default='cuda:0' if torch.cuda.is_available() else 'cpu')
     parser.add_argument('--output', type=Path, required=True, help='folder for results.csv and summary.json')
     a = parser.parse_args()
@@ -47,7 +51,8 @@ def main():
     todo = pairs(table, a.split)
     cfg = make_fret_env_cfg(split=a.split)
     cfg.seed = a.seed
-    cfg.scene.num_envs = len(todo) * a.rollouts
+    per_batch = max(1, a.max_envs // a.rollouts)          # chord changes per batch
+    cfg.scene.num_envs = min(len(todo), per_batch) * a.rollouts
     cfg.commands['chord'].resampling_time_range = (a.period, a.period)
     cfg.commands['chord'].hold_probability = 0.
     cfg.episode_length_s = 1e6
@@ -56,46 +61,62 @@ def main():
     runner = MjlabOnPolicyRunner(env, asdict(agent), device=a.device)
     runner.load(str(a.checkpoint), load_cfg={'actor': True}, strict=True, map_location=a.device)
     policy = runner.get_inference_policy(device=a.device)
-
     base = env.unwrapped
     term = base.command_manager.get_term('chord')
-    index = torch.arange(base.num_envs, device=a.device) // a.rollouts
-    source = torch.tensor([names.index(s) for s, _ in todo], device=a.device)[index]
-    target = torch.tensor([names.index(t) for _, t in todo], device=a.device)[index]
-    term.assign(source, target)
-    obs, _ = env.reset()
-    assert bool((term.source == source).all() and (term.target == target).all())
-
     steps = int(round(a.period / base.step_dt)) - 1      # stop before the target would change
-    first_ok = torch.full((base.num_envs,), float('nan'), device=a.device)
-    ok_steps = torch.zeros(base.num_envs, device=a.device)
-    ended = torch.zeros(base.num_envs, dtype=torch.bool, device=a.device)
+    n = len(todo) * a.rollouts
+    zeros = lambda *shape: torch.zeros(n, *shape, device=a.device)
+    first_ok = torch.full((n,), float('nan'), device=a.device)
+    ok_steps, ended, held, clean = zeros(), zeros().bool(), zeros().bool(), zeros().bool()
     # Diagnostics over the judged window: which finger is missing, and why.
-    finger_ok = torch.zeros(base.num_envs, 4, device=a.device)
-    pad_error = torch.zeros(base.num_envs, 4, device=a.device)
-    unwanted_steps = torch.zeros(base.num_envs, device=a.device)
-    judged = torch.zeros(base.num_envs, device=a.device)
-    with torch.inference_mode():
-        for step in range(steps):
-            obs, _, dones, _ = env.step(policy(obs))
-            # A rollout that ended early was reset by the env; whatever it does
-            # afterwards belongs to a different rollout.
-            ended |= dones.bool()
-            state = mdp.contact_state(base)
-            ok = state['chord_ok'] & ~ended
-            in_window = (term.time_left <= term.cfg.hold_window_s) & ~ended
-            error, assigned = mdp._pad_error(base)
-            finger_ok += (state['correct'] | ~assigned) * in_window[:, None]
-            pad_error += error.norm(dim=-1) * assigned * in_window[:, None]
-            unwanted_steps += (state['unwanted'] >= mdp.FORCE_THRESHOLD) & in_window
-            judged += in_window
-            first_ok = torch.where(ok & first_ok.isnan(), torch.full_like(first_ok, (step + 1) * base.step_dt), first_ok)
-            ok_steps += ok
-    held, clean = term.period_result()
-    held, clean = held & ~ended, clean & ~ended
-    # The run stops one step before the target would change, so the judged
-    # window is one or two policy steps short of hold_window_s.
-    window = int(term.window_steps[~ended].min()) if (~ended).any() else 0
+    finger_ok, pad_error, unwanted_steps, judged = zeros(4), zeros(4), zeros(), zeros()
+    index = torch.arange(n, device=a.device) // a.rollouts
+    window = None
+    for begin in range(0, len(todo), per_batch):
+        batch = todo[begin:begin + per_batch]
+        # Pad the last batch by repeating its final change; padded copies are not scored.
+        padded = batch + [batch[-1]] * (base.num_envs // a.rollouts - len(batch))
+        local = torch.arange(base.num_envs, device=a.device) // a.rollouts
+        source = torch.tensor([names.index(x) for x, _ in padded], device=a.device)[local]
+        target = torch.tensor([names.index(y) for _, y in padded], device=a.device)[local]
+        term.assign(source, target)
+        obs, _ = env.reset()
+        assert bool((term.source == source).all() and (term.target == target).all())
+        rows_here = slice(begin * a.rollouts, (begin + len(batch)) * a.rollouts)
+        keep = slice(0, len(batch) * a.rollouts)
+        b_first = torch.full((base.num_envs,), float('nan'), device=a.device)
+        b_ok = torch.zeros(base.num_envs, device=a.device)
+        b_ended = torch.zeros(base.num_envs, dtype=torch.bool, device=a.device)
+        b_finger, b_pad = torch.zeros(base.num_envs, 4, device=a.device), torch.zeros(base.num_envs, 4, device=a.device)
+        b_unwanted, b_judged = torch.zeros(base.num_envs, device=a.device), torch.zeros(base.num_envs, device=a.device)
+        with torch.inference_mode():
+            for step in range(steps):
+                obs, _, dones, _ = env.step(policy(obs))
+                # A rollout that ended early was reset by the env; whatever it does
+                # afterwards belongs to a different rollout.
+                b_ended |= dones.bool()
+                state = mdp.contact_state(base)
+                ok = state['chord_ok'] & ~b_ended
+                in_window = (term.time_left <= term.cfg.hold_window_s) & ~b_ended
+                error, assigned = mdp._pad_error(base)
+                b_finger += (state['correct'] | ~assigned) * in_window[:, None]
+                b_pad += error.norm(dim=-1) * assigned * in_window[:, None]
+                b_unwanted += (state['unwanted'] >= mdp.FORCE_THRESHOLD) & in_window
+                b_judged += in_window
+                b_first = torch.where(ok & b_first.isnan(), torch.full_like(b_first, (step + 1) * base.step_dt), b_first)
+                b_ok += ok
+        b_held, b_clean = term.period_result()
+        b_held, b_clean = b_held & ~b_ended, b_clean & ~b_ended
+        # The run stops one step before the target would change, so the judged
+        # window is one or two policy steps short of hold_window_s.
+        if (~b_ended[keep]).any():
+            w = int(term.window_steps[keep][~b_ended[keep]].min())
+            window = w if window is None else min(window, w)
+        for full, part in ((first_ok, b_first), (ok_steps, b_ok), (ended, b_ended), (held, b_held), (clean, b_clean),
+                           (finger_ok, b_finger), (pad_error, b_pad), (unwanted_steps, b_unwanted), (judged, b_judged)):
+            full[rows_here] = part[keep]
+        print(f'scored changes {begin + 1}-{begin + len(batch)} of {len(todo)}', flush=True)
+    window = window or 0
     assert ended.all() or window >= round(term.cfg.hold_window_s / base.step_dt) - 2, 'incomplete hold window'
 
     rows = []
@@ -121,7 +142,7 @@ def main():
                'seed': a.seed, 'fretboard_rule': table['fretboard_rule'], 'force_threshold_N': mdp.FORCE_THRESHOLD,
                'required_hold_fraction': term.cfg.required_hold_fraction, 'hold_window_s': term.cfg.hold_window_s, 'hold_window_steps_judged': window,
                'held': float(held.float().mean()), 'clean': float(clean.float().mean()),
-               'terminated': int(ended.sum()), 'pairs': rows}
+               'terminated': int(ended.sum()), 'table': str(TABLE.relative_to(ROOT)), 'pairs': rows}
     (a.output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     for row in rows:
         print(f"{row['source']:>2} -> {row['target']:<2}  held {row['held']:.3f}  clean {row['clean']:.3f}  "
@@ -129,7 +150,7 @@ def main():
         if row['held'] < .95:
             print(f"      in the last second: unwanted contact {row['window_unwanted_fraction']:.0%} of the time; "
                   f"per finger {row['fingers']}")
-    print(f"{a.split.upper()}: held {summary['held']:.3f}, clean {summary['clean']:.3f} over {base.num_envs} rollouts, "
+    print(f"{a.split.upper()}: held {summary['held']:.3f}, clean {summary['clean']:.3f} over {n} rollouts, "
           f"{summary['terminated']} terminated early")
     print('Saved', a.output / 'summary.json')
     env.close()

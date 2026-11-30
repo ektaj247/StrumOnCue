@@ -1,44 +1,53 @@
-"""mjlab entities for the fretting task: fixed-mount left hand and ukulele.
+"""mjlab entities for the fretting task: left hand and ukulele, human-like setup.
 
-The hand is the upstream left_hand.xml with the same two additions the
-scripted calibration uses: the J1 = J2 distal coupling and a pad marker on
-each fingertip. The ukulele collision geometry comes from strum.ukulele.
+The hand is taken from the frozen table's calibrated scene (outputs/holds-final;
+which one is named in the chord table), so it is the exact model the chords
+were calibrated with: forearm under the neck on three slide joints (slide,
+shift, lift) with their position motors, J1 = J2 distal coupling, soft
+fingertip pad A. Only the hand is kept from that scene; the ukulele collision
+geometry comes from strum.ukulele and is checked against the table.
 """
+import hashlib
+
 import mujoco
 from mjlab.actuator import XmlActuatorCfg
 from mjlab.actuator.actuator import TransmissionType
 from mjlab.entity import EntityArticulationInfoCfg, EntityCfg
 
 from ..ukulele import STRING_NAMES, fret_positions, profile, string_y, string_z
-from .chords import FINGERS, HAND_XML, load_table
+from .chords import FINGERS, ROOT, load_table
 
 
 def hand_spec(table):
-    spec = mujoco.MjSpec.from_file(str(HAND_XML))
-    assets = HAND_XML.parent / 'assets'
-    spec.assets = {f'{spec.meshdir}/{f.name}': f.read_bytes() for f in assets.iterdir() if f.is_file()}
-    # mjlab places a fixed-base entity through its own base body, so the mount
+    scene = ROOT / table['hand_scene']
+    if hashlib.sha256(scene.read_bytes()).hexdigest() != table['hand_scene_sha256']:
+        raise ValueError('Hand scene changed since the chord table was exported: ' + str(scene))
+    spec = mujoco.MjSpec.from_file(str(scene))
+    mesh_dir = (scene.parent / spec.meshdir).resolve()
+    spec.meshdir = 'assets'
+    spec.assets = {f'assets/{f.name}': f.read_bytes() for f in mesh_dir.iterdir() if f.is_file()}
+    # Keep only the hand: the ukulele is its own entity, lights and keyframes belong to the env.
+    # Keyframes first: deleted after a body, a keyframe drops out of spec.keys but still compiles (MuJoCo 3.8.1).
+    for key in list(spec.keys):
+        spec.delete(key)
+    for body in list(spec.worldbody.bodies):
+        if body.name != 'lh_forearm':
+            spec.delete(body)
+    for item in list(spec.worldbody.geoms) + list(spec.worldbody.sites) + list(spec.worldbody.lights) + list(spec.worldbody.cameras):
+        spec.delete(item)
+    for pair in list(spec.excludes):
+        if 'world' in (pair.bodyname1, pair.bodyname2):
+            spec.delete(pair)
+    # mjlab places a fixed-base entity through its own base frame, so the mount
     # pose from the chord table replaces the forearm's pose in the XML.
     spec.body('lh_forearm').pos = [0, 0, 0]
     spec.body('lh_forearm').quat = [1, 0, 0, 0]
-    counts = {}
-    for geom in spec.geoms:
-        if geom.name:
-            continue
-        kind = 'visual' if geom.contype == 0 and geom.conaffinity == 0 else 'collision'
-        key = f'{geom.parent.name}_{kind}'
-        index = counts.get(key, 0)
-        counts[key] = index + 1
-        geom.name = f'{key}_{index}' if index else key
     for finger in FINGERS:
-        equality = spec.add_equality()
-        equality.name = f'lh_{finger}_distal_coupling'
-        equality.type = mujoco.mjtEq.mjEQ_JOINT
-        equality.objtype = mujoco.mjtObj.mjOBJ_JOINT
-        equality.name1, equality.name2 = f'lh_{finger}J1', f'lh_{finger}J2'
-        equality.data[:5] = [0, 1, 0, 0, 0]
-        spec.body(f'lh_{finger.lower()}distal').add_site(
-            name=f'pad_{finger.lower()}', pos=table['pad_offset'], size=[.002, .002, .002], rgba=[0, 1, .2, 1])
+        f = finger.lower()
+        # Contact sensors match the fingertip collision shape by this name.
+        spec.geom(f'lh_{f}distal_geom_1').name = f'lh_{f}distal_collision'
+        spec.body(f'lh_{f}distal').add_site(
+            name=f'pad_{f}', pos=table['pad_offset'], size=[.002, .002, .002], rgba=[0, 1, .2, 1])
     return spec
 
 
@@ -67,7 +76,8 @@ def ukulele_spec(table):
 
 def hand_cfg(table=None):
     table = table or load_table()
-    joints = dict(zip(table['joint_names'], table['rest']['qpos']))
+    first = next(iter(table['chords'].values()))       # reset_to_chord sets the real start
+    joints = dict(zip(table['joint_names'], first['qpos']))
     joint_targets = tuple(t for t in table['actuator_targets'] if not t.endswith('J0'))
     tendon_targets = tuple(t for t in table['actuator_targets'] if t.endswith('J0'))
     return EntityCfg(

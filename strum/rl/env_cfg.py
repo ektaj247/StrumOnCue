@@ -1,4 +1,4 @@
-"""Environment and PPO configuration for the chord-fretting task."""
+"""Environment and PPO configuration for the chord-fretting task (human-like setup since 2026-11-29)."""
 from mjlab.envs import ManagerBasedRlEnvCfg
 from mjlab.envs import mdp as base_mdp
 from mjlab.managers.event_manager import EventTermCfg
@@ -11,11 +11,11 @@ from mjlab.rl.config import RslRlModelCfg
 from mjlab.scene import SceneCfg
 from mjlab.sensor import ContactMatch, ContactSensorCfg
 from mjlab.sim import MujocoCfg, SimulationCfg
-from mjlab.terrains import TerrainEntityCfg
 from mjlab.utils.noise import UniformNoiseCfg as Unoise
 from mjlab.viewer import ViewerConfig
 
 from . import mdp
+from .chords import load_table
 from .scene import hand_cfg, ukulele_cfg
 
 FINGERTIPS = ContactMatch(mode='geom', pattern=r'lh_(ff|mf|rf|lf)distal_collision', entity='hand')
@@ -45,8 +45,9 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train') -> ManagerBasedR
               'targets': ObservationTermCfg(func=mdp.privileged_targets),
               'contacts': ObservationTermCfg(func=mdp.privileged_contacts)}
     cfg = ManagerBasedRlEnvCfg(
-        scene=SceneCfg(terrain=TerrainEntityCfg(terrain_type='plane'), num_envs=1, env_spacing=.8,
-                       sensors=_sensors()),
+        # No floor: the hands and ukulele are fixed in space, and in this flat calibration frame a floor
+        # would sit where a wall is once the scene stands upright (as in the frozen scenes).
+        scene=SceneCfg(terrain=None, num_envs=1, env_spacing=.8, sensors=_sensors()),
         observations={'actor': ObservationGroupCfg(actor, enable_corruption=not play),
                       'critic': ObservationGroupCfg(critic, enable_corruption=False)},
         actions={'fingers': mdp.FretActionCfg(entity_name='hand')},
@@ -69,8 +70,9 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train') -> ManagerBasedR
         viewer=ViewerConfig(origin_type=ViewerConfig.OriginType.ASSET_ROOT, entity_name='ukulele',
                             lookat=(.05, 0., .02), distance=.45, elevation=-25., azimuth=60.),
         sim=SimulationCfg(nconmax=64, njmax=256,
+                          # Gravity as calibrated: straight down once the scene stands upright.
                           mujoco=MujocoCfg(timestep=.004, iterations=20, ls_iterations=20,
-                                           impratio=10, cone='elliptic')),
+                                           impratio=10, cone='elliptic', gravity=tuple(load_table()['gravity']))),
         decimation=5,
         episode_length_s=9.,
     )
