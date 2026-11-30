@@ -218,7 +218,7 @@ def calibrate(a):
         root = ET.parse(source).getroot()
         compiler = root.find('compiler')
         assets = (source.parent / compiler.get('meshdir', '')).resolve()
-        compiler.set('meshdir', os.path.relpath(assets, folder))
+        compiler.set('meshdir', os.path.relpath(assets, folder).replace(os.sep, '/'))  # forward slashes load on every OS
         world = root.find('worldbody')
         mount = world.find("body[@name='lh_forearm']")
         pose = (mount.get('pos'), mount.get('quat'))
@@ -234,7 +234,7 @@ def calibrate(a):
             cached_root = ET.parse(prior_scene).getroot()
             comp = cached_root.find('compiler')
             prior_assets = (prior_scene.parent / comp.get('meshdir', '')).resolve()
-            comp.set('meshdir', os.path.relpath(prior_assets, folder))
+            comp.set('meshdir', os.path.relpath(prior_assets, folder).replace(os.sep, '/'))
             copied_scene = folder / 'scene.xml'
             ET.ElementTree(cached_root).write(copied_scene)
             load(copied_scene)

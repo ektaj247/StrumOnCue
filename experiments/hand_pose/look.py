@@ -85,7 +85,9 @@ def restyle(root):
     sky = asset.find("texture[@name='presentation_sky']")
     sky.set('rgb1', '.86 .86 .84'); sky.set('rgb2', '.62 .62 .60')
     world = root.find('worldbody')
-    world.find("geom[@name='ground']").set('rgba', '.78 .78 .76 1')
+    ground = world.find("geom[@name='ground']")      # removed from physics scenes since 2026-11-23
+    if ground is not None:
+        ground.set('rgba', '.78 .78 .76 1')
     for light in list(world.findall('light')):
         world.remove(light)
     for pos, direction, diffuse in [('.2 -1.2 2.2', '0 .5 -1', '.62 .60 .56'),

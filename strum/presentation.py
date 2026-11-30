@@ -85,7 +85,11 @@ def decorate(root, p, repo):
     for light in list(world.findall('light')):world.remove(light)
     for pos,direction,diffuse in [('.1 -.4 1','0 .3 -1','.65 .61 .55'),('.5 .3 .8','-.2 -.3 -1','.4 .45 .5')]:
         ET.SubElement(world,'light',pos=pos,dir=direction,diffuse=diffuse,ambient='.20 .20 .20',castshadow='false')
-    world.find("geom[@name='ground']").set('rgba','.32 .36 .39 1')
+    # No floor: it has no physical job (hands and ukulele are fixed in space) and, in the flat calibration
+    # scene, it sits where a wall would be once upright. The sky texture gives the backdrop (2026-11-23).
+    ground = world.find("geom[@name='ground']")
+    if ground is not None:
+        world.remove(ground)
 
 
     # Hide diagnostic target markers in presentation mode only.
@@ -103,9 +107,6 @@ def decorate(root, p, repo):
     for mat in root.findall('asset/material'):
         if mat.get('name') == 'gray':
             mat.set('rgba', '.30 .34 .38 1')
-    for name in ['ground']:
-        geom = world.find(f"geom[@name='{name}']")
-        geom.set('rgba', '.32 .36 .39 1')
 
 
 def set_camera(camera, preset='overview'):

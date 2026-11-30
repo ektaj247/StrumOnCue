@@ -1,0 +1,1338 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="2470" viewBox="0 0 1140 2470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<style>.title{font-size:18px;font-weight:600;text-anchor:middle;fill:#222}.frets{font-size:11px;text-anchor:middle;fill:#666}.small{font-size:10px;text-anchor:middle;fill:#777}.string{stroke:#555;stroke-width:1.2}.fret{stroke:#999;stroke-width:1}.nut{stroke:#222;stroke-width:5}.open{fill:none;stroke:#555;stroke-width:1.4}.fingertip{fill:#7a1f2b}.bar{fill:#b8860b;opacity:.9}.dot{font-size:12px;font-weight:700;text-anchor:middle;fill:#fff}.line{font-size:10.5px;fill:#333}.status{font-size:10.5px;font-weight:600}</style>
+<rect width="1140" height="2470" fill="#fff"/>
+<text x="12" y="26" font-size="16" font-weight="600" fill="#222">Frozen chord table: which finger presses where (soft pad A)</text>
+<text x="12" y="46" font-size="11" fill="#555">Strings G C E A left to right, nut at the top. Dots: fingertip press (I index, M middle, R ring, L little). Gold bar: barre, with the segments that press. o: open string.</text>
+<text x="12" y="62" font-size="11" fill="#555">Status colour: green sounds right with clean contact, amber sounds right with unwanted contact, red fails.</text>
+<g transform="translate(0,70)">
+<text x="90.0" y="28" class="title">A</text>
+<text x="90.0" y="46" class="frets">2 1 0 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">M</text>
+<circle cx="75" cy="86.0" r="11" class="fingertip"/>
+<text x="75" y="91.0" class="dot">I</text>
+<text x="8" y="234" class="line">middle fingertip: G2</text>
+<text x="8" y="248" class="line">index fingertip: C1</text>
+<text x="8" y="266" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(190,70)">
+<text x="90.0" y="28" class="title">A7</text>
+<text x="90.0" y="46" class="frets">0 1 0 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="75" cy="86.0" r="11" class="fingertip"/>
+<text x="75" y="91.0" class="dot">I</text>
+<text x="8" y="234" class="line">index fingertip: C1</text>
+<text x="8" y="252" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(380,70)">
+<text x="90.0" y="28" class="title">Am</text>
+<text x="90.0" y="46" class="frets">2 0 0 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">M</text>
+<text x="8" y="234" class="line">middle fingertip: G2</text>
+<text x="8" y="252" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(570,70)">
+<text x="90.0" y="28" class="title">Am7</text>
+<text x="90.0" y="46" class="frets">0 0 0 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<text x="8" y="234" class="line">no finger presses; all strings open</text>
+<text x="8" y="252" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(760,70)">
+<text x="90.0" y="28" class="title">Amaj7</text>
+<text x="90.0" y="46" class="frets">1 1 0 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="86.0" r="11" class="fingertip"/>
+<text x="45" y="91.0" class="dot">M</text>
+<circle cx="75" cy="86.0" r="11" class="fingertip"/>
+<text x="75" y="91.0" class="dot">I</text>
+<text x="8" y="234" class="line">middle fingertip: G1</text>
+<text x="8" y="248" class="line">index fingertip: C1</text>
+<text x="8" y="266" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(950,70)">
+<text x="90.0" y="28" class="title">C</text>
+<text x="90.0" y="46" class="frets">0 0 0 3</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="150.0" r="11" class="fingertip"/>
+<text x="135" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">ring fingertip: A3</text>
+<text x="8" y="252" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(0,370)">
+<text x="90.0" y="28" class="title">C#m</text>
+<text x="90.0" y="46" class="frets">1 1 0 4</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="86.0" r="11" class="fingertip"/>
+<text x="45" y="91.0" class="dot">M</text>
+<circle cx="75" cy="86.0" r="11" class="fingertip"/>
+<text x="75" y="91.0" class="dot">I</text>
+<circle cx="135" cy="182.0" r="11" class="fingertip"/>
+<text x="135" y="187.0" class="dot">L</text>
+<text x="8" y="234" class="line">middle fingertip: G1</text>
+<text x="8" y="248" class="line">index fingertip: C1</text>
+<text x="8" y="262" class="line">little fingertip: A4</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(190,370)">
+<text x="90.0" y="28" class="title">C7</text>
+<text x="90.0" y="46" class="frets">0 0 0 1</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="86.0" r="11" class="fingertip"/>
+<text x="135" y="91.0" class="dot">I</text>
+<text x="8" y="234" class="line">index fingertip: A1</text>
+<text x="8" y="252" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(380,370)">
+<text x="90.0" y="28" class="title">Caug</text>
+<text x="90.0" y="46" class="frets">1 0 0 3</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="86.0" r="11" class="fingertip"/>
+<text x="45" y="91.0" class="dot">I</text>
+<circle cx="135" cy="150.0" r="11" class="fingertip"/>
+<text x="135" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: G1</text>
+<text x="8" y="248" class="line">ring fingertip: A3</text>
+<text x="8" y="266" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(570,370)">
+<text x="90.0" y="28" class="title">Cmaj7</text>
+<text x="90.0" y="46" class="frets">0 0 0 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">M</text>
+<text x="8" y="234" class="line">middle fingertip: A2</text>
+<text x="8" y="252" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(760,370)">
+<text x="90.0" y="28" class="title">Csus4</text>
+<text x="90.0" y="46" class="frets">0 0 1 3</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="105" cy="86.0" r="11" class="fingertip"/>
+<text x="105" y="91.0" class="dot">I</text>
+<circle cx="135" cy="150.0" r="11" class="fingertip"/>
+<text x="135" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: E1</text>
+<text x="8" y="248" class="line">ring fingertip: A3</text>
+<text x="8" y="266" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(950,370)">
+<text x="90.0" y="28" class="title">D7</text>
+<text x="90.0" y="46" class="frets">2 0 2 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">I</text>
+<circle cx="105" cy="118.0" r="11" class="fingertip"/>
+<text x="105" y="123.0" class="dot">M</text>
+<text x="8" y="234" class="line">index fingertip: G2</text>
+<text x="8" y="248" class="line">middle fingertip: E2</text>
+<text x="8" y="266" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(0,670)">
+<text x="90.0" y="28" class="title">Dm</text>
+<text x="90.0" y="46" class="frets">2 2 1 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">M</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">R</text>
+<circle cx="105" cy="86.0" r="11" class="fingertip"/>
+<text x="105" y="91.0" class="dot">I</text>
+<text x="8" y="234" class="line">middle fingertip: G2</text>
+<text x="8" y="248" class="line">ring fingertip: C2</text>
+<text x="8" y="262" class="line">index fingertip: E1</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(190,670)">
+<text x="90.0" y="28" class="title">Dm7</text>
+<text x="90.0" y="46" class="frets">2 2 1 3</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="105" cy="86.0" r="11" class="fingertip"/>
+<text x="105" y="91.0" class="dot">I</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">M</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">R</text>
+<circle cx="135" cy="150.0" r="11" class="fingertip"/>
+<text x="135" y="155.0" class="dot">L</text>
+<text x="8" y="234" class="line">index fingertip: E1</text>
+<text x="8" y="248" class="line">middle fingertip: G2</text>
+<text x="8" y="262" class="line">ring fingertip: C2</text>
+<text x="8" y="276" class="line">little fingertip: A3</text>
+<text x="8" y="294" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(380,670)">
+<text x="90.0" y="28" class="title">Dsus2</text>
+<text x="90.0" y="46" class="frets">2 2 0 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">M</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">R</text>
+<text x="8" y="234" class="line">middle fingertip: G2</text>
+<text x="8" y="248" class="line">ring fingertip: C2</text>
+<text x="8" y="266" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(570,670)">
+<text x="90.0" y="28" class="title">E</text>
+<text x="90.0" y="46" class="frets">1 4 0 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="86.0" r="11" class="fingertip"/>
+<text x="45" y="91.0" class="dot">I</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">M</text>
+<circle cx="75" cy="182.0" r="11" class="fingertip"/>
+<text x="75" y="187.0" class="dot">L</text>
+<text x="8" y="234" class="line">index fingertip: G1</text>
+<text x="8" y="248" class="line">middle fingertip: A2</text>
+<text x="8" y="262" class="line">little fingertip: C4</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(760,670)">
+<text x="90.0" y="28" class="title">E7</text>
+<text x="90.0" y="46" class="frets">1 2 0 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="86.0" r="11" class="fingertip"/>
+<text x="45" y="91.0" class="dot">I</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">M</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: G1</text>
+<text x="8" y="248" class="line">middle fingertip: C2</text>
+<text x="8" y="262" class="line">ring fingertip: A2</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(950,670)">
+<text x="90.0" y="28" class="title">Em</text>
+<text x="90.0" y="46" class="frets">0 4 3 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">I</text>
+<circle cx="105" cy="150.0" r="11" class="fingertip"/>
+<text x="105" y="155.0" class="dot">M</text>
+<circle cx="75" cy="182.0" r="11" class="fingertip"/>
+<text x="75" y="187.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: A2</text>
+<text x="8" y="248" class="line">middle fingertip: E3</text>
+<text x="8" y="262" class="line">ring fingertip: C4</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(0,970)">
+<text x="90.0" y="28" class="title">Em7</text>
+<text x="90.0" y="46" class="frets">0 2 0 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">I</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">M</text>
+<text x="8" y="234" class="line">index fingertip: C2</text>
+<text x="8" y="248" class="line">middle fingertip: A2</text>
+<text x="8" y="266" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(190,970)">
+<text x="90.0" y="28" class="title">F</text>
+<text x="90.0" y="46" class="frets">2 0 1 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">M</text>
+<circle cx="105" cy="86.0" r="11" class="fingertip"/>
+<text x="105" y="91.0" class="dot">I</text>
+<text x="8" y="234" class="line">middle fingertip: G2</text>
+<text x="8" y="248" class="line">index fingertip: E1</text>
+<text x="8" y="266" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(380,970)">
+<text x="90.0" y="28" class="title">F#m</text>
+<text x="90.0" y="46" class="frets">2 1 2 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">M</text>
+<circle cx="75" cy="86.0" r="11" class="fingertip"/>
+<text x="75" y="91.0" class="dot">I</text>
+<circle cx="105" cy="118.0" r="11" class="fingertip"/>
+<text x="105" y="123.0" class="dot">R</text>
+<text x="8" y="234" class="line">middle fingertip: G2</text>
+<text x="8" y="248" class="line">index fingertip: C1</text>
+<text x="8" y="262" class="line">ring fingertip: E2</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(570,970)">
+<text x="90.0" y="28" class="title">Fm</text>
+<text x="90.0" y="46" class="frets">1 0 1 3</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<circle cx="75" cy="61" r="5" class="open"/>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="86.0" r="11" class="fingertip"/>
+<text x="45" y="91.0" class="dot">I</text>
+<circle cx="105" cy="86.0" r="11" class="fingertip"/>
+<text x="105" y="91.0" class="dot">M</text>
+<circle cx="135" cy="150.0" r="11" class="fingertip"/>
+<text x="135" y="155.0" class="dot">L</text>
+<text x="8" y="234" class="line">index fingertip: G1</text>
+<text x="8" y="248" class="line">middle fingertip: E1</text>
+<text x="8" y="262" class="line">little fingertip: A3</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(760,970)">
+<text x="90.0" y="28" class="title">Fmaj7</text>
+<text x="90.0" y="46" class="frets">2 4 1 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="105" cy="86.0" r="11" class="fingertip"/>
+<text x="105" y="91.0" class="dot">I</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">M</text>
+<circle cx="75" cy="182.0" r="11" class="fingertip"/>
+<text x="75" y="187.0" class="dot">L</text>
+<text x="8" y="234" class="line">index fingertip: E1</text>
+<text x="8" y="248" class="line">middle fingertip: G2</text>
+<text x="8" y="262" class="line">little fingertip: C4</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(950,970)">
+<text x="90.0" y="28" class="title">G</text>
+<text x="90.0" y="46" class="frets">0 2 3 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">I</text>
+<circle cx="105" cy="150.0" r="11" class="fingertip"/>
+<text x="105" y="155.0" class="dot">R</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">M</text>
+<text x="8" y="234" class="line">index fingertip: C2</text>
+<text x="8" y="248" class="line">ring fingertip: E3</text>
+<text x="8" y="262" class="line">middle fingertip: A2</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(0,1270)">
+<text x="90.0" y="28" class="title">G7</text>
+<text x="90.0" y="46" class="frets">0 2 1 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">M</text>
+<circle cx="105" cy="86.0" r="11" class="fingertip"/>
+<text x="105" y="91.0" class="dot">I</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">R</text>
+<text x="8" y="234" class="line">middle fingertip: C2</text>
+<text x="8" y="248" class="line">index fingertip: E1</text>
+<text x="8" y="262" class="line">ring fingertip: A2</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(190,1270)">
+<text x="90.0" y="28" class="title">Gm</text>
+<text x="90.0" y="46" class="frets">0 2 3 1</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="86.0" r="11" class="fingertip"/>
+<text x="135" y="91.0" class="dot">I</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">M</text>
+<circle cx="105" cy="150.0" r="11" class="fingertip"/>
+<text x="105" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: A1</text>
+<text x="8" y="248" class="line">middle fingertip: C2</text>
+<text x="8" y="262" class="line">ring fingertip: E3</text>
+<text x="8" y="280" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(380,1270)">
+<text x="90.0" y="28" class="title">Gsus2</text>
+<text x="90.0" y="46" class="frets">0 2 3 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">I</text>
+<circle cx="105" cy="150.0" r="11" class="fingertip"/>
+<text x="105" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: C2</text>
+<text x="8" y="248" class="line">ring fingertip: E3</text>
+<text x="8" y="266" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(570,1270)">
+<text x="90.0" y="28" class="title">Dsus2barre</text>
+<text x="90.0" y="46" class="frets">2 2 0 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<circle cx="105" cy="61" r="5" class="open"/>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="34" y="107.0" width="52" height="22" rx="11" class="bar"/>
+<text x="45" y="123.0" class="dot">I</text>
+<text x="75" y="123.0" class="dot">I</text>
+<text x="8" y="234" class="line">index barre GC2 (tip)</text>
+<text x="8" y="252" class="status" fill="#2e7d32">sounds right, clean contact</text>
+</g>
+<g transform="translate(760,1270)">
+<text x="90.0" y="28" class="title">D</text>
+<text x="90.0" y="46" class="frets">2 2 2 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="45" cy="118.0" r="11" class="fingertip"/>
+<text x="45" y="123.0" class="dot">I</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">M</text>
+<circle cx="105" cy="118.0" r="11" class="fingertip"/>
+<text x="105" y="123.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: G2</text>
+<text x="8" y="248" class="line">middle fingertip: C2</text>
+<text x="8" y="262" class="line">ring fingertip: E2</text>
+<text x="8" y="280" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(950,1270)">
+<text x="90.0" y="28" class="title">Eb</text>
+<text x="90.0" y="46" class="frets">0 3 3 1</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="86.0" r="11" class="fingertip"/>
+<text x="135" y="91.0" class="dot">I</text>
+<circle cx="75" cy="150.0" r="11" class="fingertip"/>
+<text x="75" y="155.0" class="dot">R</text>
+<circle cx="105" cy="150.0" r="11" class="fingertip"/>
+<text x="105" y="155.0" class="dot">L</text>
+<text x="8" y="234" class="line">index fingertip: A1</text>
+<text x="8" y="248" class="line">ring fingertip: C3</text>
+<text x="8" y="262" class="line">little fingertip: E3</text>
+<text x="8" y="280" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(0,1570)">
+<text x="90.0" y="28" class="title">B</text>
+<text x="90.0" y="46" class="frets">4 3 2 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="94" y="107.0" width="52" height="22" rx="11" class="bar"/>
+<text x="105" y="123.0" class="dot">I</text>
+<text x="135" y="123.0" class="dot">I</text>
+<circle cx="75" cy="150.0" r="11" class="fingertip"/>
+<text x="75" y="155.0" class="dot">M</text>
+<circle cx="45" cy="182.0" r="11" class="fingertip"/>
+<text x="45" y="187.0" class="dot">R</text>
+<text x="8" y="234" class="line">index barre EA2 (tip)</text>
+<text x="8" y="248" class="line">middle fingertip: C3</text>
+<text x="8" y="262" class="line">ring fingertip: G4</text>
+<text x="8" y="280" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(190,1570)">
+<text x="90.0" y="28" class="title">B7</text>
+<text x="90.0" y="46" class="frets">2 3 2 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="34" y="107.0" width="112" height="22" rx="11" class="bar"/>
+<text x="45" y="123.0" class="dot">I</text>
+<text x="105" y="123.0" class="dot">I</text>
+<text x="135" y="123.0" class="dot">I</text>
+<circle cx="75" cy="150.0" r="11" class="fingertip"/>
+<text x="75" y="155.0" class="dot">M</text>
+<text x="8" y="234" class="line">index barre GEA2 (tip + middle)</text>
+<text x="8" y="248" class="line">middle fingertip: C3</text>
+<text x="8" y="266" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(380,1570)">
+<text x="90.0" y="28" class="title">Bb</text>
+<text x="90.0" y="46" class="frets">3 2 1 1</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="94" y="75.0" width="52" height="22" rx="11" class="bar"/>
+<text x="105" y="91.0" class="dot">I</text>
+<text x="135" y="91.0" class="dot">I</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">M</text>
+<circle cx="45" cy="150.0" r="11" class="fingertip"/>
+<text x="45" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">index barre EA1 (tip)</text>
+<text x="8" y="248" class="line">middle fingertip: C2</text>
+<text x="8" y="262" class="line">ring fingertip: G3</text>
+<text x="8" y="280" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(570,1570)">
+<text x="90.0" y="28" class="title">Bbm</text>
+<text x="90.0" y="46" class="frets">3 1 1 1</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="64" y="75.0" width="82" height="22" rx="11" class="bar"/>
+<text x="75" y="91.0" class="dot">I</text>
+<text x="105" y="91.0" class="dot">I</text>
+<text x="135" y="91.0" class="dot">I</text>
+<circle cx="45" cy="150.0" r="11" class="fingertip"/>
+<text x="45" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">index barre CEA1 (tip + middle)</text>
+<text x="8" y="248" class="line">ring fingertip: G3</text>
+<text x="8" y="266" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(760,1570)">
+<text x="90.0" y="28" class="title">Bm</text>
+<text x="90.0" y="46" class="frets">4 2 2 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="64" y="107.0" width="82" height="22" rx="11" class="bar"/>
+<text x="75" y="123.0" class="dot">I</text>
+<text x="105" y="123.0" class="dot">I</text>
+<text x="135" y="123.0" class="dot">I</text>
+<circle cx="45" cy="182.0" r="11" class="fingertip"/>
+<text x="45" y="187.0" class="dot">R</text>
+<text x="8" y="234" class="line">index barre CEA2 (tip + middle)</text>
+<text x="8" y="248" class="line">ring fingertip: G4</text>
+<text x="8" y="266" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(950,1570)">
+<text x="90.0" y="28" class="title">Bm7</text>
+<text x="90.0" y="46" class="frets">2 2 2 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="34" y="107.0" width="112" height="22" rx="11" class="bar"/>
+<text x="45" y="123.0" class="dot">I</text>
+<text x="75" y="123.0" class="dot">I</text>
+<text x="105" y="123.0" class="dot">I</text>
+<text x="135" y="123.0" class="dot">I</text>
+<text x="8" y="234" class="line">index barre GCEA2 (tip + middle)</text>
+<text x="8" y="252" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(0,1870)">
+<text x="90.0" y="28" class="title">Cm</text>
+<text x="90.0" y="46" class="frets">0 3 3 3</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="64" y="139.0" width="82" height="22" rx="11" class="bar"/>
+<text x="75" y="155.0" class="dot">I</text>
+<text x="105" y="155.0" class="dot">I</text>
+<text x="135" y="155.0" class="dot">I</text>
+<text x="8" y="234" class="line">index barre CEA3 (tip + middle)</text>
+<text x="8" y="252" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(190,1870)">
+<text x="90.0" y="28" class="title">Cm_ring</text>
+<text x="90.0" y="46" class="frets">0 3 3 3</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="64" y="139.0" width="82" height="22" rx="11" class="bar"/>
+<text x="75" y="155.0" class="dot">R</text>
+<text x="105" y="155.0" class="dot">R</text>
+<text x="135" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">ring barre CEA3 (whole finger)</text>
+<text x="8" y="252" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(380,1870)">
+<text x="90.0" y="28" class="title">Dbarre</text>
+<text x="90.0" y="46" class="frets">2 2 2 0</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<circle cx="135" cy="61" r="5" class="open"/>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="34" y="107.0" width="82" height="22" rx="11" class="bar"/>
+<text x="45" y="123.0" class="dot">I</text>
+<text x="75" y="123.0" class="dot">I</text>
+<text x="105" y="123.0" class="dot">I</text>
+<text x="8" y="234" class="line">index barre GCE2 (tip + middle)</text>
+<text x="8" y="252" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(570,1870)">
+<text x="90.0" y="28" class="title">Dm7barre</text>
+<text x="90.0" y="46" class="frets">2 2 1 3</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="34" y="107.0" width="52" height="22" rx="11" class="bar"/>
+<text x="45" y="123.0" class="dot">M</text>
+<text x="75" y="123.0" class="dot">M</text>
+<circle cx="105" cy="86.0" r="11" class="fingertip"/>
+<text x="105" y="91.0" class="dot">I</text>
+<circle cx="135" cy="150.0" r="11" class="fingertip"/>
+<text x="135" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">middle barre GC2 (tip)</text>
+<text x="8" y="248" class="line">index fingertip: E1</text>
+<text x="8" y="262" class="line">ring fingertip: A3</text>
+<text x="8" y="280" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(760,1870)">
+<text x="90.0" y="28" class="title">Ebarre</text>
+<text x="90.0" y="46" class="frets">4 4 4 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="118.0" r="11" class="fingertip"/>
+<text x="135" y="123.0" class="dot">I</text>
+<rect x="34" y="171.0" width="82" height="22" rx="11" class="bar"/>
+<text x="45" y="187.0" class="dot">R</text>
+<text x="75" y="187.0" class="dot">R</text>
+<text x="105" y="187.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: A2</text>
+<text x="8" y="248" class="line">ring barre GCE4 (tip + middle)</text>
+<text x="8" y="266" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(950,1870)">
+<text x="90.0" y="28" class="title">Ebbarre</text>
+<text x="90.0" y="46" class="frets">0 3 3 1</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<circle cx="135" cy="86.0" r="11" class="fingertip"/>
+<text x="135" y="91.0" class="dot">I</text>
+<rect x="64" y="139.0" width="52" height="22" rx="11" class="bar"/>
+<text x="75" y="155.0" class="dot">R</text>
+<text x="105" y="155.0" class="dot">R</text>
+<text x="8" y="234" class="line">index fingertip: A1</text>
+<text x="8" y="248" class="line">ring barre CE3 (tip)</text>
+<text x="8" y="266" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(0,2170)">
+<text x="90.0" y="28" class="title">Gm7</text>
+<text x="90.0" y="46" class="frets">0 2 1 1</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="94" y="75.0" width="52" height="22" rx="11" class="bar"/>
+<text x="105" y="91.0" class="dot">I</text>
+<text x="135" y="91.0" class="dot">I</text>
+<circle cx="75" cy="118.0" r="11" class="fingertip"/>
+<text x="75" y="123.0" class="dot">M</text>
+<text x="8" y="234" class="line">index barre EA1 (tip)</text>
+<text x="8" y="248" class="line">middle fingertip: C2</text>
+<text x="8" y="266" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+<g transform="translate(190,2170)">
+<text x="90.0" y="28" class="title">Gmaj7</text>
+<text x="90.0" y="46" class="frets">0 2 2 2</text>
+<line x1="45" y1="70" x2="45" y2="198" class="string"/>
+<text x="45" y="214" class="small">G</text>
+<circle cx="45" cy="61" r="5" class="open"/>
+<line x1="75" y1="70" x2="75" y2="198" class="string"/>
+<text x="75" y="214" class="small">C</text>
+<line x1="105" y1="70" x2="105" y2="198" class="string"/>
+<text x="105" y="214" class="small">E</text>
+<line x1="135" y1="70" x2="135" y2="198" class="string"/>
+<text x="135" y="214" class="small">A</text>
+<line x1="43" y1="70" x2="137" y2="70" class="nut"/>
+<line x1="45" y1="102" x2="135" y2="102" class="fret"/>
+<text x="29" y="90.0" class="small">1</text>
+<line x1="45" y1="134" x2="135" y2="134" class="fret"/>
+<text x="29" y="122.0" class="small">2</text>
+<line x1="45" y1="166" x2="135" y2="166" class="fret"/>
+<text x="29" y="154.0" class="small">3</text>
+<line x1="45" y1="198" x2="135" y2="198" class="fret"/>
+<text x="29" y="186.0" class="small">4</text>
+<rect x="64" y="107.0" width="82" height="22" rx="11" class="bar"/>
+<text x="75" y="123.0" class="dot">I</text>
+<text x="105" y="123.0" class="dot">I</text>
+<text x="135" y="123.0" class="dot">I</text>
+<text x="8" y="234" class="line">index barre CEA2 (tip + middle)</text>
+<text x="8" y="252" class="status" fill="#c62828">wrong or missing note</text>
+</g>
+</svg>
