@@ -1,0 +1,35 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='480' viewBox='0 0 760 480'>
+<rect width='760' height='480' fill='#fcfcfb'/>
+<line x1='70' x2='740' y1='400.0' y2='400.0' stroke='#d9d7d2' stroke-width='1'/>
+<text x='62.0' y='405.0' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13' fill='#52514e' text-anchor='end' font-weight='400'>0%</text>
+<line x1='70' x2='740' y1='327.5' y2='327.5' stroke='#d9d7d2' stroke-width='1'/>
+<text x='62.0' y='332.5' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13' fill='#52514e' text-anchor='end' font-weight='400'>25%</text>
+<line x1='70' x2='740' y1='255.0' y2='255.0' stroke='#d9d7d2' stroke-width='1'/>
+<text x='62.0' y='260.0' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13' fill='#52514e' text-anchor='end' font-weight='400'>50%</text>
+<line x1='70' x2='740' y1='182.5' y2='182.5' stroke='#d9d7d2' stroke-width='1'/>
+<text x='62.0' y='187.5' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13' fill='#52514e' text-anchor='end' font-weight='400'>75%</text>
+<line x1='70' x2='740' y1='110.0' y2='110.0' stroke='#d9d7d2' stroke-width='1'/>
+<text x='62.0' y='115.0' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13' fill='#52514e' text-anchor='end' font-weight='400'>100%</text>
+<line x1='70' x2='740' y1='400' y2='400' stroke='#52514e' stroke-width='1.5'/>
+<rect x='70' y='20' width='14' height='14' rx='3' fill='#2a78d6'/>
+<text x='92.0' y='32.0' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='14' fill='#0b0b0b' text-anchor='start' font-weight='400'>Scripted player: changes on cue in five songs</text>
+<rect x='70' y='42' width='14' height='14' rx='3' fill='#eb6834'/>
+<text x='92.0' y='54.0' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='14' fill='#0b0b0b' text-anchor='start' font-weight='400'>Learned policy: never-practised changes held (strict rule, 3 seeds)</text>
+<path d='M115.5,400.0 V114.0 Q115.5,110.0 119.5,110.0 H231.5 Q235.5,110.0 235.5,114.0 V400.0 Z' fill='#2a78d6'/>
+<text x='175.5' y='100.0' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' fill='#0b0b0b' text-anchor='middle' font-weight='600'>75 of 75</text>
+<path d='M239.5,400.0 V205.8 Q239.5,201.8 243.5,201.8 H355.5 Q359.5,201.8 359.5,205.8 V400.0 Z' fill='#eb6834'/>
+<line x1='299.5' x2='299.5' y1='248.0' y2='156.8' stroke='#0b0b0b' stroke-width='2'/>
+<line x1='291.5' x2='307.5' y1='248.0' y2='248.0' stroke='#0b0b0b' stroke-width='2'/>
+<line x1='291.5' x2='307.5' y1='156.8' y2='156.8' stroke='#0b0b0b' stroke-width='2'/>
+<text x='299.5' y='146.8' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' fill='#0b0b0b' text-anchor='middle' font-weight='600'>68%</text>
+<text x='237.5' y='428.0' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' fill='#0b0b0b' text-anchor='middle' font-weight='400'>no arm move</text>
+<path d='M450.5,400.0 V344.4 Q450.5,340.4 454.5,340.4 H566.5 Q570.5,340.4 570.5,344.4 V400.0 Z' fill='#2a78d6'/>
+<text x='510.5' y='330.4' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' fill='#0b0b0b' text-anchor='middle' font-weight='600'>23 of 112</text>
+<path d='M574.5,400.0 V325.9 Q574.5,321.9 578.5,321.9 H690.5 Q694.5,321.9 694.5,325.9 V400.0 Z' fill='#eb6834'/>
+<line x1='634.5' x2='634.5' y1='351.2' y2='288.5' stroke='#0b0b0b' stroke-width='2'/>
+<line x1='626.5' x2='642.5' y1='351.2' y2='351.2' stroke='#0b0b0b' stroke-width='2'/>
+<line x1='626.5' x2='642.5' y1='288.5' y2='288.5' stroke='#0b0b0b' stroke-width='2'/>
+<text x='634.5' y='278.5' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' fill='#0b0b0b' text-anchor='middle' font-weight='600'>27%</text>
+<text x='572.5' y='428.0' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' fill='#0b0b0b' text-anchor='middle' font-weight='400'>arm moves</text>
+<text x='70.0' y='460.0' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#52514e' text-anchor='start' font-weight='400'>Different measures for the two players; the policy bars show 95% bootstrap intervals over chord changes.</text>
+</svg>

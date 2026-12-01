@@ -2,11 +2,11 @@
 
 Ekta Jichkar and Jithin Rajan. CSCI 645, Fall 2026.
 
-*Draft. Gaps marked [__] are filled once the RL evaluations are in; figures are listed as [Figure N].*
+*Draft. RL numbers are from the development set under the strict rule; cells marked "pending" (sound rule, timing, matched training changes, held-out) are filled as the evaluations come in. Figures are in `figures/`.*
 
 ## Abstract
 
-Playing a chord on a string instrument is a contact-rich manipulation problem with a deadline: several fingertips must each press one string inside one fret, nothing else may touch a string that should ring, and the chord must be in place before the other hand strums. We build a MuJoCo testbed in which two simulated Shadow Hands play a ukulele, with every note judged from physical contact rather than from distance to a target. A scripted player, using inverse kinematics and per-chord calibration, holds 28 chords in a human-like grip and plays five songs with both hands, with sound synthesized from the detected notes. Every chord change that keeps the arm in place is ready before the next strum (75 of 75); changes that move the forearm or wrist are the hard ones (23 of 112). We then train a PPO policy for the fretting fingers on 518 chord changes and test it on held-out changes matched by structure. [Main RL result, one sentence.] Where chords fail, the limit is the hand itself: barre chords need a fingertip joint that bends backward, which the Shadow Hand does not have.
+Playing a chord on a string instrument is a contact-rich manipulation problem with a deadline: several fingertips must each press one string inside one fret, nothing else may touch a string that should ring, and the chord must be in place before the other hand strums. We build a MuJoCo testbed in which two simulated Shadow Hands play a ukulele, with every note judged from physical contact rather than from distance to a target. A scripted player, using inverse kinematics and per-chord calibration, holds 28 chords in a human-like grip and plays five songs with both hands, with sound synthesized from the detected notes. Every chord change that keeps the arm in place is ready before the next strum (75 of 75); changes that move the forearm or wrist are the hard ones (23 of 112). We then train a PPO policy for the fretting fingers on 518 chord changes and test it on held-out changes matched by structure. On 66 development changes it never practised, the policy holds 41% of changes under the strict rule: 68% when the arm stays still and 27% when it moves, the same split as the scripted player. Where chords fail, the limit is the hand itself: barre chords need a fingertip joint that bends backward, which the Shadow Hand does not have.
 
 ## 1. Introduction
 
@@ -41,7 +41,11 @@ The ukulele is a concert model with a 381 mm scale and standard re-entrant tunin
 
 Both hands are Shadow Hands from the mjlab_hand models. We made two changes to the fretting hand. First, each finger's two outer joints (J1 and J2) are tied together by an equality constraint. Without it, a held finger drifted about 0.5° per second and a C chord's pressing force fell from 0.51 N to 0.02 N within a minute; with it, drift over 60 s is 0.11°. Second, the fingertips have a soft pad. The original fingertips are hard plastic, about four times stiffer than the strings; the pad sinks 0.4 to 0.7 mm at 0.1 to 0.2 N, closer to a human fingertip.
 
-We first built the task with the hand above the fretboard, palm down. We then moved to the grip a player uses [Figure 1]: forearm under the neck, palm up, fingers curling over onto the fretboard, with real gravity in an upright scene. A forearm pose search placed the knuckles 29 mm from the nut. The forearm can slide along and across the neck and lift toward the fretboard, and the wrist tilts, all on position motors; each chord gets its own arm placement, as a player shifts their arm. The strumming hand swings from an elbow pivot so its curled fingers brush the strings down and up.
+We first built the task with the hand above the fretboard, palm down. We then moved to the grip a player uses (Figure 1): forearm under the neck, palm up, fingers curling over onto the fretboard, with real gravity in an upright scene. A forearm pose search placed the knuckles 29 mm from the nut. The forearm can slide along and across the neck and lift toward the fretboard, and the wrist tilts, all on position motors; each chord gets its own arm placement, as a player shifts their arm. The strumming hand swings from an elbow pivot so its curled fingers brush the strings down and up.
+
+![Figure 1](figures/fig_scene.png)
+
+*Figure 1. The testbed: two simulated Shadow Hands on a concert ukulele, upright with real gravity. The fretting hand (right in each view) holds the neck from below and presses a C chord; the strumming hand swings from the elbow. Right: close-up.*
 
 ### 3.3 When is a chord right?
 
@@ -61,9 +65,13 @@ Several fixes came from failed checks. The point aimed on each fingertip had to 
 
 ### 4.2 Chords
 
-Of 29 open-position chords, 27 pass both rules (D and Eb do not: the fingers jam before reaching the strings). Adding barre Dsus2 gives a frozen table of 28 chords [Figure 2]. Pressing forces are 0.02 to 0.15 N at the weakest string, well above our threshold but below what a real string needs; this is a limit of the rigid-string model (Section 7).
+Of 29 open-position chords, 27 pass both rules (D and Eb do not: the fingers jam before reaching the strings). Adding barre Dsus2 gives a frozen table of 28 chords (Figure A1 in the appendix). Pressing forces are 0.02 to 0.15 N at the weakest string, well above our threshold but below what a real string needs; this is a limit of the rigid-string model (Section 7).
 
 Barre chords, where one finger presses several strings, mostly fail. When the barre is laid flat in the plan, the fingertip end lifts under load and only the knuckle presses. We tested why with a controlled static check that changes one thing: the fingertip joint's range. As built, where that joint cannot bend backward and is coupled to the middle joint, 1 of 14 barre chords is feasible. Letting only the fingertip joint bend backward on its own makes 6 of 14 feasible, using 16 to 30° of backward bend. Human players do exactly this. The limit is the hand, not the planner.
+
+![Figure 2](figures/fig_chords.png)
+
+*Figure 2. What the hand can hold. Open chords: physics hold of 60 s under both rules. Barre chords: static feasibility check as built, and with only the fingertip joint allowed to bend backward.*
 
 ### 4.3 Songs
 
@@ -77,7 +85,7 @@ We chose five songs that together use 17 of the 28 chords, with different strum 
 | Viva la Vida | 138 | 0.972 | 11/15 |
 | Fly Me to the Moon | 120 | 0.982 | 41/69 |
 
-The key finding is about the arm. Every chord change that keeps the arm placement still was on cue (75 of 75). Changes that move the forearm or wrist were the slow ones (23 of 112 at default settings), because the arm motors are much slower than the fingers. Stiffer arm motors help, but only after recalibrating the chords, since a hold depends on how much the arm gives under load. For Fly Me to the Moon, a 10× stiffer arm raised the changes on cue from 24 to 41 of 69; 30× was worse. The changes still late, such as Dm7 to G7, need 210 to 320 ms of finger travel and get 177 ms.
+The key finding is about the arm (Figure 3). Every chord change that keeps the arm placement still was on cue (75 of 75). Changes that move the forearm or wrist were the slow ones (23 of 112 at default settings), because the arm motors are much slower than the fingers. Stiffer arm motors help, but only after recalibrating the chords, since a hold depends on how much the arm gives under load. For Fly Me to the Moon, a 10× stiffer arm raised the changes on cue from 24 to 41 of 69; 30× was worse. The changes still late, such as Dm7 to G7, need 210 to 320 ms of finger travel and get 177 ms.
 
 ## 5. Learning the fretting hand
 
@@ -99,16 +107,23 @@ Each test rollout starts holding the source chord, receives the target, and has 
 
 ### 6.1 Learned fretting policy
 
-[Figure 3: training curves, three seeds.]
-
 | Changes | Sound rule | Strict, held | Strict, clean | Ready ≤ 177 ms |
 |---|---|---|---|---|
-| Development, no arm move | [__] | [__] | [__] | [__] |
-| Development, arm moves | [__] | [__] | [__] | [__] |
-| Matched training changes | [__] | [__] | [__] | [__] |
-| Held-out (run once) | [__] | [__] | [__] | [__] |
+| All development changes (66) | pending | 41.4 ± 5.8 | 10.2 ± 1.8 | pending |
+| Development, no arm move (23) | pending | 68.4 ± 6.2 | 22.4 ± 4.1 | pending |
+| Development, arm moves (43) | pending | 26.9 ± 5.7 | 3.6 ± 0.6 | pending |
+| Matched training changes | pending | pending | pending | pending |
+| Held-out (run once) | pending | pending | pending | pending |
 
-Mean ± spread over three seeds. [Two or three sentences: overall level; the gap between development and matched training changes; arm-moving against non-moving changes; which target chords are hardest.]
+Percent of rollouts (256 per change), mean ± standard deviation over three seeds. Intervals in the text are 95% bootstrap intervals over chord changes.
+
+On the 66 development changes, which the policy never trained on, 41% of rollouts hold the new chord under the strict rule (95% interval 32 to 52%), but only 10% are also free of any stray contact. The failures are mostly not wrong notes: in the failing changes, each required finger sits on its string inside its fret for most of the final second, 2 to 7 mm from its calibrated spot, while some other part of the hand touches a string or the fretboard 7 to 13% of the time. Clean success also stayed between 2 and 5% throughout training. The sound rule, which ignores touches that do not change the sound, will show how many of these stray contacts actually matter.
+
+The split by arm move mirrors the scripted player: 68% of changes held when the arm stays still, 27% when it moves, with intervals that do not overlap (52 to 84% and 17 to 38%). Difficulty also rises with the number of fingers that have to move or land: 82% held with one, 41% with two, 16% with three. By target chord, changes into the one-finger chords (C, C7, Cmaj7, A7) are held almost always, and changes into crowded three- and four-finger chords (C#m, Dm7, E, Em, Dm) almost never. The seeds agree on this pattern (overall held 35 to 45%).
+
+![Figure 3](figures/fig_arm_move.png)
+
+*Figure 3. Chord changes without and with an arm move. Blue: scripted player, changes on cue in five songs. Orange: learned policy, development changes held under the strict rule, mean of three seeds with 95% bootstrap intervals over chord changes. The two bars measure different things; the pattern is the point.*
 
 ### 6.2 What an earlier run showed
 
@@ -125,7 +140,7 @@ Before moving to the human-like grip, we trained on the palm-down hand with four
 
 ## 8. Conclusion and future work
 
-A Shadow Hand can play a useful set of ukulele chords under real contact in a human-like grip, and two hands can play whole songs on time, as long as the arm stays still between chords. Where the hand fails, the cause is specific and testable: barre chords need a fingertip joint that bends backward, and arm repositioning, not finger travel, is the slow part of most chord changes. [One sentence on the learned policy and its generalization.]
+A Shadow Hand can play a useful set of ukulele chords under real contact in a human-like grip, and two hands can play whole songs on time, as long as the arm stays still between chords. Where the hand fails, the cause is specific and testable: barre chords need a fingertip joint that bends backward, and arm repositioning, not finger travel, is the slow part of most chord changes. A learned fretting policy carries part of this skill to chord changes it never practised, and fails where the scripted player does: on changes that move the arm, and on crowded chords.
 
 Next steps are to give the policy the strum deadline, so the learned hand can play the songs itself; to let the policy learn the arm placement; and to replace rigid strings with bendable ones, which turns fretting into manipulating a tensioned deformable object where force matters.
 
@@ -155,10 +170,18 @@ Next steps are to give the policy the strum deadline, so the learned hand can pl
 
 Commands for every number above are in the repository: chord calibration and the sound rule (`experiments/hand_pose/`), songs (`experiments/hand_pose/song_player.py`), RL training and evaluation on CARC (`slurm/fret_train.sbatch`, `slurm/fret_eval.sbatch`) and the results tables (`scripts/rl_results.py`).
 
-## Figures to make
+## Appendix B. The chord table
 
-1. The scene: both hands on the upright ukulele, and a close-up of the fretting hand from below.
-2. The chord table: diagrams of the 28 chords with contact points marked.
-3. RL training curves (sound-rule and strict success) for three seeds.
-4. Chord changes on cue, by arm move, for the scripted player and the policy.
-5. The barre test: feasible barre chords as built and with a backward-bending fingertip.
+![Figure A1](figures/fig_chord_chart.png)
+
+*Figure A1. The 28 frozen chords and the failures, with which finger presses where. Status colour: green sounds right with clean contact, amber sounds right with unwanted contact, red fails.*
+
+## Figures
+
+| Figure | File | Status |
+|---|---|---|
+| 1. The testbed | `figures/fig_scene.png` | done |
+| 2. What the hand can hold | `figures/fig_chords.png` (from `scripts/report_figures.py`) | done |
+| 3. Chord changes by arm move | `figures/fig_arm_move.png` (from `scripts/report_figures.py --rl outputs/rl-results.json`) | done with strict-rule numbers; regenerate with the sound rule |
+| A1. The chord table, contact points marked | `figures/fig_chord_chart.png` (from `docs/chords/chord-chart.svg`) | done |
+| RL training curves, three seeds | from W&B | to do (Jithin) |

@@ -17,11 +17,18 @@ manifests/rl_split_v2.json (fingers kept, moving, lifted; arm move yes or no), w
 
 Scores: sound (sound rule, main score; outputs of rl_eval.py from 2026-11-30 on), held and clean (strict rule),
 ready within each song window (sound rule). Older outputs without the sound fields still work.
+
+Uncertainty, following the reporting advice in the dexterous-manipulation survey (arXiv 2610.33486): the per-seed
+rows give the range over seeds (three seeds are a range, not an interval); "95% CI" is a bootstrap interval over
+chord changes (2000 resamples of the changes, seeds averaged per change), for the main score; each change in the
+hardest-changes table gets a Wilson interval over its pooled rollouts.
 Needs only the standard library.
 """
 import argparse
 import csv
 import json
+import math
+import random
 import re
 import statistics
 import sys
@@ -97,7 +104,44 @@ def aggregate(evals, select=lambda p: True, weights=None):
         per_seed = [ready([p for p in e['pairs'] if select(p)], w) for e in evals]
         out['ready ' + w] = (mean(per_seed), spread(per_seed), per_seed)
     out['changes'] = len([p for p in evals[0]['pairs'] if select(p)]) if evals else 0
+    main = 'sound_held' if any(p.get('sound_held') is not None for e in evals for p in e['pairs']) else 'held'
+    out['ci'] = {'score': 'sound' if main == 'sound_held' else 'held',
+                 'interval': bootstrap_ci(evals, select, main, weights)}
     return out
+
+
+def bootstrap_ci(evals, select, key, weights=None, resamples=2000, seed=0):
+    """95% interval of the (weighted) mean of a per-change score, resampling chord changes; seeds averaged per change."""
+    per_change = defaultdict(list)
+    for e in evals:
+        for p in e['pairs']:
+            if select(p) and p.get(key) is not None:
+                per_change[(p['source'], p['target'])].append(p[key])
+    items = [(sum(v) / len(v), 1. if weights is None else weights.get(c, 0.)) for c, v in per_change.items()]
+    items = [(v, w) for v, w in items if w > 0]
+    if len(items) < 2:
+        return None
+    rng, means = random.Random(seed), []
+    for _ in range(resamples):
+        draw = [items[rng.randrange(len(items))] for _ in items]
+        total = sum(w for _, w in draw)
+        means.append(sum(v * w for v, w in draw) / total)
+    means.sort()
+    return means[int(.025 * resamples)], means[int(.975 * resamples) - 1]
+
+
+def wilson(successes, n, z=1.96):
+    """95% Wilson interval for a rate."""
+    if not n:
+        return None
+    rate = successes / n
+    centre = (rate + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(rate * (1 - rate) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return max(0., centre - half), min(1., centre + half)
+
+
+def fmt_ci(ci):
+    return 'n/a' if ci is None else f'[{ci[0] * 100:.1f}, {ci[1] * 100:.1f}]'
 
 
 def table(rows, header):
@@ -132,7 +176,8 @@ def main():
     windows = manifest_windows(evals)
     out, md = {'manifest': str(MANIFEST.relative_to(ROOT)), 'windows_s': windows, 'groups': {}}, []
     md.append(f'# RL results\n\nMade by `scripts/rl_results.py` from {len(evals)} evaluation folders. '
-              'Scores are shares of rollouts; ± is the spread between seeds (sample standard deviation). '
+              'Scores are shares of rollouts; ± is the spread between seeds (sample standard deviation); '
+              '95% CI is a bootstrap interval over chord changes for the main score. '
               '**sound**: sound rule, main score; **held** and **clean**: strict rule; **ready ≤ w**: sounds right '
               'and stays right within w seconds of the change (one policy step, 20 ms, resolution).\n')
     if windows:
@@ -143,16 +188,19 @@ def main():
         g = out['groups'][key] = {'setup': setup, 'split': split, 'seeds': [e['seed'] for e in runs],
                                   'runs': [e['run'] for e in runs], 'folders': [e['folder'] for e in runs]}
         cols = ['sound', 'held', 'clean'] + [k for k in aggregate(runs) if k.startswith('ready ')]
-        head = ['', 'changes'] + [c.replace('ready ', 'ready ≤ ') for c in cols]
+        main_key = 'sound_held' if any(p.get('sound_held') is not None for e in runs for p in e['pairs']) else 'held'
+        main_name = 'sound' if main_key == 'sound_held' else 'held'
+        head = ['', 'changes'] + [c.replace('ready ', 'ready ≤ ') for c in cols] + [f'{main_name} 95% CI']
 
-        def line(label, agg):
-            return [label, agg['changes']] + [fmt(*agg.get(c, (None, None))[:2]) for c in cols]
+        def line(label, agg, ci=True):
+            return ([label, agg['changes']] + [fmt(*agg.get(c, (None, None))[:2]) for c in cols]
+                    + [fmt_ci(agg['ci']['interval']) if ci else ''])
 
         md.append(f'## {setup}, {split} split ({len(runs)} seed{"s" * (len(runs) > 1)}: '
                   f'{", ".join(e["seed"] for e in runs)})\n')
         overall = aggregate(runs)
         g['overall'] = overall
-        rows = [line(f'seed {e["seed"]}', aggregate([e])) for e in runs] + [line('**mean**', overall)]
+        rows = [line(f'seed {e["seed"]}', aggregate([e]), ci=False) for e in runs] + [line('**mean**', overall)]
         md.append(table(rows, head) + '\n')
 
         g['by_arm_move'] = {str(v): aggregate(runs, lambda p, v=v: p['arm_move'] == v) for v in (False, True)}
@@ -186,19 +234,21 @@ def main():
         for e in runs:
             for p in e['pairs']:
                 per_change[(p['source'], p['target'])].append(p)
-        main_key = 'sound_held' if any(p.get('sound_held') is not None for e in runs for p in e['pairs']) else 'held'
         ranked = sorted(per_change.items(), key=lambda kv: mean([p.get(main_key) for p in kv[1]]) or 0.)
         g['changes'] = [{'source': s, 'target': t, 'arm_move': ps[0]['arm_move'], 'moving': ps[0]['moving'],
                          **{name: mean([p.get(k) for p in ps]) for k, name in SCORES},
                          'median_ready_s': mean([p.get('median_ready_s') for p in ps]),
-                         'median_time_to_chord_s': mean([p.get('median_time_to_chord_s') for p in ps])}
+                         'median_time_to_chord_s': mean([p.get('median_time_to_chord_s') for p in ps]),
+                         'wilson': wilson(sum((p.get(main_key) or 0.) * int(p.get('rollouts') or 0) for p in ps),
+                                          sum(int(p.get('rollouts') or 0) for p in ps))}
                         for (s, t), ps in ranked]
         md.append(f'**Hardest changes** (by {"sound" if main_key == "sound_held" else "held"}, mean over seeds):\n')
         md.append(table([[f'{c["source"]} → {c["target"]}', 'yes' if c['arm_move'] else 'no', c['moving'],
-                          fmt(c['sound']), fmt(c['held']), fmt(c['clean']),
+                          fmt(c['sound']), fmt(c['held']), fmt(c['clean']), fmt_ci(c['wilson']),
                           'n/a' if c['median_ready_s'] is None else f'{c["median_ready_s"]:.2f} s']
                          for c in g['changes'][:10]],
-                        ['change', 'arm move', 'moving', 'sound', 'held', 'clean', 'median ready']) + '\n')
+                        ['change', 'arm move', 'moving', 'sound', 'held', 'clean', f'{main_name} 95% CI (Wilson)',
+                         'median ready']) + '\n')
 
         targets = sorted({p['target'] for p in runs[0]['pairs']})
         g['by_target'] = {t: aggregate(runs, lambda p, t=t: p['target'] == t) for t in targets}
