@@ -152,6 +152,8 @@ Mean over seeds, ± the spread between seeds. Sound on dev by seed: 52.9% (seed 
 
 **Next** (proposed, to decide with Ekta): read the per-finger diagnostics for the changes to Am already in the six `results.csv` files (is the middle finger off its string, on the wrong string, or blocked by the index finger?), then make one change for the next run aimed at that, for example sampling the failing target chords more often in training. This replaces the earlier proposal of a stronger unwanted-contact penalty as the first change. The pattern shows on the training split, so choosing a fix from it does not use the held-out split, which stays untouched.
 
+**Am diagnostics** (from the six `results.csv` files: all 23 changes into Am, three seeds). The middle fingertip sits 2.9 to 3.3 mm from its calibrated spot, so it does reach the G string at fret 2. But it presses correctly only 44 to 56% of the judged second, and unwanted contact is present 25 to 48% of it. The numbers barely change with the source chord, so each policy goes to the same wrong Am shape every time. Am fails on contact quality, not on reach: the same cause as the first runs' failures, much stronger. Before choosing the change for the next run, record which geoms the unwanted contact involves for Am (the C string, the fretboard, or another finger).
+
 ## Ideas from published work, not yet in
 
 Listed with sources in [final_report.md, section 7.7](final_report.md): telling the policy which finger presses which string, a two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, and look-ahead and tempo variation for songs. Each changes the reward or observation, so any of them must go in before the held-out evaluation.
