@@ -2,7 +2,7 @@
 
 A PPO policy learns to move the fretting fingers from one chord to the next. This page describes the task, the success rule, the reward, the checks we ran and the training runs. How the jobs run on CARC and how results are scored is in [experiment-design.md](experiment-design.md).
 
-**Status (2026-11-30).** The task runs on the human-like setup. The smoke test passed and three seeds are trained. The self-check during the smoke test showed that the policy's range for the coupled fingertip tendon (0 to 2) left out most chords' holding commands (2.0 to 2.67), so the range now covers the actuators' full span (commit `c4e1cc9` on `jith`, which also fixes a crash in the batched evaluation). Scores go in the run log below once the evaluations are in.
+**Status (2026-11-30).** The task runs on the human-like setup. The smoke test passed and three seeds are trained. The self-check during the smoke test showed that the policy's range for the coupled fingertip tendon (0 to 2) left out most chords' holding commands (2.0 to 2.67), so the range now covers the actuators' full span (commit `c4e1cc9` on `jith`, which also fixes a crash in the batched evaluation). First results on the 66 development changes (strict rule, three seeds): held 0.41, clean 0.10 on average. The fingers are almost always on the right string and fret; stray contact is what fails most changes (run log below). These evaluations predate the sound rule in `rl_eval.py`; re-scoring the same checkpoints gives the main score.
 
 The fretting hand is a modified Shadow Hand: the upstream left hand with each finger's two outer joints (J1 and J2) coupled. Results are for that model.
 
@@ -102,9 +102,33 @@ Every change that does not end in G is held almost every time; both changes into
 
 These were never run on the palm-down setup; they carry over into the human-like setup. Because two training changes were made at once, a later improvement cannot be credited to one of them alone.
 
-### Human-like setup, three seeds (2026-11-30)
+### First runs on the human-like setup: seeds 42, 1 and 2 (2026-11-30, commit `c4e1cc9`)
 
-Scores to be added: development and training changes by arm move, then the held-out changes once.
+The first runs on the setup above. Run names `v2-s42`, `v2-s1`, `v2-s2` in W&B project `strum-on-cue`; checkpoints `logs/rsl_rl/strum_fret/2026-11-30_11-21-18_v2-s<seed>/model_2999.pt`, copied to the project's CARC storage (`/project2/seita_1951/`).
+
+**What broke before it ran** (found on CPU before the first CARC job, mjlab 1.4.0, MuJoCo Warp 3.8.1; both fixed in `c4e1cc9`):
+
+1. *The policy could not reach 24 of the 26 chords.* The action mapped the coupled-distal tendon target onto 0 to 2.0, the range used for the palm-down hand. In the human-like grip 24 chords hold with a tendon command between 2.0 and 2.67, so even the calibrated command was clipped and the fingertips lifted 5 to 24 mm off the strings within 0.5 s. Self-check 1 failed for those 24 chords (Am and Dsus2 passed). Native MuJoCo at the RL's 4 ms step and implicitfast integrator held every chord tested, which ruled out the physics settings. Fix: `FretActionCfg.tendon_range` is now the tendon actuators' full control range, 0 to 3.1415. All 26 chords then held 100% of the time in self-check 1.
+2. *The batched evaluation crashed on its second batch.* A contact buffer was replaced by a new tensor inside `torch.inference_mode`, and the next batch's reset, outside it, could not write to it. Fix: the buffer is updated in place. Checked with a 66-change dev evaluation in four batches, the last one padded.
+
+**Smoke test** (CARC job 15124411, debug A40, 1024 environments, 20 iterations): self-check passed on the GPU, no NaN terminations, 1.22 s per iteration.
+
+**Training** (jobs 15131803, 15131805, 15131807; one V100 each, 4096 environments, 3000 iterations): 2 h 46 min, about 28,600 steps/s, 2.8 to 3.4 s per iteration. Self-check passed on the GPU in all three. No NaN terminations, no sensor overflow. The A40, A100 and L40S queues were full on 2026-11-30, so the runs used V100s; the GPU type changes speed, not the result.
+
+Training-time metrics at the end, seed 42 (with exploration noise): chord correct 55.6% of the time, chord changes held 28.7%, clean 3.4%, holds kept 14.0%, mean unwanted force 0.80 N, mean action noise 0.38. Over training, changes held rose from 0.13 at iteration 300 to 0.29 at 3000 and was still rising slowly; clean stayed between 0.02 and 0.05 throughout.
+
+**Development changes** (`rl_eval.py --split dev`, 66 changes never trained on, 256 rollouts each, no exploration noise):
+
+| Seed | CARC job | Held | Clean | Terminated early |
+|---|---|---:|---:|---:|
+| 42 | 15143800 | 0.443 | 0.082 | 0 |
+| 1 | 15143801 | 0.451 | 0.106 | 0 |
+| 2 | 15143802 | 0.347 | 0.117 | 0 |
+| Mean | | 0.414 | 0.102 | |
+
+**Reading.** Held varies by seed (0.35 to 0.45, mean 0.41); clean is low in all three (0.08 to 0.12, mean 0.10). Failures are mostly stray contact, not wrong notes. In the failing dev changes listed by seed 1's evaluation, each required finger was on its string and fret 87 to 100% of the judged second (mostly above 95%), with its pad 2 to 7 mm from the calibrated spot, well inside a fret. But unwanted contact was present 7 to 13% of that second, and a change counts as held only if the whole chord is correct with no unwanted contact for 95% of it. The low hold rate has the same cause. More training alone is unlikely to fix this: clean did not improve over the 3000 iterations.
+
+**Next** (proposed, not yet decided): record which shapes the unwanted contact involves (another string, the fretboard outside the finger's fret, or another finger), then make one change for the next run based on that, most likely a stronger unwanted-contact penalty. Decided on dev results only; the held-out split is untouched.
 
 ## Ideas from published work, not yet in
 

@@ -92,7 +92,11 @@ class FretActionCfg(ActionTermCfg):
     """
     command_name: str = 'chord'
     ema_alpha: float = .5
-    tendon_range: tuple[float, float] = (0., 2.)
+    tendon_range: tuple[float, float] = (0., 3.1415)
+    """Coupled-distal tendon targets the action can reach: the tendon actuators' full
+    control range. Was (0, 2) for the palm-down hand; in the human-like grip 24 of
+    the 26 chords hold with a tendon command between 2.0 and 2.67, so a narrower
+    range left them out of the policy's reach (found 2026-11-30, self-check 1)."""
 
     def build(self, env: ManagerBasedRlEnv) -> 'FretAction':
         return FretAction(self, env)
@@ -392,7 +396,9 @@ def substep_unwanted(env: ManagerBasedRlEnv) -> torch.Tensor:
     if (env._sim_step_counter - 1) % env.cfg.decimation == 0:
         _forget_substeps(env, slice(None))
     now = _measure(env)
-    seen['unwanted'] = torch.maximum(seen['unwanted'], now['unwanted'])
+    # In place: a new tensor made here under torch.inference_mode (evaluation) could not be
+    # written by the next reset outside it.
+    torch.maximum(seen['unwanted'], now['unwanted'], out=seen['unwanted'])
     seen['overflow'] |= now['overflow']
     return (now['unwanted'] >= FORCE_THRESHOLD).float()
 
