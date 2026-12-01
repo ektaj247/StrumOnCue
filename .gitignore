@@ -6,17 +6,20 @@ assets/*.xml
 logs/
 
 # Run outputs stay local, except what the demo, webpage and report need (2026-11-29):
-# - the frozen chord table and the stiff-arm Viva la Vida calibration: scenes, summary, sound scores
+# - the frozen chord table and the stiff-arm Viva la Vida and Fly Me to the Moon calibrations: scenes, summary, sound scores
 #   (traces, geometry and per-chord summaries can be rebuilt and stay local)
 # - one mp4 with sound per demo song, and the slow-motion strumming clips
 # - the summary.json of every song run and of the strumming benchmarks (the report's numbers)
 outputs/*
 !outputs/holds-final/
 !outputs/holds-pad-arm10/
+!outputs/holds-flyme-arm10/
 outputs/holds-final/*/*
 outputs/holds-pad-arm10/*/*
+outputs/holds-flyme-arm10/*/*
 !outputs/holds-final/*/scene.xml
 !outputs/holds-pad-arm10/*/scene.xml
+!outputs/holds-flyme-arm10/*/scene.xml
 !outputs/songs/
 outputs/songs/*/*
 !outputs/songs/*/video/
@@ -34,12 +37,8 @@ outputs/rl-eval-*/*
 !outputs/rl-eval-*/summary.json
 !outputs/rl-eval-*/results.csv
 
-# Private notes: never commit
+# Local notes
 private/
-notebook.md
-Progress.md
-handout.md
-docs/handoff-rl-v2.md
 
 # Python
 __pycache__/

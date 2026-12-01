@@ -2,7 +2,7 @@
 
 Every chord below was calibrated with physics in the human-like grip with real gravity, on the Shadow Hand with **soft fingertip pad A** on every fingertip (sinks about 0.4–0.7 mm when pressing, closer to a human fingertip, which sinks 1–3 mm; `experiments/hand_pose/soft_pad.py`). One hand model for the whole table, because a policy is trained on one hand.
 
-**Success: the sound rule** (`experiments/hand_pose/sound_rule.py`): during the 60 s hold, every string sounds its target note (pressed at the right fret with at least 0.01 N in total, nothing of the hand touching it between that fret and the bridge) for at least 95% of the time. **Measures reported beside it** (user, 2026-11-29; `docs/risks.md`, entry 6):
+**Success: the sound rule** (`experiments/hand_pose/sound_rule.py`): during the 60 s hold, every string sounds its target note (pressed at the right fret with at least 0.01 N in total, nothing of the hand touching it between that fret and the bridge) for at least 95% of the time. **Measures reported beside it** (2026-11-29; `docs/risks.md`, entry 6):
 
 - **Clean hold / clean approach:** share of the hold, and of the way in (calibration's kept trial), with unwanted contact of 0.01 N or more: anything other than the allowed note contacts (finger on finger, palm, another string, the neck outside the finger's fret). 0% on both is what the old strict rule required.
 - **Weakest press:** the mean pressing force on the chord's most lightly pressed string, and as a share of 1 N, the low end of what a real nylon string needs (force margin). Our strings are rigid, so this shows how far the simulation is from real pressing, not whether the note sounds.

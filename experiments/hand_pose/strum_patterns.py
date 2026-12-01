@@ -1,4 +1,4 @@
-"""Strum patterns at any tempo for the swinging strumming hand (step 1 of the demo plan; user, 2026-11-28).
+"""Strum patterns at any tempo for the swinging strumming hand (step 1 of the demo plan, 2026-11-28).
 
 The swinging hand of swing.py plays a fixed down-up-down at 70 BPM, with a 0.3 s sweep across the strings and a
 0.9 s silent return; that cannot play eighth-note patterns at 102-138 BPM. PatternStrummer plays any pattern:
@@ -9,7 +9,7 @@ The swinging hand of swing.py plays a fixed down-up-down at 70 BPM, with a 0.3 s
     just past the A string, whatever the tempo), entering OVERSHOOT before the strings and leaving OVERSHOOT after.
   * Between strokes: if the next stroke starts where the hand is, it waits; otherwise a silent return: the stage lifts
     the hand LIFT off the strings while the swing carries it over, landing just before the next stroke.
-  * Mute (user, 2026-11-28, Stand By Me D.mD..m.): the hand comes down onto all four strings at the slot time, rests
+  * Mute (2026-11-28, Stand By Me D.mD..m.): the hand comes down onto all four strings at the slot time, rests
     there MUTE_HOLD, and lifts. Where and how deep is measured once per scene: the lateral position and the smallest
     drop at which a part of the hand touches every string.
 
@@ -44,7 +44,7 @@ SONGS = {   # pattern (eighth-note slots, repeated) and tempo; sources in docs/r
     'viva-la-vida': ('d.d.d.dd.d.dd.d.', 138),
     'stand-by-me': ('D.mD..m.', 118),
     'riptide': ('D.D..UDU', 102),
-    'fly-me-to-the-moon': ('D.DU.UDU', 120),            # proposed (island strum), not confirmed by the user
+    'fly-me-to-the-moon': ('D.DU.UDU', 120),            # proposed (island strum), not confirmed
     'cant-help-falling-in-love': ('D.dudu', 67),        # 3/4: six eighth-note slots per bar
 }
 BENCHMARK = {   # the RL benchmark's patterns (manifests/benchmark_v1.json) at its fastest tempo

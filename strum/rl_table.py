@@ -20,7 +20,7 @@ hand scene the RL entity is built from and the split.
 
 RL chords: the 28 frozen chords minus Am7 (open strings: no finger to place)
 and Dsus2barre (one finger on two strings; the contact rules assume one
-fingertip per string). Decided by the user 2026-11-29.
+fingertip per string). Decided 2026-11-29.
 """
 import argparse
 import hashlib

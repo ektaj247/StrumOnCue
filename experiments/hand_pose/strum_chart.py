@@ -25,7 +25,7 @@ SONGS = {
         'bpm': 138,
         'cycles': [[('C', 1), ('Dsus2', 8)], [('G', 1), ('Em', 8)]],
         'labels': {'Dsus2': 'Dsus2 (D in the original)'},
-        'source': 'Pattern and chord timing: the user (2026-11-23). Chords: Ultimate Guitar ukulele chart 1383292 '
+        'source': 'Pattern and chord timing: our own reading (2026-11-23). Chords: Ultimate Guitar ukulele chart 1383292 '
                   '(capo 1 on the record; no capo modelled, so it sounds a semitone low). Tempo: 138 BPM '
                   '(Ultimate Guitar, Hooktheory).',
         'sections': 'Intro, verses, interludes and outro: the C D G Em loop on repeat. Not in the demo: the '

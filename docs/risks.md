@@ -1,12 +1,12 @@
-# Risks, rewards and trade-offs of the choices made
+# Risks and trade-offs of the main choices
 
-As of 2026-11-21. Demo on December 3. One entry per major choice: what was chosen and why, what it can gain (rewards), what it costs (risks), how it affects the RL work and results already recorded or still to come, and **which side is heavier**. Kept up to date as choices are made; the dated log is at the bottom.
+One entry per major design choice: what we chose and why, what it gains, what it costs, how it affects the RL work, and which side weighs more. The entries were written as the choices were made (mostly 2026-11-21 to 11-23); the dated log at the bottom records what changed since.
 
-How the experiment relates to the project matters for almost every entry: the human-like grip work lives in `experiments/hand_pose/` and changes the project only in memory. **The RL environment (`strum/rl/`) still uses the original grip, the original four chords (`assets/rl_chords_v1.json`), a fixed forearm, and 12 finger actuators.** Every experiment choice below reaches RL only if it is adopted into `strum/` and a new chord table is built.
+Where things stand now (2026-11-30): the RL task has moved to the human-like grip and the frozen 26-chord table, with scripted arm placement ([rl-fretting.md](rl-fretting.md)). Entries that say a choice is "not in the RL scene yet" describe the state before that move.
 
 ## Summary
 
-"Heavier" says which side currently outweighs the other, given twelve days to the demo.
+"Heavier side" is our judgement at the time each entry was written, with about twelve days left before the demo.
 
 | # | Choice | Main reward | Main risk | Heavier side |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ How the experiment relates to the project matters for almost every entry: the hu
 **Costs and risks**
 
 - Reach is harder: most chord failures since then (D, Eb, E, the barre chords) come from fingers crowding each other in this grip, not from targets being out of reach.
-- The pose (yaw −8°, pitch −4.5°, roll 14°) was found by a search on four chords and then kept. Later chords partly fail because of a pose tuned for the first four.
+- The pose (yaw -8°, pitch -4.5°, roll 14°) was found by a search on four chords and then kept. Later chords partly fail because of a pose tuned for the first four.
 
 **RL impact.** The RL scene places the forearm from the chord table and uses the original orientation. Adopting the grip means a new chord table, a new scene orientation, and re-running the check that replays the scripted planner through the RL action interface (100% on the old setup). RL Run 1 and Run 2 results are for the old grip and stay valid only for it.
 
@@ -111,7 +111,7 @@ How the experiment relates to the project matters for almost every entry: the hu
 
 **Strict rule (in use).** A chord passes only if every target note is pressed (at least 0.01 N, inside its fret) for 95% of the hold and nothing else touches: no other string, no wrong fret, no finger against another finger or the palm. An assigned fingertip may touch the fretboard inside its own fret (adopted 2026-11-09). Thresholds are marked provisional in every calibration file.
 
-**Palm exception (tested, off by default).** A finger's base segment may touch the palm. Reason at first: in Fm and Eb this contact is only 0.02–0.08 mm deep, on the palm's box-shaped collision shape, and the visible hand does not overlap (hand-pose log, step 44). **Measured force changes the picture (step 47):** Fm's index base presses the palm with a steady 0.22 N, more than its string presses; Eb's ring base with 22.9 N, a real jam. With the exception Fm passes (24 of 27); without a force limit the exception would also have hidden Eb's jam.
+**Palm exception (tested, off by default).** A finger's base segment may touch the palm. Reason at first: in Fm and Eb this contact is only 0.02–0.08 mm deep, on the palm's box-shaped collision shape, and the visible hand does not overlap (hand-pose log, step 44). Measured force changes the picture (step 47): Fm's index base presses the palm with a steady 0.22 N, more than its string presses; Eb's ring base with 22.9 N, a real jam. With the exception Fm passes (24 of 27); without a force limit the exception would also have hidden Eb's jam.
 
 **Risks**
 
@@ -127,12 +127,12 @@ How the experiment relates to the project matters for almost every entry: the hu
 
 **Heavier side.** The strict rule is heavier on reward. The exception's gain (one chord) is smaller than its risk (it can hide jams like Eb's 22.9 N, and it moves the goalposts).
 
-**How close is the strict rule to reality? (reviewed 2026-11-23, user's question)** What decides whether a real ukulele chord sounds right, rule by rule:
+**How close is the strict rule to reality? (reviewed 2026-11-23)** What decides whether a real ukulele chord sounds right, rule by rule:
 
 | Part of our rule | Real instrument | Ours vs real |
 |---|---|---|
 | Target string pressed inside the right fret | the note needs the string held against the fret wire, between the two wires | matches |
-| At least 0.01 N | a clean note on a nylon string needs roughly 1–3 N; less buzzes or does not sound | far **more lenient** (rigid strings; force only matters once there is a sound model) |
+| At least 0.01 N | a clean note on a nylon string needs roughly 1–3 N; less buzzes or does not sound | far more lenient (rigid strings; force only matters once there is a sound model) |
 | No finger on an open string | anything touching a ringing string mutes it | matches |
 | No contact with a string another finger presses higher up | a string sounds the highest fret pressed; touching it on the nut side of that press is harmless | **stricter** (allowed only for barre fingers today) |
 | No finger-on-finger or finger-on-palm contact | irrelevant to sound; players' fingers touch each other all the time | **stricter**; it matters only if it stops a note, which the note test already catches |
@@ -140,11 +140,11 @@ How the experiment relates to the project matters for almost every entry: the hu
 | No brushing on the way in | brushing while changing chords is normal; only what touches at the strum matters | **stricter** |
 | 95% of a 60 s hold | a note must last its duration at the strum | stricter than needed, a sound robustness margin |
 
-So the rule is stricter than reality on contacts that do not change the sound, and far more lenient on force. A **sound rule** would be closer to reality: per string, the pitch it would sound at each strum (the highest fret pressed with enough force, muted if anything touches it between that fret and the bridge), compared with the chord. It would mostly pass chords now failing only on harmless contacts (approach brushing; palm or finger contacts that do not stop a note) and would not rescue chords with a wrong or missing note (D, Eb, the barre chords). Proposed: keep the strict rule as the pass/fail used for the table and RL (conservative, already used for every result), and report a sound-rule score alongside it; decide with the user before changing any verdict.
+So the rule is stricter than reality on contacts that do not change the sound, and far more lenient on force. A sound rule would be closer to reality: per string, the pitch it would sound at each strum (the highest fret pressed with enough force, muted if anything touches it between that fret and the bridge), compared with the chord. It would mostly pass chords now failing only on harmless contacts (approach brushing; palm or finger contacts that do not stop a note) and would not rescue chords with a wrong or missing note (D, Eb, the barre chords). Proposed: keep the strict rule as the pass/fail used for the table and RL (conservative, already used for every result), and report a sound-rule score alongside it; decide together before changing any verdict.
 
-**Redesigned (user, 2026-11-29):** one success rule, the sound rule, and three measures reported beside it instead of a second pass/fail: contact cleanliness (share of the hold and of the way in with unwanted contact, and its peak force; what the strict rule checked, now as numbers), force margin (weakest press against 1 N), and the ready margin for chord changes. The strict rule stays as calibration's acceptance, which decides which trial is kept. All 28 frozen chords sound right and are clean; their weakest presses are 2–15% of 1 N.
+**Redesigned (2026-11-29):** one success rule, the sound rule, and three measures reported beside it instead of a second pass/fail: contact cleanliness (share of the hold and of the way in with unwanted contact, and its peak force; what the strict rule checked, now as numbers), force margin (weakest press against 1 N), and the ready margin for chord changes. The strict rule stays as calibration's acceptance, which decides which trial is kept. All 28 frozen chords sound right and are clean; their weakest presses are 2–15% of 1 N.
 
-**Decided (user, 2026-11-23): the sound rule is the main score, the strict rule the second score.** Built as `experiments/hand_pose/sound_rule.py` and run on every calibration (60 s hold replayed from the saved scene). Per string: the highest fret pressed with at least 0.01 N in total (summed over contact points, as the strict rule sums a string's force), muted by any touch of at least 1 mN between that fret and the bridge. It passed exactly the chords expected: those failing the strict rule only on harmless contacts (E and Fm in runs without finger spreading); D, Eb and the 13 failing barre chords still fail (a string rings open or at the wrong fret). No chord passes the strict rule and fails the sound rule. *Risk:* the sound rule is more lenient, so a policy trained or judged on it may learn to lean on the palm or brush strings on the way in; the strict score stays reported next to it, and the RL reward can keep the strict terms. *Found while building it:* a first version judged each contact point alone; a soft pad splits one press into several points under 0.01 N each, so it called a pressed string open and muted (barre Dsus2). Fixed by summing per fret.
+**Decided (2026-11-23): the sound rule is the main score, the strict rule the second score.** Built as `experiments/hand_pose/sound_rule.py` and run on every calibration (60 s hold replayed from the saved scene). Per string: the highest fret pressed with at least 0.01 N in total (summed over contact points, as the strict rule sums a string's force), muted by any touch of at least 1 mN between that fret and the bridge. It passed exactly the chords expected: those failing the strict rule only on harmless contacts (E and Fm in runs without finger spreading); D, Eb and the 13 failing barre chords still fail (a string rings open or at the wrong fret). No chord passes the strict rule and fails the sound rule. *Risk:* the sound rule is more lenient, so a policy trained or judged on it may learn to lean on the palm or brush strings on the way in; the strict score stays reported next to it, and the RL reward can keep the strict terms. *Found while building it:* a first version judged each contact point alone; a soft pad splits one press into several points under 0.01 N each, so it called a pressed string open and muted (barre Dsus2). Fixed by summing per fret.
 
 ## 7. Rigid strings and light pressing
 
@@ -190,7 +190,7 @@ So the rule is stricter than reality on contacts that do not change the sound, a
 - RL's contact rule handles one string per finger and counts only fingertip contact. A barre needs several strings per finger and contact by the finger's middle and base segments; without changing `strum/rl/mdp.py` and its contact sensors, RL would count a barre as unwanted contact.
 - Time: the roadmap time box was about two days. Today one barre chord (Bbm) of twelve passes the static check; most of the rest fail on the way in (the flat finger sweeps across strings) or on the finger base against the palm.
 - Six of the seven songs need at least one barre chord or another chord that does not pass yet (section 12).
-- **Barre chords need their own hand placement (found 2026-11-21, hand-pose log step 48).** Pressing with the palm side of the finger (the user's requirement; the earlier "passes" used the side or back) is out of reach from the grip used for open chords. Moving the forearm 10–30 mm across the neck and behind the fretboard makes Gmaj7 and barre D reachable. That means two more arm translations for barre chords: on a real robot, more arm motion between chords; in RL, either more actions (arm and hand coordination: harder, and a stronger result) or a scripted hand placement per chord.
+- **Barre chords need their own hand placement (found 2026-11-21, hand-pose log step 48).** Pressing with the palm side of the finger (our requirement; the earlier "passes" used the side or back) is out of reach from the grip used for open chords. Moving the forearm 10–30 mm across the neck and behind the fretboard makes Gmaj7 and barre D reachable. That means two more arm translations for barre chords: on a real robot, more arm motion between chords; in RL, either more actions (arm and hand coordination: harder, and a stronger result) or a scripted hand placement per chord.
 
 - **Scene leftovers (found 2026-11-22).** The first barre physics run failed all 14 chords because the new lift slide pushed the wrist further behind the neck, into the flat calibration scene's floor plane (a wall behind the ukulele once upright; it holds nothing up, since hands and ukulele are fixed in space), which the static check ignored. Fixed by lowering the floor in the barre seed and judging floor contact statically. Two hours of compute were lost; the general risk is that each new degree of freedom reaches parts of the scene nobody checked.
 
@@ -221,7 +221,7 @@ So the rule is stricter than reality on contacts that do not change the sound, a
 
 **RL impact.** None on training. Songs are long-horizon held-out tests.
 
-**Rewards.** Long-horizon held-out tests and the demo's appeal; the user's voice version shows the timing is real.
+**Rewards.** Long-horizon held-out tests and the demo's appeal; our voice version shows the timing is real.
 
 **Heavier side.** Balanced: reward if songs use only frozen chords, risk if they wait on unfinished ones.
 
@@ -242,7 +242,7 @@ The project is judged on robot manipulation results, and the core RL results are
 
 **Decided 2026-11-22:** chord list freezes on November 24.
 
-**Recommendation (made 2026-11-21):** time-box the chord list (for example: freeze by November 24 with whatever passes), build the single chord table once, and spend the remaining days on RL training and the held-out evaluation. Chords that do not pass by the freeze go to future work or the stretch set; songs use only frozen chords. Decision is the user's.
+**Recommendation (made 2026-11-21):** time-box the chord list (for example: freeze by November 24 with whatever passes), build the single chord table once, and spend the remaining days on RL training and the held-out evaluation. Chords that do not pass by the freeze go to future work or the stretch set; songs use only frozen chords. To be decided together.
 
 **Heavier side.** Risk heavier: freeze the chord list soon.
 
@@ -250,7 +250,7 @@ The project is judged on robot manipulation results, and the core RL results are
 
 - 2026-11-21: document created, covering choices up to the palm-exception test.
 - 2026-11-21: palm exception measured: Fm 0.22 N, Eb 22.9 N against the palm; entry 6 updated.
-- 2026-11-21: rewards and the heavier side added to every entry (user request).
+- 2026-11-21: rewards and the heavier side added to every entry .
 - 2026-11-22: freeze date set (November 24); barre hand placement approved (adds two forearm slides for barre chords: entries 3 and 10); Fm sequence approved (entry 6).
 - 2026-11-22: first barre physics run void (wrist in the floor plane); floor lowered in the barre seed, static check judges floor contact (entry 10).
 - 2026-11-23: barre physics with the floor out of reach: barre Dsus2 passes, 13 fail; in every failure the barre finger presses at most one of its strings (entry 10). Floor removed from all physics scenes; RL ground plane checked, 99 mm clear.
@@ -260,3 +260,4 @@ The project is judged on robot manipulation results, and the core RL results are
 - 2026-11-23: sound rule adopted as the main score, strict rule second (entry 6). Chord table frozen with soft fingertip pad A: 28 chords, the same as with hard fingertips. *Risk:* every later result (chord changes, RL, songs) must use the same pad, or the table no longer applies; the RL scene does not have it yet.
 - 2026-11-29: measures redesigned (entry 6). Stiffer arm motors need the chords calibrated again (holds depend on the arm's compliance). The 60 s hold never caught a trial the 10 s screen passed (285 trials): 10 s for new runs. Contact strumming built as an experiment: pluck forces 1–12 N and real mutes, notes 96–100%.
 - 2026-11-29 (later): all demo songs recorded. Changes without an arm move: 75/75 on cue; with one: 23/112 at default settings, so the arm placement move is the main difficulty for the scripted player (and the test factor to report for RL). Fly Me to the Moon (177 ms per arm-moving change) is the open case.
+- 2026-11-30: Fly Me to the Moon recalibrated with a x10 stiffer arm: 41/69 changes on cue (was 24), notes 98.2%; x30 is worse. The remaining late changes are finger-limited (Dm7→G7 about 300 ms against 177). RL: three seeds trained; the evaluation now scores the sound rule and ready time, but those sensors have not run on CARC yet, so the first evaluation with them is also their test.

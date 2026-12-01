@@ -228,7 +228,7 @@
 <text x="12" y="648" font-size="11" fill="#444">Arrow down: downstroke (G to A). Grey dot: no strum, the hand stays off the strings. Bold count: on the beat. Grey lines: bar lines.</text>
 <text x="12" y="665" font-size="11" fill="#444">Red dashed line: chord change inside the cycle. The other change is at slot 1 of the next cycle.</text>
 <text x="12" y="682" font-size="11" fill="#444">Intro, verses, interludes and outro: the C D G Em loop on repeat. Not in the demo: the chorus ending C D Bm Em (Bm fails).</text>
-<text x="12" y="699" font-size="11" fill="#444">Pattern and chord timing: the user (2026-11-23).</text>
+<text x="12" y="699" font-size="11" fill="#444">Pattern and chord timing: our own reading (2026-11-23).</text>
 <text x="12" y="716" font-size="11" fill="#444">Chords: Ultimate Guitar ukulele chart 1383292 (capo 1 on the record; no capo modelled, so it sounds a semitone low).</text>
 <text x="12" y="733" font-size="11" fill="#444">Tempo: 138 BPM (Ultimate Guitar, Hooktheory).</text>
 </svg>

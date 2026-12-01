@@ -1,4 +1,4 @@
-"""Soft fingertip pads (exploration, 2026-11-23; user's idea, supported by published work on compliant fingertips:
+"""Soft fingertip pads (exploration, 2026-11-23; supported by published work on compliant fingertips:
 PLATO Hand arXiv 2602.05156, distributed compliance arXiv 2404.05262; see docs/research/published-work.md).
 
 The Shadow Hand's fingertip collision shapes are hard plastic in the model ("plastic_collision": solref 0.005, a

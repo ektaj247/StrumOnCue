@@ -1,6 +1,6 @@
 """Thirteen more open-position chords (frets 0-3, no barre), in memory, for experiment runs.
 
-Chosen 2026-11-21 after the ten-chord work: the user's picks (Gm, Em7, Cmaj7,
+Chosen 2026-11-21 after the ten-chord work: Gm, Em7, Cmaj7,
 D, Fm) plus every remaining distinct shape in the same category (D7 open form,
 F#m, Amaj7, Csus4, Gsus2, Dsus2, Caug, Eb). Left out as duplicates of shapes
 already present: G6 (= Em7), Asus4 (= Dsus2), Dsus4 (= Gsus2), C6 (= Am7).

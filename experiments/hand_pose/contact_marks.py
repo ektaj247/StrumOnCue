@@ -1,5 +1,4 @@
-"""Markers for where the hand touches each string, for chord pictures (user, 2026-11-23: "mark the point on the
-finger touching the particular string").
+"""Markers for where the hand touches each string, for chord pictures (2026-11-23).
 
     marks(m, d, p, assign, origin, rotation) -> [(world position, rgba, label)]
 

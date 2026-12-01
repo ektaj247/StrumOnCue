@@ -33,7 +33,21 @@ def _sensors():
     return strings + (tip(mdp.NECK_SENSOR, 'neck'), whole_hand)
 
 
-def make_fret_env_cfg(play: bool = False, split: str = 'train') -> ManagerBasedRlEnvCfg:
+# Sound rule (evaluation only): every hand contact with each string, with where it touches.
+SOUND_SENSORS = tuple(f'hand_string_{s}' for s in 'GCEA')
+SOUND_SLOTS = 8
+
+
+def _sound_sensors():
+    hand = ContactMatch(mode='subtree', pattern='lh_forearm', entity='hand')
+    return tuple(ContactSensorCfg(name=name, primary=hand,
+                                  secondary=ContactMatch(mode='geom', pattern='string_' + name[-1], entity='ukulele'),
+                                  fields=('found', 'force', 'pos'), reduce='maxforce', num_slots=SOUND_SLOTS)
+                 for name in SOUND_SENSORS)
+
+
+def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = False) -> ManagerBasedRlEnvCfg:
+    """sound: add the sensors the sound rule reads (scripts/rl_eval.py); training does not use them."""
     actor = {
         'joint_pos': ObservationTermCfg(func=mdp.joint_pos, noise=Unoise(n_min=-.005, n_max=.005)),
         'joint_vel': ObservationTermCfg(func=mdp.joint_vel, noise=Unoise(n_min=-.05, n_max=.05)),
@@ -47,7 +61,8 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train') -> ManagerBasedR
     cfg = ManagerBasedRlEnvCfg(
         # No floor: the hands and ukulele are fixed in space, and in this flat calibration frame a floor
         # would sit where a wall is once the scene stands upright (as in the frozen scenes).
-        scene=SceneCfg(terrain=None, num_envs=1, env_spacing=.8, sensors=_sensors()),
+        scene=SceneCfg(terrain=None, num_envs=1, env_spacing=.8,
+                       sensors=_sensors() + (_sound_sensors() if sound else ())),
         observations={'actor': ObservationGroupCfg(actor, enable_corruption=not play),
                       'critic': ObservationGroupCfg(critic, enable_corruption=False)},
         actions={'fingers': mdp.FretActionCfg(entity_name='hand')},

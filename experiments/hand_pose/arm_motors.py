@@ -1,4 +1,4 @@
-"""Stiffer wrist and forearm placement motors (user, 2026-11-29: "for viva la vida try stronger motors").
+"""Stiffer wrist and forearm placement motors (2026-11-29).
 
 In songs the per-chord arm placement (wrist bend and tilt, forearm slide along and across the neck, toward the
 fretboard) is the slowest part of a chord change: its motors are soft (wrist kp 8-10, slide kp 3000 with heavy

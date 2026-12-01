@@ -1,5 +1,5 @@
-"""Sound rule: score a calibrated chord by what each string would sound, not by every contact (user, 2026-11-23:
-"use a rule based on the sound, and keep the strict rule as a second score"). Why: the strict rule is stricter than
+"""Sound rule: score a calibrated chord by what each string would sound, not by every contact (2026-11-23;
+the strict rule stays as the second score). Why: the strict rule is stricter than
 reality on contacts that do not change the sound (finger on finger, palm, brushing on the way in) and is kept as the
 second score and for RL; see docs/risks.md entry 6.
 
@@ -11,7 +11,7 @@ Per string, at each moment of the 60 s hold (replayed from the run's saved scene
     for an open string anywhere between the nut and the bridge;
   - touches on the nut side of the stopping fret, finger-on-finger and palm contacts are ignored: they do not change
     the sound.
-Besides pass/fail (the one success rule), three measures are reported (user, 2026-11-29: switch to this design):
+Besides pass/fail (the one success rule), three measures are reported (2026-11-29):
   * contact cleanliness: fraction of the hold (and of the way in, from calibration's kept trial) with unwanted contact
     of 0.01 N or more (the strict rule's bookkeeping: anything other than allowed note contacts), and its peak force;
   * force margin: each target string's mean pressing force; the weakest divided by 1 N (REAL_PRESS_N), the low end of

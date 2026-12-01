@@ -1,10 +1,10 @@
-# What this project is about: robot manipulation
+# Robot manipulation and this project
 
-**The foundation and goal is dexterous robot manipulation. Music is the environment we chose to study it in, not the subject.** We still do justice to musical accuracy, because exact musical ground truth is what makes the manipulation measurable.
+This project is about dexterous robot manipulation; music is the setting we use to study it. We still care about musical accuracy, because exact musical ground truth is what makes the manipulation measurable.
 
 ## The problem, in manipulation terms
 
-A multi-fingered hand must **reach a specified multi-finger contact configuration** (which finger presses where, with enough force and without touching anything else) **by a deadline set from outside**, while **a second hand acts in time with it**, and it must do this for **combinations of target, deadline and coordination it never practised**.
+A multi-fingered hand must reach a specified multi-finger contact configuration (which finger presses where, with enough force and without touching anything else) by a deadline set from outside, while a second hand acts in time with it, and it must do this for combinations of target, deadline and coordination it never practised.
 
 | Musical word | Manipulation meaning |
 |---|---|
@@ -59,7 +59,7 @@ From the human-like grip experiment (27 chords tested with physics; [hand-pose l
 
 The project's claim is about manipulation. Ranked by how directly each part serves it:
 
-1. **Core (the claim rests on these):** the RL fretting policy reaching multi-finger contact configurations; chord changes as transitions between contact states, under a deadline; held-out chord changes with matched controls (compositional generalization); the scripted reference it is compared against. **Open:** Run 2 results (the fix for chords with two fingers on one fret), timing in the RL task, held-out evaluation, H1.
+1. **Core (the claim rests on these):** the RL fretting policy reaching multi-finger contact configurations; chord changes as transitions between contact states, under a deadline; held-out chord changes with matched controls (compositional generalization); the scripted reference it is compared against. Open: Run 2 results (the fix for chords with two fingers on one fret), timing in the RL task, held-out evaluation, H1.
 2. **Supporting (makes the core harder, more realistic or better measured):** the human-like grip, more chords (and a richer held-out split), real gravity, the forearm slide and wrist tilt, contact placement margins, the contact rule and its exceptions, the failure analyses above.
 3. **Evaluation and communication:** songs (long-horizon held-out tests), sound, video, the webpage, the concert-ukulele look, the voice recordings.
 4. **Future work:** bendable strings (deformable-object manipulation), capo, a joint two-hand policy (H2).
@@ -73,7 +73,7 @@ What to report so the manipulation is in front:
 
 Risks of each choice, and how they affect RL and the results: [risks.md](risks.md).
 
-## Priority check (2026-11-23, user's question: is each decision serving the manipulation research goals?)
+## Priority check (2026-11-23: is each decision serving the manipulation research goals?)
 
 **Partly.** The core question (section 2 of the report: can a learned policy reach a specified multi-finger contact configuration by an externally set deadline, and does that carry over to unseen combinations?) needs RL results on held-out combinations. RL has not moved since the pilot (run 1, Nov 10; run 2 set up Nov 12). Since then the work has been chord feasibility in the human-like grip: 29 open chords, 14 barre chords, songs.
 

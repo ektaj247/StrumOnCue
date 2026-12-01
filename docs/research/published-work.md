@@ -1,13 +1,13 @@
 # Published work relevant to StrumOnCue (2026-11-23)
 
-What other groups did for robot hands playing string instruments, the closest RL work on musical dexterity, and work on fingertips that bend backward or are soft. For each: what they did, what is useful to us, and whether it can be used **now** or **later**. Found through the Firecrawl research index (arXiv, PubMed Central) and a web search; the first three were read in the relevant passages, the rest from abstracts.
+What other groups did for robot hands playing string instruments, the closest RL work on musical dexterity, and work on fingertips that bend backward or are soft. For each: what they did, what is useful to us, and whether it can be used now or later. Found through the Firecrawl research index (arXiv, PubMed Central) and a web search; the first three were read in the relevant passages, the rest from abstracts.
 
 ## 1. Synchronize Dual Hands for Physics-Based Dexterous Guitar Playing (arXiv 2409.16629, 2024)
 
 Two simulated hands (a 27-joint hand from the Modular Prosthetic Limb model, with a free 6-joint wrist) play a guitar in IsaacGym; one RL policy per hand, then a learned "synchronizer" couples them.
 
 - **Strings are not simulated.** A string counts as pressed when any finger part is within 6 mm of it (about a finger radius). Our rule is much stricter: real contact in MuJoCo, at least 0.01 N on the right string inside the right fret, held 95% of the time, and nothing else touching. *Use now:* say this in the report; it is a fair difference to claim.
-- **Barre rule.** Each finger is three cylinders; the base and middle segments may press a string only when they lie within **5°** of parallel to the fretboard. Our barre planner allows the palm side to point up to about 41° from straight down (`barre.PALM_DOWN_TOL`). *Use now:* add a "lies flat within a few degrees" test for barre segments to the static check; it would have flagged the tilted barre D plan (hand-pose log, step 54).
+- **Barre rule.** Each finger is three cylinders; the base and middle segments may press a string only when they lie within 5° of parallel to the fretboard. Our barre planner allows the palm side to point up to about 41° from straight down (`barre.PALM_DOWN_TOL`). *Use now:* add a "lies flat within a few degrees" test for barre segments to the static check; it would have flagged the tilted barre D plan (hand-pose log, step 54).
 - **Finger order.** Fingers may not cross each other, each finger presses on at most one fret, and the finger order follows the fret order. *Use now* as a sanity check on our fingerings; *later* as the rule for choosing fingerings automatically.
 - **Reward.** One term per string: pressed strings get a distance-based reward (`0.8 exp(-1000 d²) + 0.2 exp(-30 d²)`); open strings get `min((d / 7 mm)², 1)`, which rewards keeping every finger at least a finger-radius away; plus a bonus when all strings are right and a small energy term on wrist and finger speeds. *Use now / at RL adoption:* the open-string clearance term matches our "unwanted contact" rule and could replace a flat penalty.
 - **Goals and training data.** The goal is the next five chords with their remaining durations, like a tab. Training chords are shifted up and down the neck with the shape unchanged, and tempos varied by ±20 BPM. *Later:* five-chord look-ahead for songs; neck shifting matters once there is a capo; tempo variation for song evaluation.
@@ -15,11 +15,11 @@ Two simulated hands (a 27-joint hand from the Modular Prosthetic Limb model, wit
 
 ## 2. Learning to Play Guitar with Robotic Hands (Luo et al., Computer Graphics Forum 2024)
 
-RL guitar playing with robot hands without motion capture. Fingerings come from a **brute-force search** tuned to human habits; most pieces reach a listener-judged recall above 0.7. *Later:* a brute-force fingering search (try every assignment of fingers to notes, score by span and finger order) would replace our hand-picked fingerings for new chords. Only the project page was read; details of their contact model are not known.
+RL guitar playing with robot hands without motion capture. Fingerings come from a brute-force search tuned to human habits; most pieces reach a listener-judged recall above 0.7. *Later:* a brute-force fingering search (try every assignment of fingers to notes, score by span and finger order) would replace our hand-picked fingerings for new chords. Only the project page was read; details of their contact model are not known.
 
 ## 3. Biomimetic Dexterous Hand Control for Robotic Piano Playing Using a Two-Stage RL Curriculum (Biomimetics, 2026)
 
-The closest in tools: a robot hand trained in **mjlab** (parallel MuJoCo), the stack our RL uses, then played on a real piano (UR5 arm plus a dexterous hand). Builds on RoboPianist.
+The closest in tools: a robot hand trained in mjlab (parallel MuJoCo), the stack our RL uses, then played on a real piano (UR5 arm plus a dexterous hand). Builds on RoboPianist.
 
 - **Fingering in the goal and the reward.** The policy sees which finger should press which key, and a reward pulls each assigned finger to its key (success within 1 cm). *Use now (RL):* our policy gets the target frets; giving it the finger-to-string assignment explicitly, with a per-finger reward, is a small change.
 - **Two-stage curriculum.** Stage 1 trains with weak smoothness penalties so the policy first finds the notes; stage 2 resumes from that checkpoint with stronger penalties on power, speed, acceleration, collisions and posture, plus a finger-speed limit (6.5 rad/s). *Use now (RL):* a cheap change to our training config; it also covers the "finger speed cap" item in the single table freeze.
@@ -38,7 +38,7 @@ A tendon-driven hand with springs in the tendons plays piano chords and strums a
 ## 6. Fingertips that bend backward, or are soft
 
 - **ARISTO Hand** (arXiv 2605.30508, 2026): a robot hand built with *active* backward bending of the fingertip joint, because standard humanlike robot hands cannot do it and it is needed for edge contacts with thin objects. This is the hardware answer to our barre problem (the Shadow Hand's fingertip and middle joints bend 0–90° only, and are coupled). *Use now:* evidence for the report's conclusion that full barres need a fingertip that bends backward. *Later:* a hand model with this joint, if barres return.
-- **PLATO Hand** (arXiv 2602.05156, 2026): fingertip with a rigid nail, embedded bone and a soft pad, shaping how contact starts and spreads. **Distributed compliance** (arXiv 2404.05262, 2024) and **soft-fingertip contact stiffness** (PMC10526553, 2023): soft pads let a contact spread instead of resting on one point. *Could try now in simulation:* a softer fingertip contact (MuJoCo's contact softness settings on the finger pads) lets a slightly tilted finger touch several strings, as a real pad does. It changes the contact model for every chord, so it needs the full set re-verified and is the user's decision.
+- **PLATO Hand** (arXiv 2602.05156, 2026): fingertip with a rigid nail, embedded bone and a soft pad, shaping how contact starts and spreads. Distributed compliance (arXiv 2404.05262, 2024) and soft-fingertip contact stiffness (PMC10526553, 2023): soft pads let a contact spread instead of resting on one point. *Could try now in simulation:* a softer fingertip contact (MuJoCo's contact softness settings on the finger pads) lets a slightly tilted finger touch several strings, as a real pad does. It changes the contact model for every chord, so it needs the full set re-verified and is our decision.
 
 ## 7. Older guitar fingering work (cited in paper 1; not read here)
 
@@ -61,4 +61,4 @@ Heijink and Meulenbroek (2002) on how guitarists choose fingerings under hand co
 | At RL adoption | Finger-to-string assignment in the goal and a per-finger reward; two-stage curriculum with a finger-speed limit; chord weighting; open-string clearance term | 1, 3 |
 | Later | Five-chord look-ahead for songs; tempo variation; neck shifting with a capo | 1 |
 | Later | Automatic fingering by brute-force search | 2, 7 |
-| Later (user's decision) | Softer fingertip contact in simulation; a hand model with backward-bending fingertips | 5, 6 |
+| Later (to decide) | Softer fingertip contact in simulation; a hand model with backward-bending fingertips | 5, 6 |

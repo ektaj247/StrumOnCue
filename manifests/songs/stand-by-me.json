@@ -1,12 +1,12 @@
 {
   "title": "Stand By Me",
   "artist": "Ben E. King",
-  "status": "Confirmed by the user 2026-11-29 (chart from Ultimate Guitar)",
+  "status": "Confirmed 2026-11-29 (chart from Ultimate Guitar)",
   "bpm": 118,
   "bpm_note": "Ultimate Guitar suggests 120, UkuTabs about 118.",
   "meter": "4/4",
   "pattern": "D.mD..m.",
-  "pattern_note": "One cycle = one bar; m = mute by the strumming hand (user, 2026-11-28).",
+  "pattern_note": "One cycle = one bar; m = mute by the strumming hand (2026-11-28).",
   "substitutions": {"D": "Dsus2"},
   "sections": {
     "progression": {"cycles": ["A@1", "A@1", "F#m@1", "F#m@1", "D@1", "E@1", "A@1", "A@1"],

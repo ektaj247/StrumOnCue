@@ -1,81 +1,36 @@
 # StrumOnCue
 
-Final project for CSCI 645 (Fall 2026) by Ekta Jichkar and Jithin Rajan.
+**Learning to Play Ukulele with Robot Hands.** Final project for CSCI 645 (Fall 2026) by Ekta Jichkar and Jithin Rajan.
 
-We study whether a learned policy for a dexterous hand can reach a specified multi-finger contact configuration by a deadline set from outside, and whether that ability carries over to combinations of target, deadline and coordination pattern that it was not trained on.
+Two simulated Shadow Hands play a ukulele in MuJoCo: the left hand frets chords and the right hand strums. Playing a chord is a contact problem with a deadline. Several fingertips must each press one string inside one fret, nothing may touch a string that should ring, and the chord has to be in place before the next strum. Music makes both parts measurable: which string sounds at which fret, and when.
 
-Our testbed is two simulated Shadow Hands playing a ukulele in MuJoCo. The left hand frets chords and the right hand strums. Music gives exact ground truth for both contact (which string is pressed at which fret) and timing (when each note must sound).
+We ask which chords and songs a dexterous hand can play under real contact, what limits the rest, and whether a learned fretting policy can handle chord changes it never practised.
 
-| Factor in the benchmark | What it stands for |
+| In the task | What it stands for in manipulation |
 |---|---|
-| Chord | The contact configuration to reach |
+| Chord | A multi-finger contact configuration to reach |
 | Tempo | The time available to reach it |
-| Strum pattern | The timing imposed by the other hand |
+| Strum pattern | A deadline set by the other hand |
 
-## Where we are
+The report draft is in [docs/report/report.md](docs/report/report.md).
 
-As of 2026-11-29 (demo on December 3). Full status: [docs/final_report.md](docs/final_report.md#0-status-at-a-glance); what comes next: [docs/roadmap.md](docs/roadmap.md).
+## Results so far
 
-- The ukulele model, the note detector and the benchmark are in place.
-- **Human-like grip** (experiment, [experiments/hand_pose/](experiments/hand_pose/README.md)): the fretting hand holds the neck from beneath, as a player does, with real gravity. **28 chords** pass physics with soft fingertip pads, frozen in [docs/chords/chord-table.md](docs/chords/chord-table.md). Barre chords other than Dsus2 are out of reach for this hand (its fingertip joint cannot bend backward on its own).
-- **Strumming hand** (experiment): swings from the elbow and plays any strum pattern (down, up, mute) at 67–138 BPM with every note on time.
-- **RL** for the fretting hand: built and run once on the earlier palm-down setup with four chords ([docs/rl-fretting.md](docs/rl-fretting.md)); moving it to the human-like grip and the frozen chords is next ([docs/experiment-design.md](docs/experiment-design.md)).
-- **Demo songs**: Fly Me to the Moon, Riptide, Stand By Me, parts of Viva la Vida and Can't Help Falling in Love ([docs/roadmap.md](docs/roadmap.md), section 3). All five play with both hands and synthesized sound; three play every note with every chord change on time ([experiments/hand_pose/README.md](experiments/hand_pose/README.md), step 69).
+- **28 chords** hold for 60 s in a human-like grip (palm under the neck, real gravity, soft fingertip pads): 27 of 29 open chords plus barre Dsus2. See [docs/chords/chord-table.md](docs/chords/chord-table.md).
+- **Barre chords** mostly fail because the Shadow Hand's fingertip joint cannot bend backward. Allowing only that one movement in a controlled test takes barre chords from 1 to 6 of 14.
+- **Five songs** play with both hands and synthesized sound: Riptide (160 BPM), Stand By Me and Can't Help Falling in Love play every note with every chord change on time. Every change that keeps the arm still is on time (75 of 75). Changes that move the arm are the hard ones.
+- **RL** for the fretting fingers: 26 chords, 650 chord changes split into 518 training, 66 development and 66 held-out, three seeds trained. Scores pending. See [docs/rl-fretting.md](docs/rl-fretting.md).
 
-## The benchmark
+The human-like grip and everything built on it lives in [experiments/hand_pose/](experiments/hand_pose/README.md), with a step-by-step log.
 
-We use four chords (C, G, Am, F), three strum patterns and three tempos.
+## How chords and notes are judged
 
-| Pattern | Strokes on an eighth-note grid |
-|---|---|
-| P1 | `D . D . D . D .` |
-| P2 | `D U D U D U D U` |
-| P3 | `D . D U . U D U` |
+The strings are rigid; notes are detected from contact and geometry.
 
-Tempos are 70, 90 and 110 BPM. A task is one chord change played with one pattern at one tempo, which gives 12 × 3 × 3 = 108 tasks. They are listed in [manifests/benchmark_v1.json](manifests/benchmark_v1.json).
-
-We train on 81 tasks and hold out 27:
-
-- 18 tasks cover the chord changes Am→G and F→C, which never appear in training.
-- 9 tasks pair pattern P3 with a change into F (from C, G or Am), a pairing that never appears in training.
-
-Every chord, pattern and tempo is seen in training. Only these combinations are withheld.
-
-### Structure of the chord changes
-
-Chord changes differ in how much the hand has to do. With the fingerings in [assets/rl_chords_v1.json](assets/rl_chords_v1.json):
-
-| Change | Split | Fingers whose contact changes | Finger kept in place | Strings whose fret changes |
-|---|---|---:|---|---:|
-| Am→F, F→Am | Train | 1 | Middle, on G fret 2 | 1 |
-| C→Am, Am→C | Train | 2 | None | 2 |
-| C→G, C→F, G→C | Train | 3 | None | 3 |
-| G→Am, G→F, F→G | Train | 3 | None | 4 |
-| F→C | Held out | 3 | None | 3 |
-| Am→G | Held out | 3 | None | 4 |
-
-Both held-out changes are of the hardest kind, so a lower held-out score could reflect difficulty rather than novelty. Each held-out change has a training change of identical structure that also ends on the same chord: F→C matches G→C, and Am→G matches F→G. We report held-out results next to these matched changes.
-
-## How notes are detected
-
-We do not simulate string vibration or sound. The strings are rigid, and notes are detected from contact and geometry.
-
-- A string is fretted when a fingertip presses it between two frets with at least 0.01 N.
-- A note sounds when the strumming fingertip crosses a string.
-- The pitch is the open-string pitch plus the fret being pressed.
-- Detected notes are matched to expected notes by string, pitch, direction and time, with a 50 ms tolerance. We report F1.
-- A chord change is held when the target chord is correct for at least 95% of the final second before the next change, and clean when, in addition, no unwanted contact occurs in that period.
-
-## Evaluation plan
-
-Planned and not yet implemented:
-
-- **Matched comparison.** Held-out changes are compared with the training changes of the same structure, as described above.
-- **Scripted reference.** Every learned result is reported next to the scripted player's score on the same task.
-- **Timing and effort.** For each chord change we record the ready margin (how long before the next strum the chord was held), the actuator effort and the fingertip jerk.
-- **Predictions first.** Before each held-out evaluation we commit our predictions to [docs/](docs/), so the commit history shows they came first.
-- **Advance notice.** At test time we reduce how early the policy learns the next chord, and measure when it stops being ready in time.
-- **Instrument pose.** At test time we shift and tilt the ukulele by small amounts. The policy does not observe its position.
+- **Sound rule (main score).** Each string sounds at the highest fret where the hand presses it with at least 0.01 N, and is muted if any part of the hand touches it between that fret and the bridge. A chord passes when every string sounds its target note for at least 95% of the hold.
+- **Strict rule (second score).** The chord is right and no other hand contact touches the strings or neck.
+- **Notes.** A note sounds when a strumming fingertip crosses a string; its pitch is the open string plus the fret pressed. Notes are matched to the score by string, pitch, direction and time (50 ms tolerance), giving F1.
+- **Ready margin.** For each chord change, how long before the next strum the new chord sounds right and stays right.
 
 ## Setup
 
@@ -87,64 +42,43 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-If you cloned without the submodule, run `git submodule update --init`. The submodule [external/mjlab_hand](external/mjlab_hand) provides the Shadow Hand model.
+If you cloned without the submodule, run `git submodule update --init`. The submodule [external/mjlab_hand](external/mjlab_hand) provides the Shadow Hand model. RL training also needs mjlab; the cluster scripts expect a Python environment at `external/mjlab_hand/.venv` (see that repository's README).
 
-RL training needs mjlab as well. The cluster scripts expect a Python environment at `external/mjlab_hand/.venv`; see that repository's README for how to create it.
-
-## Tests
+Run the tests with:
 
 ```bash
 python -m unittest discover -s tests -t . -v
 ```
 
-## Running the scripted player
+## Running
 
-Run from the repository root. Results are written to `outputs/`, which is not tracked except for the frozen chord table, the demo videos and the run summaries (see `repo-structure.md`).
+From the repository root. Results go to `outputs/`, which Git ignores except for the frozen chord table, the demo videos and run summaries.
 
 ```bash
-# Geometry and scene checks
-python scripts/check_geometry_integration.py
+# Play a song with both hands and record a video with sound
+python experiments/hand_pose/song_player.py riptide --video
 
-# Find and verify a hold for each chord
-python -m strum.fretting calibrate --placements assets/fretting_seed_v1 --output outputs/holds
-
-# Run the ten training chord changes
-python -m strum.fretting coverage --run outputs/holds --output outputs/coverage
-
-# Both hands: C, Am, C with strumming
-python -m strum.fretting transition --run outputs/holds --cycles 10 --two-hands --output outputs/two-hand
+# Score a calibration with the sound rule
+python experiments/hand_pose/sound_rule.py outputs/holds-final
 ```
 
-Add `--view` to watch a run and `--polished` for the textured ukulele. On macOS the viewer needs `mjpython` instead of `python`. Each run needs a new output folder.
+Song files are in [manifests/songs/](manifests/songs/). The commands for the first, palm-down setup (`python -m strum.fretting calibrate | coverage | transition`) are described in [docs/experiments/ik-planner-coverage.md](docs/experiments/ik-planner-coverage.md).
 
-Results so far (native MuJoCo 3.1.4):
-
-| Check | Result |
-|---|---|
-| Hold each chord for 60 s | All four hold |
-| Ten training chord changes, 2.0 s each | 10 of 10 |
-| Same changes at 0.4 s each | 10 of 10 |
-| Two hands, C–Am–C, ten cycles | 240 of 240 notes |
-| Two hands, C→G→F→Am→C | 48 of 48 notes |
-
-More detail is in [docs/experiments/ik-planner-coverage.md](docs/experiments/ik-planner-coverage.md).
-
-## RL chord fretting
-
-A PPO policy controls the twelve finger actuators of the left hand at 50 Hz. Every few seconds it is given a new target chord, described as the fret to press on each string. It trains on ten chord changes; Am→G and F→C are held out.
-
-How to run it on the USC CARC cluster, what comes back, and how it is evaluated: [docs/experiment-design.md](docs/experiment-design.md). The task, reward and checks: [docs/rl-fretting.md](docs/rl-fretting.md). We only evaluate the held-out split once the training setup is frozen.
+RL runs on the USC CARC cluster: [docs/experiment-design.md](docs/experiment-design.md) covers the jobs, what comes back and how it is scored. The held-out changes are evaluated once, after the training setup is frozen.
 
 ## Repository layout
 
-Every folder and file, with its purpose: [repo-structure.md](repo-structure.md). In short: `strum/` is the package (first setup and the RL task), `experiments/hand_pose/` holds everything since (human-like grip, frozen chords, strumming patterns), `docs/` holds the report draft, plans and results, `slurm/` the CARC jobs.
+[repo-structure.md](repo-structure.md) lists every folder and file. In short: `strum/` is the package (the first setup and the RL task), `experiments/hand_pose/` holds the human-like grip, chords, strumming and songs, `docs/` holds the report, plans and results, and `slurm/` the CARC jobs.
+
+## Earlier benchmark
+
+The first benchmark used four chords (C, G, Am, F), three strum patterns and three tempos: 108 tasks, 81 for training and 27 held out ([manifests/benchmark_v1.json](manifests/benchmark_v1.json)). It is kept for the first RL run. The next version, with every demo pattern and tempo, is drafted in [docs/benchmark-v2.md](docs/benchmark-v2.md).
 
 ## Limitations
 
-- The ukulele is fixed in space; the fretting forearm slides only along short scripted rails per chord.
-- Strings are rigid, so there is no string bending, plucking physics or audio.
-- The right hand does not collide with the strings. Its notes come from geometric crossings.
-- The project's scripted strummer plays downstrokes at 70 BPM; the experimental swinging hand plays any pattern and tempo, but loudness is not modelled.
-- The left hand is the upstream Shadow Hand with the two outer joints of each finger coupled, which we added to stop the fingers drifting.
-- With four chords there are only two held-out chord changes, so held-out results on this benchmark rest on two cases.
-- All results are from simulation without noise or disturbances.
+- Strings are rigid. Presses that pass here are much lighter than a real nylon string needs, and buzzing is not modelled.
+- The ukulele and the base of the fretting forearm are fixed in space; the forearm slides and the wrist tilts per chord on short motorized rails.
+- The strumming hand does not collide with the strings; its notes come from geometric crossings.
+- The fretting hand is the Shadow Hand with each finger's two outer joints coupled, which we added to stop drift.
+- RL trains in MuJoCo Warp (4 ms step) and the scripted player runs in native MuJoCo (2 ms step).
+- All results are from simulation, without noise or disturbances.

@@ -1,4 +1,4 @@
-"""Barre chords get their own hand placement (user, 2026-11-22).
+"""Barre chords get their own hand placement (2026-11-22).
 
 To press with the palm side of a finger lying flat across the strings, the
 knuckles must come up beside the neck, about level with the fretboard; from the
@@ -9,12 +9,12 @@ beside the slide along the neck:
   lh_shift  across the neck (instrument y; + toward the A string), +-30 mm
   lh_lift   toward or away from the fretboard (instrument z; + toward the strings, - further behind the neck), +-30 mm
 
-(30 mm is the user's limit.) Chords without a barre finger never use them, so
+(30 mm is our limit.) Chords without a barre finger never use them, so
 their poses are unchanged. For a barre chord the hand searches a coarse grid of
 placements, then refines the best ones with the slide along the neck and wrist
 tilt, judged like the static check. If no placement works with the barre's
 specified pressing segments, it tries the other split (fingertip segment alone
-<-> fingertip and middle segments; allowed by the user) and records which.
+<-> fingertip and middle segments; allowed) and records which.
 
   make_seed(source, output)   copies a seed made by forearm_slide.make_seed and adds the two joints and motors.
   remove_floor(source, output) copies a seed without the floor plane (see below).
@@ -24,7 +24,7 @@ strings; gravity is turned to the upright scene's down (toward the A string), so
 is a wall behind the ukulele and holds nothing up (hands and ukulele are fixed in space). At rest the wrist is only 0.9 mm above it, and the first barre physics run
 (holds-human-barre-place, 2026-11-22) failed every chord because a negative lift pushed the wrist into it
 (about 56 N, no string ever touched). The floor was first lowered 100 mm (holds-human-barre-place-floor); since
-2026-11-23 it is removed (user's decision: it has no purpose in any physics scene). make_seed removes it too; the
+2026-11-23 it is removed (our decision: it has no purpose in any physics scene). make_seed removes it too; the
 static check also counts any hand contact with a floor, should a scene still have one.
   PlaceHand                   SlideHand plus the placement search for barre chords.
 """
@@ -189,7 +189,7 @@ class PlaceHand(SlideHand):
 
     def start_pose(self, key):
         """The pose the approach starts from: the neutral rest, with idle fingers already in their chosen shapes when
-        idle_space.IDLE_FIRST is on (user, 2026-11-23: give the little finger an undisturbed position before the hand
+        idle_space.IDLE_FIRST is on (2026-11-23: give the little finger an undisturbed position before the hand
         travels, as was done for the thumb; otherwise it sweeps across the strings on the way in)."""
         import idle_space
         rest = self.neutral.copy()

@@ -1,4 +1,4 @@
-"""Let the wrist tilt per chord (the user's idea, from a photo of a G chord).
+"""Let the wrist tilt per chord (from a photo of a G chord).
 
 WristHand is IdleSpaceHand (idle fingers make room) plus a per-chord wrist pose.
 For each chord it first tries the wrist straight, exactly as before; a chord

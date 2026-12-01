@@ -1,6 +1,6 @@
 # Archive
 
-Things no longer used or referred to by the active project, kept because they record how it got here or could be useful again (user, 2026-11-29). Nothing here is maintained or tested; paths inside these files may need adjusting before they run.
+Things no longer used or referred to by the active project, kept because they record how it got here or could be useful again (2026-11-29). Nothing here is maintained or tested; paths inside these files may need adjusting before they run.
 
 | Path | What it is | Why kept |
 |---|---|---|

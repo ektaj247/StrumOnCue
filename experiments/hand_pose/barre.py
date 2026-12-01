@@ -43,21 +43,21 @@ BARRE_HOVER = .020   # a barre finger hovers this high (not the planner's 10 mm)
 OPEN_CLEAR = .0015   # a barre finger stays this far above strings that must ring open (or that another finger frets lower)
 PALM_DOWN_TOL = .25  # pressing segments face the strings with their palm side: 1 + cos(angle to straight down) <= .25 (~41 deg)
 
-# Which segments of a barre finger press (user, 2026-11-21): the fingertip segment alone for two strings, the
+# Which segments of a barre finger press (2026-11-21): the fingertip segment alone for two strings, the
 # fingertip and middle segments for three or four. The rest of the finger stays off the strings (it arches over
 # strings that must ring open).
 TIP = ('distal',)
 TIP_MIDDLE = ('distal', 'middle')
 ALL = ('distal', 'middle', 'proximal')
 # The fingertip segment must press this string (the barre's top string); the other strings may be pressed by any of
-# the barre's segments. User, 2026-11-23, for Cm with a ring-finger barre: "use the top of the ring finger to press
-# the topmost string" (the first plan laid the fingertip beyond the open G string and pressed with lower segments).
+# the barre's segments (2026-11-23, for Cm with a ring-finger barre: the top of the ring finger presses the topmost
+# string; the first plan laid the fingertip beyond the open G string and pressed with lower segments).
 TIP_ON = {('RF', ('C', 'E', 'A'), 3): 'C'}
 
 # Frets on G C E A, fingering [finger, string, fret], pressing segments per barre finger. Names ending in "barre"
 # are barre forms of chords already in the list (same notes, different fingering).
 BARRE = {
-    # failed open chords with several notes on one fret, retried as barres (user, 2026-11-21)
+    # failed open chords with several notes on one fret, retried as barres (2026-11-21)
     'Dbarre':     ((2, 2, 2, 0), [['FF', 'G', 2], ['FF', 'C', 2], ['FF', 'E', 2]], {'FF': TIP_MIDDLE}),
     'Dsus2barre': ((2, 2, 0, 0), [['FF', 'G', 2], ['FF', 'C', 2]], {'FF': TIP}),
     'Ebbarre':    ((0, 3, 3, 1), [['FF', 'A', 1], ['RF', 'C', 3], ['RF', 'E', 3]], {'RF': TIP}),
@@ -75,7 +75,7 @@ BARRE = {
     'B':          ((4, 3, 2, 2), [['FF', 'E', 2], ['FF', 'A', 2], ['MF', 'C', 3], ['RF', 'G', 4]], {'FF': TIP}),
     'Ebarre':     ((4, 4, 4, 2), [['FF', 'A', 2], ['RF', 'G', 4], ['RF', 'C', 4], ['RF', 'E', 4]], {'RF': TIP_MIDDLE}),
     # alternative fingerings from player advice (2026-11-23; sources in docs/research/chord-technique.md)
-    'Cm_ring':    ((0, 3, 3, 3), [['RF', 'C', 3], ['RF', 'E', 3], ['RF', 'A', 3]], {'RF': ALL}),   # user: ring
+    'Cm_ring':    ((0, 3, 3, 3), [['RF', 'C', 3], ['RF', 'E', 3], ['RF', 'A', 3]], {'RF': ALL}),   # ring
     'Cm_3f':      ((0, 3, 3, 3), [['MF', 'C', 3], ['RF', 'E', 3], ['LF', 'A', 3]], {}),       # three fingertips
     'D_alt':      ((2, 2, 2, 0), [['MF', 'G', 2], ['FF', 'C', 2], ['RF', 'E', 2]], {}),       # "2, 1, 3" order
     'Gmaj7_3f':   ((0, 2, 2, 2), [['FF', 'C', 2], ['MF', 'E', 2], ['RF', 'A', 2]], {}),       # three fingertips
@@ -248,7 +248,7 @@ def crossing(line, y, parts=SEGMENTS):
 # same convex shapes physics collides), and open strings are cleared by the whole finger's shapes. False: the line.
 TRUE_SHAPE = True
 
-# Test of the user's hypothesis (2026-11-23): barre chords fail because the fingertip joint cannot bend backward.
+# Test of our hypothesis (2026-11-23): barre chords fail because the fingertip joint cannot bend backward.
 # On this hand the fingertip joint always equals the middle joint, so bending both back together was tested first
 # (seed-place-barre-backbend: no change). A human flattens a barre by bending only the fingertip joint back.
 # FREE_TIP = r plans the fingertip joint on its own, from -r rad (backward) to its normal maximum. Static check only:
@@ -256,7 +256,7 @@ TRUE_SHAPE = True
 FREE_TIP = 0.
 
 # The knuckle (J3) can bend 15 degrees backward (-0.26 rad); every IK start above had it bent forward. KNUCKLE_BACK
-# adds starts with the knuckle bent back (user's suggestion, 2026-11-23: use the backward range the hand does have).
+# adds starts with the knuckle bent back (2026-11-23: use the backward range the hand does have).
 KNUCKLE_BACK = False
 
 
@@ -364,7 +364,7 @@ def barre_ik(hand, q, finger, strings, fret, dz, x=None):
     key = (finger, strings, fret, dz > 0)
     starts = ([warm[key]] if key in warm else []) + [np.asarray(q)[address[:3]], [0., .7, .1], [0., 1.2, .6],
                                                      [.3, 1., .3], [-.3, 1., .3]]
-    if KNUCKLE_BACK:                               # user, 2026-11-23: also start with the knuckle bent back
+    if KNUCKLE_BACK:                               # 2026-11-23: also start with the knuckle bent back
         starts += [[0., -.25, .0], [0., -.25, .4], [.2, -.15, .2], [-.2, -.15, .2]]
     if FREE_TIP:
         starts = [np.append(np.asarray(s)[:3], np.asarray(s)[2]) if len(s) == 3 else s for s in starts]

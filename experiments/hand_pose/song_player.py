@@ -1,4 +1,4 @@
-"""Song compiler and two-hand player (step 2 of the demo plan; user, 2026-11-28).
+"""Song compiler and two-hand player (step 2 of the demo plan, 2026-11-28).
 
 A song file (manifests/songs/<song>.json) gives the tempo, the strum pattern (eighth-note slots, as in
 strum_patterns.py) and, per section, the chord at each slot of each pattern cycle ("C@1 Dsus2@8": C from slot 1,

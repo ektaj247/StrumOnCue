@@ -1,0 +1,164 @@
+# Learning to Play Ukulele with Robot Hands
+
+Ekta Jichkar and Jithin Rajan. CSCI 645, Fall 2026.
+
+*Draft. Gaps marked [__] are filled once the RL evaluations are in; figures are listed as [Figure N].*
+
+## Abstract
+
+Playing a chord on a string instrument is a contact-rich manipulation problem with a deadline: several fingertips must each press one string inside one fret, nothing else may touch a string that should ring, and the chord must be in place before the other hand strums. We build a MuJoCo testbed in which two simulated Shadow Hands play a ukulele, with every note judged from physical contact rather than from distance to a target. A scripted player, using inverse kinematics and per-chord calibration, holds 28 chords in a human-like grip and plays five songs with both hands, with sound synthesized from the detected notes. Every chord change that keeps the arm in place is ready before the next strum (75 of 75); changes that move the forearm or wrist are the hard ones (23 of 112). We then train a PPO policy for the fretting fingers on 518 chord changes and test it on held-out changes matched by structure. [Main RL result, one sentence.] Where chords fail, the limit is the hand itself: barre chords need a fingertip joint that bends backward, which the Shadow Hand does not have.
+
+## 1. Introduction
+
+Robot music has mostly meant piano. On a piano, pressing a key is a single contact with a clear target, and each finger acts on its own. A string instrument asks for more. To play a chord, several fingers must land on specific strings between specific frets at the same time, press hard enough to stop the string, and avoid touching the strings that should ring open. The other hand then strums, which fixes a deadline: the chord has to be ready before the strings are struck. This is a compact version of a common manipulation problem, reaching a multi-finger contact configuration on time, and music gives exact ground truth for both parts. Which string sounds at which fret, and when, can be checked note by note.
+
+We use the ukulele because it keeps the problem small enough to study carefully: four strings, short frets, and a few dozen common chords. Our original question was whether a learned policy can generalize to combinations of chord, rhythm and tempo it never trained on. While building the testbed we found that the more basic question was still open under real contact: which chords and songs can a dexterous robot hand actually play, and what stops the rest? This report covers both.
+
+Our contributions are:
+
+1. **A ukulele testbed with physical contact.** Strings are simulated objects, and a note counts only if a fingertip presses the right string inside the right fret with enough force and nothing mutes it. Prior guitar work counts a string as pressed when a finger comes within a few millimetres of it.
+2. **A human-like fretting grip and a verified chord table.** With the palm under the neck, real gravity and soft fingertip pads, 28 chords pass a 60-second physics hold. We show that barre chords fail because of the hand's kinematics, using a controlled test that changes only one joint's range.
+3. **Songs with both hands, measured for timing.** Five songs play with sound, and every chord change gets a ready margin: how long before the strum the new chord sounds right.
+4. **A learned fretting policy with a structured held-out test.** 650 directed chord changes are split by structure into training, development and held-out sets, so each held-out change has training changes of the same kind.
+
+## 2. Related work
+
+**Robot piano.** RoboPianist [1] trains two simulated Shadow Hands in MuJoCo to play piano with reinforcement learning. Follow-up work learns from human videos [2], scales to large song datasets [3, 4], adds loudness [5], uses diffusion policies [6] and transfers to hardware [7]. A recent two-stage curriculum trains a robot hand in mjlab and gives the policy an explicit finger-to-key assignment [19]. None of these test held-out combinations of the factors they vary.
+
+**Robot guitar.** Luo et al. [8] learn guitar fretting with RL and script the plucking hand; Xu and Wang [9] synchronize separately trained hands. In both, strings are not simulated as contact: a string counts as pressed when a finger part comes within 6 mm of it. With physical contact we can see failures that a distance rule hides, such as a finger resting on the wrong side of a fret wire, or a barre that lifts at the fingertip.
+
+**Hands, contact and drumming.** Recent robot hands add a fingertip joint that bends backward [22] or soft fingertip pads [23], two features that turn out to matter for barre chords and for holding a press. DexDrummer [10] shows that residual RL on top of a kinematic plan works better than RL from scratch for rhythmic contact tasks. Gao et al. [11] study compositional generalization for data collection in manipulation, which motivates our structured split.
+
+**Tools.** We use MuJoCo [13] for the scripted player and mjlab [12] (MuJoCo Warp on the GPU) for RL, with PPO [15].
+
+## 3. The testbed
+
+### 3.1 Ukulele
+
+The ukulele is a concert model with a 381 mm scale and standard re-entrant tuning (G4 C4 E4 A4). Fret positions follow equal temperament, x_n = L(1 - 2^(-n/12)), and are checked by unit tests. Five frets are modelled. Strings are rigid capsules from nut to saddle. The strumming hand does not collide with the strings; it produces notes when its fingertip crosses a string (Section 3.4).
+
+### 3.2 Hands and grip
+
+Both hands are Shadow Hands from the mjlab_hand models. We made two changes to the fretting hand. First, each finger's two outer joints (J1 and J2) are tied together by an equality constraint. Without it, a held finger drifted about 0.5° per second and a C chord's pressing force fell from 0.51 N to 0.02 N within a minute; with it, drift over 60 s is 0.11°. Second, the fingertips have a soft pad. The original fingertips are hard plastic, about four times stiffer than the strings; the pad sinks 0.4 to 0.7 mm at 0.1 to 0.2 N, closer to a human fingertip.
+
+We first built the task with the hand above the fretboard, palm down. We then moved to the grip a player uses [Figure 1]: forearm under the neck, palm up, fingers curling over onto the fretboard, with real gravity in an upright scene. A forearm pose search placed the knuckles 29 mm from the nut. The forearm can slide along and across the neck and lift toward the fretboard, and the wrist tilts, all on position motors; each chord gets its own arm placement, as a player shifts their arm. The strumming hand swings from an elbow pivot so its curled fingers brush the strings down and up.
+
+### 3.3 When is a chord right?
+
+We judge a held chord with a sound rule: each string sounds at the highest fret where the hand presses it with at least 0.01 N (summed over the contact points inside that fret), and is muted if any part of the hand touches it between that fret and the bridge. A chord passes when all four strings sound their target notes for at least 95% of a 60 s hold. A stricter rule, which rejects any extra hand contact with the strings or neck, is reported as a second score; every chord in our table passes both. We also report contact cleanliness (share of time with unwanted contact) and a force margin (each chord's weakest press, against the roughly 1 N a real nylon string needs).
+
+### 3.4 Notes, timing and sound
+
+A note sounds when the strumming fingertip crosses a string. Its pitch is the open string plus the fret pressed at that moment, and detected notes are matched to the score by string, pitch, direction and time (50 ms tolerance), giving an F1 score. For every chord change in a song we measure the ready margin: the time from when the new chord sounds right, and stays right, until the next stroke reaches the strings. A positive margin means the change was on cue. Sound is synthesized from the detected notes with a plucked-string model, so a late or muted chord can be heard as well as measured.
+
+## 4. Scripted player and chord table
+
+### 4.1 Planner and calibration
+
+The scripted player computes a press pose for each fingertip by inverse kinematics, aiming just behind the fret wire, and a hover pose 10 mm above it. A chord change is lift, travel at hover height, press. Fingers that keep their note stay down, and fingers not in the chord move to a pose that keeps them clear of the others. Each chord is then calibrated in physics: the hand approaches from rest, holds for 10 s as a screen and 60 s as a check, at several press depths, and the first depth that passes is kept.
+
+Several fixes came from failed checks. The point aimed on each fingertip had to move 3 mm to where real contact happens. Two fingers sharing a fret need at least 3 mm from the wire (6 mm on the nut side), or a settling fingertip rolls over it. Crowded chords such as E need the fingers spread slightly before landing.
+
+### 4.2 Chords
+
+Of 29 open-position chords, 27 pass both rules (D and Eb do not: the fingers jam before reaching the strings). Adding barre Dsus2 gives a frozen table of 28 chords [Figure 2]. Pressing forces are 0.02 to 0.15 N at the weakest string, well above our threshold but below what a real string needs; this is a limit of the rigid-string model (Section 7).
+
+Barre chords, where one finger presses several strings, mostly fail. When the barre is laid flat in the plan, the fingertip end lifts under load and only the knuckle presses. We tested why with a controlled static check that changes one thing: the fingertip joint's range. As built, where that joint cannot bend backward and is coupled to the middle joint, 1 of 14 barre chords is feasible. Letting only the fingertip joint bend backward on its own makes 6 of 14 feasible, using 16 to 30° of backward bend. Human players do exactly this. The limit is the hand, not the planner.
+
+### 4.3 Songs
+
+We chose five songs that together use 17 of the 28 chords, with different strum patterns, tempos and meters: Fly Me to the Moon, Riptide, Stand By Me, and sections of Viva la Vida and Can't Help Falling in Love. Strum patterns use down strokes, up strokes and mutes on an eighth-note grid, and every note lands within ±5 ms of its slot. A velocity feed-forward of 45 ms makes the fingers keep up with their commands; without it, they trail by 100 to 190 ms and no change was ready.
+
+| Song | BPM | Notes F1 | Changes on cue |
+|---|---|---|---|
+| Riptide | 160 | 1.000 | 5/5 |
+| Stand By Me | 118 | 1.000 | 48/48 |
+| Can't Help Falling in Love | 67 | 1.000 | 26/26 |
+| Viva la Vida | 138 | 0.972 | 11/15 |
+| Fly Me to the Moon | 120 | 0.982 | 41/69 |
+
+The key finding is about the arm. Every chord change that keeps the arm placement still was on cue (75 of 75). Changes that move the forearm or wrist were the slow ones (23 of 112 at default settings), because the arm motors are much slower than the fingers. Stiffer arm motors help, but only after recalibrating the chords, since a hold depends on how much the arm gives under load. For Fly Me to the Moon, a 10× stiffer arm raised the changes on cue from 24 to 41 of 69; 30× was worse. The changes still late, such as Dm7 to G7, need 210 to 320 ms of finger travel and get 177 ms.
+
+## 5. Learning the fretting hand
+
+### 5.1 Task
+
+The policy controls the 12 finger actuators of the fretting hand (sideways, base and coupled outer joint for each of four fingers) at 50 Hz. The thumb, wrist and three arm slides are scripted: on each change they move to the target chord's calibrated command. This keeps the question on the fingers, and matches the scripted player's setup. Each episode starts holding a chord, and the target changes every 2.5 to 3.5 s; with probability 0.25 the target stays the same, so the policy also learns to hold. The actor sees joint angles and speeds, fingertip positions, its previous action and the target as the fret on each string (one-hot over frets 0 to 4). It is never told which finger goes where. The critic also sees fingertip-to-target errors and contact forces.
+
+The reward combines reaching (fingertips near their targets, at a 4 cm and a 6 mm scale), keeping unused fingertips clear of the fretboard, the fraction of assigned fingers on the right string and fret, a bonus when the whole chord is right with no unwanted contact, a penalty on unwanted contact force, and a small penalty on action changes. We train with PPO on 4096 parallel copies in MuJoCo Warp (4 ms physics step) for 3000 iterations, with three seeds.
+
+### 5.2 Split
+
+The RL table has 26 chords: the frozen 28 without Am7 (no finger presses anything) and barre Dsus2 (the contact rules assume one fingertip per string). That gives 650 directed chord changes. We label each change by its structure: how many fingers stay in place, how many move or land, how many lift, and whether the arm placement moves. Within each structure group of five or more changes, 10% go to a final held-out set and as many again to a development set; smaller groups train only. The result is 518 training, 66 development and 66 held-out changes, fixed before any change was run. Every held-out change has training changes of exactly its kind, so held-out results can be compared against matched training changes and a drop points to novelty rather than difficulty.
+
+### 5.3 Evaluation
+
+Each test rollout starts holding the source chord, receives the target, and has 3 s. We score it by the sound rule (the chord sounds right for 95% of the last second), by the strict rule (held, and clean if there was no unwanted contact at all), and by its ready time: when the chord starts sounding right and stays right. We report the share of rollouts ready within each demo song's tightest window, from 114 ms (Riptide at 160 BPM) to 435 ms (Stand By Me), at 20 ms resolution. The development set is used for tuning; the held-out set is run once, after the setup is frozen.
+
+## 6. Results
+
+### 6.1 Learned fretting policy
+
+[Figure 3: training curves, three seeds.]
+
+| Changes | Sound rule | Strict, held | Strict, clean | Ready ≤ 177 ms |
+|---|---|---|---|---|
+| Development, no arm move | [__] | [__] | [__] | [__] |
+| Development, arm moves | [__] | [__] | [__] | [__] |
+| Matched training changes | [__] | [__] | [__] | [__] |
+| Held-out (run once) | [__] | [__] | [__] | [__] |
+
+Mean ± spread over three seeds. [Two or three sentences: overall level; the gap between development and matched training changes; arm-moving against non-moving changes; which target chords are hardest.]
+
+### 6.2 What an earlier run showed
+
+Before moving to the human-like grip, we trained on the palm-down hand with four chords (C, G, Am, F). That policy held 80% of chord changes. Every change ending on G failed, while the scripted planner did all of them, so the failure was in learning, not reach. G was the only chord with two fingers on one fret. The changes we made in response (hold periods during training and a cap on exploration noise) are part of the current setup.
+
+## 7. Limitations
+
+- **Rigid strings.** Strings do not bend, so the presses that pass here (0.02 to 0.15 N at the weakest string) are far below the 1 to 3 N a real nylon string needs, and buzzing is not modelled.
+- **Fixed instrument and supported arm.** The ukulele and the forearm's base are fixed in space, with no stand dynamics, noise or disturbances.
+- **Strumming without string collisions.** Notes come from fingertip crossings; mutes rely on the strumming hand passing slightly into the strings. An experiment with real strumming contact detects 96 to 100% of notes but is not yet used in the songs.
+- **Fast fingers.** The Shadow Hand's finger actuators are strong for their link masses, so finger moves are faster than a human's. The arm, not the fingers, limits most changes.
+- **Two simulators.** RL trains in MuJoCo Warp at a 4 ms step; calibration and the scripted player use native MuJoCo at 2 ms. Final RL numbers should be confirmed by replaying in native MuJoCo.
+- **Scripted arm in RL.** The policy controls the fingers only. Learning the arm placement as well would be a harder and more complete test.
+
+## 8. Conclusion and future work
+
+A Shadow Hand can play a useful set of ukulele chords under real contact in a human-like grip, and two hands can play whole songs on time, as long as the arm stays still between chords. Where the hand fails, the cause is specific and testable: barre chords need a fingertip joint that bends backward, and arm repositioning, not finger travel, is the slow part of most chord changes. [One sentence on the learned policy and its generalization.]
+
+Next steps are to give the policy the strum deadline, so the learned hand can play the songs itself; to let the policy learn the arm placement; and to replace rigid strings with bendable ones, which turns fretting into manipulating a tensioned deformable object where force matters.
+
+## References
+
+[1] K. Zakka et al., "RoboPianist: Dexterous piano playing with deep reinforcement learning," CoRL 2023.
+[2] C. Qian, J. Urain, K. Zakka, and J. Peters, "PianoMime: Learning a generalist, dexterous piano player from internet demonstrations," CoRL 2024.
+[3] Y. Zhao et al., "RP1M: A large-scale motion dataset for piano playing with bi-manual dexterous robot hands," CoRL 2024.
+[4] L. Chen et al., "Dexterous robotic piano playing at scale," arXiv:2511.02504, 2025.
+[5] W. Kim, W. Choi, and S. Im, "CANTABILE: Learning expressive dynamics for robotic piano performance," arXiv:2609.18213, 2026.
+[6] Y. Huang, R. Li, and Z. Tu, "PANDORA: Diffusion policy learning for dexterous robotic piano playing," arXiv:2503.14545, 2025.
+[7] A. Xie, H. Qi, and D. Sadigh, "HandelBot: Real-world piano playing via fast adaptation of dexterous robot policies," arXiv:2603.12243, 2026.
+[8] C. Luo, P. Tang, Y. Ma, and D. Huang, "Learning to play guitar with robotic hands," Computer Graphics Forum 43(8), 2024.
+[9] P. Xu and R. Wang, "Synchronize dual hands for physics-based dexterous guitar playing," SIGGRAPH Asia 2024.
+[10] H.-C. Fang, A. Xie, J. Grannen, K. Llontop, and D. Sadigh, "DexDrummer: In-hand, contact-rich, and long-horizon dexterous robot drumming," arXiv:2603.22263, 2026.
+[11] J. Gao, A. Xie, T. Xiao, C. Finn, and D. Sadigh, "Efficient data collection for robotic manipulation via compositional generalization," RSS 2024.
+[12] K. Zakka et al., "mjlab: A lightweight framework for GPU-accelerated robot learning," arXiv:2601.22074, 2026.
+[13] E. Todorov, T. Erez, and Y. Tassa, "MuJoCo: A physics engine for model-based control," IROS 2012.
+[15] J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, "Proximal policy optimization algorithms," arXiv:1707.06347, 2017.
+[19] "Biomimetic dexterous hand control for robotic piano playing using a two-stage RL curriculum," Biomimetics, 2026.
+[22] ARISTO Hand, arXiv:2605.30508, 2026.
+[23] PLATO Hand, arXiv:2602.05156, 2026.
+
+*Numbering follows docs/references.md; renumber in order of first citation for the final PDF.*
+
+## Appendix A. Reproducing the results
+
+Commands for every number above are in the repository: chord calibration and the sound rule (`experiments/hand_pose/`), songs (`experiments/hand_pose/song_player.py`), RL training and evaluation on CARC (`slurm/fret_train.sbatch`, `slurm/fret_eval.sbatch`) and the results tables (`scripts/rl_results.py`).
+
+## Figures to make
+
+1. The scene: both hands on the upright ukulele, and a close-up of the fretting hand from below.
+2. The chord table: diagrams of the 28 chords with contact points marked.
+3. RL training curves (sound-rule and strict success) for three seeds.
+4. Chord changes on cue, by arm move, for the scripted player and the policy.
+5. The barre test: feasible barre chords as built and with a backward-bending fingertip.

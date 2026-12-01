@@ -1,7 +1,7 @@
 """The last open (non-barre) chords for the list, in memory, for experiment runs.
 
 Am7 (0 0 0 0): no pressed strings; the hand only has to stay clear of all four
-strings. Asked for by the user after the open-position batch; adds chord changes
+strings. Added after the open-position batch; adds chord changes
 where every finger lifts.
 Dm7 (2 2 1 3): needed by Fly Me to the Moon and Can't Help Falling in Love. The
 chart fingering uses all four fingers (the only four-finger chord); a three-finger

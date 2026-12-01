@@ -4,16 +4,16 @@ Status: researched 2026-11-21. Not part of the main project. Planned as the firs
 
 ## Summary
 
-- Today the strings are rigid rods. The hands make precise, timed contacts, but nothing deforms, so the project is **multi-finger contact under timing constraints**, not deformable-object manipulation.
-- With strings that bend under the finger and must be pushed onto the fret, it becomes **manipulation of tensioned, anchored deformable linear objects**, where force and contact matter, not only position.
-- **Native MuJoCo** can model a bendable string. **MuJoCo Warp**, the GPU simulator that mjlab trains with, cannot yet let a mesh fingertip touch a deformable ("flex") object, and the Shadow Hand's fingertips are meshes.
-- The most promising route keeps the current tools: build each string from **short rigid pieces joined by springs**, which MuJoCo Warp handles as ordinary bodies. Strong alternatives, all free, are **Newton** (rigid robot coupled to a cable solver) and **Isaac Lab** (cables, experimental).
+- Today the strings are rigid rods. The hands make precise, timed contacts, but nothing deforms, so the project is multi-finger contact under timing constraints, not deformable-object manipulation.
+- With strings that bend under the finger and must be pushed onto the fret, it becomes manipulation of tensioned, anchored deformable linear objects, where force and contact matter, not only position.
+- **Native MuJoCo** can model a bendable string. MuJoCo Warp, the GPU simulator that mjlab trains with, cannot yet let a mesh fingertip touch a deformable ("flex") object, and the Shadow Hand's fingertips are meshes.
+- The most promising route keeps the current tools: build each string from short rigid pieces joined by springs, which MuJoCo Warp handles as ordinary bodies. Strong alternatives, all free, are Newton (rigid robot coupled to a cable solver) and Isaac Lab (cables, experimental).
 
 ## Ranked for the long term (for the presentation's "next steps")
 
 From most to least recommended. Only options worth building are listed.
 
-The main goal is **deformable-object manipulation**, so only options where the string actually deforms count.
+The main goal is deformable-object manipulation, so only options where the string actually deforms count.
 
 1. **A string of short rigid pieces and springs, in MuJoCo, trained in mjlab.** Real tension, real deflection, real contact with the mesh fingertips, and it keeps the planner, calibration and RL pipeline. Standard in deformable-linear-object research. *Best way forward.*
 2. **Newton (MuJoCo Warp for the robot, coupled to a VBD cable solver).** Purpose-built for robots handling cables, open source, GPU, reads our existing models. *The step up if option 1 hits limits (speed, smoothness) or for a richer string model later.*
@@ -47,11 +47,11 @@ The full comparison and sources follow.
 
 | Rigid strings (now) | Bendable strings |
 |---|---|
-| A note counts when a fingertip touches the string between two frets with at least 0.01 N | A note counts when the **string touches the fret**: the hand must deform the object into a target state |
+| A note counts when a fingertip touches the string between two frets with at least 0.01 N | A note counts when the string touches the fret: the hand must deform the object into a target state |
 | Pressing force barely matters | **Force decides the outcome**: too light buzzes, too hard bends the pitch |
-| The strumming hand passes over the strings without contact | The strumming hand **brushes through strings that push back** |
+| The strumming hand passes over the strings without contact | The strumming hand brushes through strings that push back |
 
-Compared with typical DLO tasks (routing, knotting, shaping slack cables), a string is a special case: both ends are fixed, it is under tension, and it bends only a few millimetres. The difficulty is **force and precise contact under timing**, not shape planning. Framed that way ("manipulating tensioned, anchored deformable linear objects"), the claim is accurate and defensible.
+Compared with typical DLO tasks (routing, knotting, shaping slack cables), a string is a special case: both ends are fixed, it is under tension, and it bends only a few millimetres. The difficulty is force and precise contact under timing, not shape planning. Framed that way ("manipulating tensioned, anchored deformable linear objects"), the claim is accurate and defensible.
 
 Ways to make the deformable part stronger, in order: (1) success defined by the string's state (string meets fret); (2) bends, pushing a string sideways along a fret to raise its pitch, a goal that is a string shape; (3) strumming through bendable strings.
 
@@ -59,11 +59,11 @@ Ways to make the deformable part stronger, in order: (1) success defined by the 
 
 A string of tension T, length L, pressed with force F at distance a from the nut, moves down by
 
-δ = F · a · (L − a) / (T · L)
+δ = F · a · (L - a) / (T · L)
 
-For our ukulele (L = 381 mm), pressing near fret 2 (a ≈ 38 mm) gives δ ≈ 0.68 mm per newton at T = 50 N (a typical concert nylon string carries roughly 40–60 N; to be confirmed for the modelled string). In our model the string sits about 1.0–1.6 mm above the fret crown there, so reaching the fret takes **roughly 1.5–2.5 N**, plus a little to hold it firmly.
+For our ukulele (L = 381 mm), pressing near fret 2 (a ≈ 38 mm) gives δ ≈ 0.68 mm per newton at T = 50 N (a typical concert nylon string carries roughly 40–60 N; to be confirmed for the modelled string). In our model the string sits about 1.0–1.6 mm above the fret crown there, so reaching the fret takes roughly 1.5–2.5 N, plus a little to hold it firmly.
 
-Today's presses are **0.06–0.46 N** per string (`experiments/hand_pose/README.md`, step 32). So the planner and the fingers would need about 5–10 times more pressing force, preferably as more force at the same depth, not a deeper target (deeper targets made fingertips roll over fret wires, step 31).
+Today's presses are 0.06–0.46 N per string (`experiments/hand_pose/README.md`, step 32). So the planner and the fingers would need about 5–10 times more pressing force, preferably as more force at the same depth, not a deeper target (deeper targets made fingertips roll over fret wires, step 31).
 
 ## Options
 
@@ -76,9 +76,9 @@ Every option below is free. Compute available: CARC A40 GPUs (used for run 1) an
 | **C** | **Isaac Lab** (open source; NVIDIA): cables through the Newton VBD backend | Not mjlab; GPU (needs an RTX-capable NVIDIA GPU; the A40 qualifies) | Very high (port everything to USD/Isaac) | Large RL ecosystem and Shadow Hand tasks. Cable ends can be pinned, which suits strings. | Its docs call cable support experimental (one cable per object, no damping settings) and treat deformables as passive; users report missing contact-force information for deformables; heavy install |
 | **D** | **Genesis** (genesis-world 1.0, May 2026; open source): GPU multi-physics (FEM, MPM, PBD, IPC) coupled to rigid bodies | Not mjlab; GPU | Very high (port) | Rich deformable solvers with rigid coupling | Tensioned 1-D strings not confirmed; young; full port |
 | **E** | **Flex strings + simple fingertip collision shapes**: replace the left hand's fingertip collision meshes with capsules or spheres and use MuJoCo's flex | Uncertain: MuJoCo Warp's flex is experimental, and its tracker lists geom-to-flex contact for 2-D and 3-D flex only | Medium–high | Uses MuJoCo's own deformable feature | Changes the hand's contact model; 1-D flex contact in MuJoCo Warp unconfirmed |
-| **F** | **Virtual string**: strings stay rigid; deflection is computed from measured force with the formula above, and a note sounds only if it reaches the fret | Yes, today | Small (hours) | Brings in the "press hard enough" requirement at once; a useful baseline | Nothing deforms, so it is **not** deformable-object manipulation |
+| **F** | **Virtual string**: strings stay rigid; deflection is computed from measured force with the formula above, and a note sounds only if it reaches the fret | Yes, today | Small (hours) | Brings in the "press hard enough" requirement at once; a useful baseline | Nothing deforms, so it is not deformable-object manipulation |
 | **G** | **Native MuJoCo on CPU** for RL (flex or the cable plugin) | No (CPU) | Medium | Everything supported | Roughly 20–50 times slower than GPU training |
-| **H** | **Wait for MuJoCo Warp** to add mesh-to-flex contact | — | None | No porting | No timeline (tracker status: not started) |
+| **H** | **Wait for MuJoCo Warp** to add mesh-to-flex contact | n/a | None | No porting | No timeline (tracker status: not started) |
 
 Not suited to RL at scale, but useful to check a string model's accuracy on the CPU: SOFA, Project Chrono, Drake.
 
@@ -89,7 +89,7 @@ Not suited to RL at scale, but useful to check a string model's accuracy on the 
 3. **A in MuJoCo Warp:** confirm it compiles and runs (springs, equality constraints, contacts) and measure the speed with 4 strings.
 4. **Full scripted player:** four strings, fret wires the strings can touch, the new note rule, recalibration with firmer pressing, the strumming hand brushing real strings.
 5. **RL in mjlab** on the new strings.
-6. If A fails at step 2 or 3: **B (Newton)**, because it is built for robot-plus-cable coupling and reads the existing MJCF models. C and D only if both fail.
+6. If A fails at step 2 or 3: B (Newton), because it is built for robot-plus-cable coupling and reads the existing MJCF models. C and D only if both fail.
 
 ## Related work
 
@@ -129,7 +129,7 @@ Not suited to RL at scale, but useful to check a string model's accuracy on the 
 ## Sources
 
 - MuJoCo Warp flex feature parity tracker (opened 2026-05-18): https://github.com/google-deepmind/mujoco_warp/issues/1362. Its collision table lists "Mesh-flex collision: mesh geom vs flex not supported", and geom-to-flex contact for sphere, capsule, box and cylinder against 2-D and 3-D flex.
-- mujoco-warp on PyPI: "Flex: experimental — not all features are implemented or optimized yet"; plugin types not yet supported.
+- mujoco-warp on PyPI marks Flex as experimental ("not all features are implemented or optimized yet"); plugin types not yet supported.
 - MuJoCo XML reference, flex elements (1-D flex edge stiffness).
 - Newton: https://github.com/newton-physics/newton and https://newton-physics.github.io/newton/ (solvers include MuJoCo, XPBD, VBD, Featherstone, Implicit MPM; cable examples; Apache-2.0).
 - Isaac Lab deformables and cables: https://isaac-sim.github.io/IsaacLab/main/source/concepts/deformables.html. Cable support is described as experimental, ends can be pinned, there are no damping settings, and Newton deformables require the VBD solver.

@@ -1,5 +1,4 @@
-"""Freeze the chord table (user, 2026-11-23: "try all chords with a pad, see if it improves anything, then freeze the
-chords with our best results").
+"""Freeze the chord table (2026-11-23).
 
 Merges calibration runs made with one hand model (later runs override earlier ones for the same chord) into one
 calibration folder with both scores, and writes the frozen table to docs/chords/. A chord is in the table when it
@@ -104,7 +103,7 @@ def pct(x):
 
 def write_table():
     """docs/chords/chord-table.md from outputs/holds-final (summary.json and sound.json, rescored by sound_rule.py).
-    Measures (user, 2026-11-29): the sound rule decides; cleanliness and force margin are reported as numbers."""
+    Measures (2026-11-29): the sound rule decides; cleanliness and force margin are reported as numbers."""
     report = json.loads((OUT / 'summary.json').read_text())
     sound_out = json.loads((OUT / 'sound.json').read_text())
     rows = {'open': [], 'barre': []}
@@ -121,7 +120,7 @@ def write_table():
              'because a policy is trained on one hand.', '',
              '**Success: the sound rule** (`experiments/hand_pose/sound_rule.py`): during the 60 s hold, every string '
              'sounds its target note (pressed at the right fret with at least 0.01 N in total, nothing of the hand touching '
-             'it between that fret and the bridge) for at least 95% of the time. **Measures reported beside it** (user, '
+             'it between that fret and the bridge) for at least 95% of the time. **Measures reported beside it** ('
              '2026-11-29; `docs/risks.md`, entry 6):', '',
              "- **Clean hold / clean approach:** share of the hold, and of the way in (calibration's kept trial), with "
              'unwanted contact of 0.01 N or more: anything other than the allowed note contacts (finger on finger, palm, '

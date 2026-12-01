@@ -1,5 +1,4 @@
-"""Strumming with real contact (user, 2026-11-29: "incorporate realistic contact in strumming for all those points that
-are not close to reality"). Experiment beside strum_patterns.py, which stays the working strummer.
+"""Strumming with real contact (2026-11-29). Experiment beside strum_patterns.py, which stays the working strummer.
 
 What changes against strum_patterns.PatternStrummer:
   * The strumming fingers and the strings now touch: explicit contact pairs between each finger segment of the

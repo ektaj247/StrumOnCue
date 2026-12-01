@@ -1,6 +1,6 @@
 # Future possibilities
 
-Ideas that are **not part of the main project**. They are researched and written down so they can be picked up later, or discussed under "next steps" in the report and presentation. Each idea has its own document; this page is only the index.
+Ideas that are not part of the main project. They are researched and written down so they can be picked up later, or discussed under "next steps" in the report and presentation. Each idea has its own document; this page is only the index.
 
 | Idea | Status | Document |
 |---|---|---|

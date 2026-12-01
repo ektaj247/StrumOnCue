@@ -31,12 +31,14 @@ Two code lines exist side by side until the human-like grip is adopted into the 
 | `strumming.py` | The scripted strummer (downstrokes on a three-axis stage) and note detection and scoring (string crossings, F1, onset error) |
 | `bimanual.py` | Adds the strumming hand to a fretting scene |
 | `presentation.py` | Looks only: textures, ukulele body shape, lights, cameras (no collisions) |
-| `export_chords.py` | Writes the chord table the RL task trains against (`assets/rl_chords_v1.json`) |
+| `export_chords.py` | Wrote the first RL chord table (`assets/rl_chords_v1.json`, palm-down setup, Run 1) |
+| `rl_table.py` | The RL chord table and split for the human-like setup (`python -m strum.rl_table split` / `export`: `manifests/rl_split_v2.json`, `assets/rl_chords_v2.json`) |
+| `sound_rule.py` | The sound rule on arrays (numpy or torch) and the demo songs' change windows, for RL evaluation |
 | `rl/` | The mjlab RL task: `scene.py` (hand and ukulele), `mdp.py` (actions, chord command, contacts, observations, rewards), `env_cfg.py` (environment and PPO settings), `chords.py` (chord table loader, `MAX_FRET`), `__init__.py` (registers the tasks) |
 
 ## `experiments/hand_pose/`: human-like grip and everything since
 
-Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€“60, failures and lessons) and has the full file table. Groups:
+Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€“71, failures and lessons) and has the full file table. Groups:
 
 | Group | Files |
 |---|---|
@@ -56,7 +58,8 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 | `check_geometry_integration.py` | Checks geometry math, scene compilation and equivalence with the baseline |
 | `check_native_mujoco.py` | Smoke test that native MuJoCo steps and makes contact |
 | `build_manifest.py` | Generates the benchmark (`manifests/benchmark_v1.json`) |
-| `rl_train.py`, `rl_eval.py`, `rl_play.py`, `rl_selfcheck.py` | RL entry points: train, score a checkpoint on a split, watch a policy, contact bookkeeping checks |
+| `rl_train.py`, `rl_eval.py`, `rl_play.py`, `rl_selfcheck.py` | RL entry points: train, score a checkpoint on a split (sound rule, ready time, strict rule), watch a policy, contact bookkeeping checks |
+| `rl_results.py` | Tables from `rl_eval.py` outputs: seeds averaged, by arm move, moving fingers and target chord, with matched training changes |
 | `check_checkpoint.py` | Loads a Shadow Hand checkpoint and records a short GPU rollout (cluster smoke test) |
 | `visual_assets/koa_grain.png` | Wood texture for the looks |
 
@@ -75,20 +78,21 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 | `assets/fretting_seed_v1/` | Forearm mount and fingerings for the first setup's four chords (calibration seeds) |
 | `assets/rl_chords_v1.json` | The RL chord table (first setup, four chords); to be replaced by an export of the frozen table |
 | `manifests/benchmark_v1.json` | The benchmark: 4 chords, 12 changes, patterns P1â€“P3, tempos 70/90/110, 108 tasks, the train/held-out split |
-| `manifests/songs/` | Song files for the player: tempo, strum pattern, chord at each slot per section. All five demo songs (the three from Ultimate Guitar confirmed by the user 2026-11-29) |
-| `tests/test_ukulele.py` | Unit tests of the instrument geometry (`python -m unittest discover -s tests`) |
+| `manifests/songs/` | Song files for the player: tempo, strum pattern, chord at each slot per section. All five demo songs (the three from Ultimate Guitar confirmed 2026-11-29) |
+| `tests/test_ukulele.py`, `tests/test_sound_rule.py` | Unit tests of the instrument geometry and of the array sound rule against the hand-pose rule (`python -m unittest discover -s tests -t .`) |
 
 ## `docs/`
 
 | Path | Purpose |
 |---|---|
 | `README.md` | Index of the documents |
-| `final_report.md` | Report draft: status, method, results, limitations, presentation plan, changelog |
-| `experiment-design.md` | The main experiment end to end: design, CARC, mjlab, results, evaluation, what must change |
+| `report/report.md` | The final report draft |
+| `final_report.md` | Project notes behind the report: status, method details, results, presentation plan, changelog |
+| `experiment-design.md` | The RL experiment end to end: design, CARC jobs, mjlab, getting results back, evaluation |
 | `benchmark-v2.md` | Draft of the next benchmark: 8 patterns, demo tempos, the window each gives, three test factors, held-out design |
-| `roadmap.md` | What comes next; how the chord list was reached; songs, demo set, webpage |
-| `risks.md` | Risks and rewards of every major choice, and its log |
-| `manipulation.md` | Why this is a manipulation project; which decisions must be close to reality |
+| `roadmap.md` | Plan for the last week; how the chord list and songs were chosen; webpage |
+| `risks.md` | Risks and trade-offs of the main design choices, with a log |
+| `manipulation.md` | How the project relates to robot manipulation; which choices must stay close to reality |
 | `rl-fretting.md` | The RL task in detail and its run log |
 | `chords/` | The frozen chord table (`chord-table.md`) and chart (`chord-chart.md`, `.svg`) |
 | `songs/` | Strum charts (Viva la Vida so far); song files for the player are in `manifests/songs/` |

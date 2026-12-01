@@ -26,4 +26,4 @@ D is played as Dsus2 (2 2 0 0): D fails physics on this hand; Dsus2 is a common 
 
 **What this asks of the hands.** The change in the middle of each cycle gets one slot (0.22 s): the next chord must be pressed 217 ms after the previous strum, the tightest deadline in our songs (the robot's "on cue" test). Every downstroke is followed by a silent return to the top of the strings (the hand passes above them, as a player's missed upstroke); after slots 7 and 12 the next downstroke comes one slot later, so that return takes 217 ms. Neither has been tested yet: the strummer plays three strokes per chord at 70 BPM today.
 
-Pattern and chord timing: the user (2026-11-23). Chords: Ultimate Guitar ukulele chart 1383292 (capo 1 on the record; no capo modelled, so it sounds a semitone low). Tempo: 138 BPM (Ultimate Guitar, Hooktheory).
+Pattern and chord timing: our own reading (2026-11-23). Chords: Ultimate Guitar ukulele chart 1383292 (capo 1 on the record; no capo modelled, so it sounds a semitone low). Tempo: 138 BPM (Ultimate Guitar, Hooktheory).

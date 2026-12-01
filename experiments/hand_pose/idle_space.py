@@ -142,7 +142,7 @@ class IdleSpaceHand(Hand):
     def choose_thumb(self, press, hover):
         """Thumb shape (THJ5, THJ4, THJ2) for this chord: its rest shape if that keeps THUMB_OK of room from
         the fingers and the ukulele along the approach, otherwise the clearest shape (up to CLEAR_OK), closest to
-        rest among equally clear ones. Only its stillness and staying clear matter (user, 2026-11-21)."""
+        rest among equally clear ones. Only its stillness and staying clear matter (2026-11-21)."""
         rest_shape = np.array([self.rest[a] for a in self.thumb_adr])
         # Judged at hover and on the way down to the press: the start of the reach is the same for every
         # shape (the thumb has not moved yet), and the slide and wrist tilt bring the hand to the neck later.

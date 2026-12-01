@@ -27,12 +27,12 @@ FRET4 = {
     'C#m':   ((1, 1, 0, 4), [['MF', 'G', 1], ['FF', 'C', 1], ['LF', 'A', 4]]),
 }
 
-# Retried fingerings for chords that failed (strict rule kept; user, 2026-11-21).
+# Retried fingerings for chords that failed (strict rule kept; 2026-11-21).
 RETRY = {
     'Fm': [['FF', 'G', 1], ['MF', 'E', 1], ['RF', 'A', 3]],   # ring finger on A3 instead of the little finger
 }
 # Second retry (seed-27b): little finger on C4 for Fmaj7 and E, whose fingers bumped on the way in with the
-# ring finger (user's suggestion); Fm back to the chart fingering (the ring-finger version was worse).
+# ring finger; Fm back to the chart fingering (the ring-finger version was worse).
 RETRY_B = {
     'Fmaj7': [['FF', 'E', 1], ['MF', 'G', 2], ['LF', 'C', 4]],
     'E':     [['FF', 'G', 1], ['MF', 'A', 2], ['LF', 'C', 4]],

@@ -1,11 +1,11 @@
 {
   "title": "Riptide",
   "artist": "Vance Joy",
-  "bpm": 102,
-  "bpm_note": "About 102 BPM; source not checked yet.",
+  "bpm": 160,
+  "bpm_note": "160 BPM (2026-11-30: 102 is too slow for the song). The loop plays every note with every change on cue at 160 BPM; it fails from 170 BPM (hand-pose log, step 69).",
   "meter": "4/4",
   "pattern": "D.D..UDU",
-  "pattern_note": "Eighth-note slots; one cycle is one bar. Once on Am, once on G, twice on C (user, confirmed 2026-11-21 and 2026-11-28).",
+  "pattern_note": "Eighth-note slots; one cycle is one bar. Once on Am, once on G, twice on C (confirmed 2026-11-21 and 2026-11-28).",
   "substitutions": {},
   "sections": {
     "loop": {"cycles": ["Am@1", "G@1", "C@1", "C@1"], "note": "Intro, verses, pre-chorus and chorus use this loop; the bridge adds Fmaj7 (not written yet)."}

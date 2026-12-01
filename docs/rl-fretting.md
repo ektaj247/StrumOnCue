@@ -1,90 +1,82 @@
-# RL stage 1: goal-conditioned chord fretting
+# RL for the fretting hand
 
-Status 2026-11-29: **the task moved to the human-like setup** (section "Human-like setup" below): the frozen 26-chord table, forearm under the neck, real gravity, soft fingertip pads, frets 0 to 4, scripted arm placement, a new 518 / 66 / 66 split. Sections from "What is being learned" to "Run log" describe the first, palm-down version (4 chords, frets 0 to 3), where Run 1 was trained; its contact rule, reward and bookkeeping carry over unchanged.
+A PPO policy learns to move the fretting fingers from one chord to the next. This page describes the task, the success rule, the reward, the checks we ran and the training runs. How the jobs run on CARC and how results are scored is in [experiment-design.md](experiment-design.md).
 
-Status 2026-11-10: environment built and checked on CPU; contact bookkeeping revised after an external code review (see "Review fixes"). No policy has been trained yet. Reward weights and PPO settings are first choices, not tuned.
+**Status (2026-11-30).** The task runs on the human-like setup. The smoke test passed and three seeds are trained. The self-check during the smoke test showed that the policy's range for the coupled fingertip tendon (0 to 2) left out most chords' holding commands (2.0 to 2.67), so the range now covers the actuators' full span (commit `c4e1cc9` on `jith`, which also fixes a crash in the batched evaluation). Scores go in the run log below once the evaluations are in.
 
-The hand is a **modified Shadow Hand model**: the upstream left hand plus a J1 = J2 coupling on each of the four fingers. Results here are for that coupled model, not the unchanged upstream hand.
+The fretting hand is a modified Shadow Hand: the upstream left hand with each finger's two outer joints (J1 and J2) coupled. Results are for that model.
 
-## What is being learned
+## The task (human-like setup, since 2026-11-29)
 
-A neural-network policy controls the twelve finger actuators of the fixed-mount left Shadow Hand (splay, proximal and coupled-distal target for each of four fingers). Wrist, thumb and LFJ5 hold their rest command. Fifty times a second the policy reads the hand's joint angles and speeds, its fingertip positions, its previous action, and the target chord, and outputs new position targets.
+**Chords.** 26 chords: the 28 in the frozen table minus Am7 (all strings open, nothing to place) and the barre Dsus2 (one finger on two strings; the contact rules assume one fingertip per string). Frets 0 to 4.
 
-An episode lasts 9 s. The hand starts holding one chord and is told a target chord. Every 2.5 to 3.5 s the target changes to another chord. The target is given as the fret each string should be pressed at (one-hot over frets 0 to 3 for each of the four strings). The policy is never told which finger goes where or where the fingertips should be; that information only enters through the reward.
+**Policy.** The policy controls the 12 finger actuators (sideways, base and coupled outer joint for each of four fingers) at 50 Hz. The actor sees joint angles and speeds, fingertip positions, its previous action and the target chord as the fret on each string (one-hot over frets 0 to 4, 20 numbers). It is never told which finger goes where. The critic also sees fingertip-to-target errors, contact forces and timers.
 
-The right hand, strum patterns and tempo are not part of this stage.
+**Episodes.** Each episode lasts 9 s and starts holding a chord. Every 2.5 to 3.5 s the target changes. With probability 0.25 the new target is the current chord, so the policy also learns to hold a chord it already has.
 
-## The generalization test
+**Arm placement is scripted.** The wrist, thumb, little-finger base (LFJ5) and the forearm's slide, shift and lift take the target chord's calibrated command when the target changes, and their position motors (kp 3000, kv 150) carry the arm there. This keeps the question on the fingers and the action at 12 numbers. 418 of the 650 changes include an arm move (a slide over 1 mm or a wrist turn over 0.02 rad).
 
-There are twelve directed chord changes among C, Am, F and G. Training uses ten. Am→G and F→C never occur in training: the policy has reached G and C from other chords, and has left Am and F for other chords, but has never made those two specific changes. After training, `scripts/rl_eval.py --split heldout` measures them. The split comes from `manifests/benchmark_v1.json` and is copied into the chord table.
+**Scene.** The hand is built from a frozen calibrated scene (`outputs/holds-final/<chord>/scene.xml`; all 26 use the same model apart from markers and start pose): forearm under the neck on three slide joints, real gravity, J1 = J2 coupling, soft fingertip pad A, no floor. The ukulele is rebuilt from `strum.ukulele` and matches the frozen one to 4e-14 m.
+
+**Split** (`manifests/rl_split_v2.json`, made by `python -m strum.rl_table split`, seed 20261129). Every directed change is labelled by its structure: fingers kept in place, fingers that move or land, fingers that lift, and whether the arm moves (44 groups). In each group of five or more changes, 10% (at least one) form the final held-out set and as many again the development set; smaller groups train only. Result: **518 training, 66 development and 66 held-out changes** (43 of the held-out changes move the arm). Every held-out change has training changes of exactly its structure, and every chord appears in training as both start and target. The development set can be scored as often as needed; the held-out set is scored once, after the setup is frozen.
+
+**Chord table** (`assets/rl_chords_v2.json`, made by `python -m strum.rl_table export`). For each chord: the calibrated start pose after settling for 1 s in native MuJoCo (all 26 still held, with no unwanted contact), the full holding command and where each fingertip pad sits.
+
+**Does the frozen scene run in MuJoCo Warp?** We checked before building the task (MuJoCo and MuJoCo Warp 3.8.1, as on CARC). C, G, Em, Dm7, E7 and Fmaj7 held for 2 s from their calibrated pose natively and in Warp, at 2 ms and at the RL's 4 ms step, with the same contacts in all three. Speed on a laptop RTX 4060: about 74,000 physics steps per second with 4096 copies.
 
 ## Success rule
 
-Same contact rule as the scripted evaluation: 0.01 N threshold; every assigned fingertip on its string inside its fret; no unwanted hand contact of 0.01 N or more. For one second after a target change, contacts belonging to the previous chord are not counted as unwanted.
+Training uses the strict contact rule: every assigned fingertip presses its string inside its fret with at least 0.01 N, and no other hand contact reaches 0.01 N. An assigned fingertip may also touch the fretboard inside its own fret, anywhere across the neck. For one second after a target change, contacts that belong to the previous chord are not counted as unwanted.
 
-Fretboard contact (rule adopted 2026-11-09): the fingertip of an assigned finger may touch the fretboard anywhere across the neck's width, as long as the contact lies between the two fret lines of its assigned fret. It is not restricted to a strip beside the assigned string. Touching any string other than the assigned one is still unwanted, so the wider region does not permit muting a neighbour. Results before 2026-11-09 used the stricter rule in which any neck contact was unwanted.
+A chord change is **held** when the target chord is correct for at least 95% of the final second before the next change, and **clean** when, in addition, there was no unwanted contact in that period. Evaluation also scores the sound rule and the ready time ([experiment-design.md](experiment-design.md), section 6).
 
-A chord change is **held** when the target chord is correct for at least 95% of the final second before the next change, and **clean** when in addition no unwanted contact occurred at any time in that period.
+How contact is measured in the RL environment:
 
-How contact is measured here, and how that differs from the scripted evaluation:
-
-- Unwanted force is checked at every physics substep (4 ms) and the largest value in the policy step is used, so a contact shorter than one policy step still counts. Whether the chord is correct is sampled once per policy step (20 ms).
-- Forces come from mjlab contact sensors: the strongest contact per fingertip and string, and the 16 strongest contacts on the whole hand. Unwanted force is the hand total minus the permitted fingertip contacts. If the hand ever has more than 16 contacts the step is flagged as overflow and counted as not correct; `Metrics/chord/contact_overflow` logs how often. Typical counts are 1 to 3.
-- A fingertip with two contact points on its own string has only the stronger one recognised as permitted; the other is counted as unwanted. This errs on the strict side.
-- The simulation is MuJoCo Warp at a 4 ms step with the implicitfast integrator, against native MuJoCo at 2 ms for the scripted evaluation.
-
-Numbers reported for a final policy should be confirmed by replaying it in native MuJoCo under `strum.fretting`'s evaluator, which sees every contact.
+- Unwanted force is checked at every 4 ms physics step and the largest value in each 20 ms policy step is used, so short contacts still count. Whether the chord is correct is checked once per policy step.
+- Forces come from mjlab contact sensors: the strongest contact per fingertip and string, and the 16 strongest contacts on the whole hand. Unwanted force is the hand total minus the permitted fingertip contacts. More than 16 contacts marks the step as overflow and counts it as not correct (`Metrics/chord/contact_overflow`; typical counts are 1 to 3).
+- If a fingertip touches its own string at two points, only the stronger counts as permitted. This errs on the strict side.
+- The simulation is MuJoCo Warp with a 4 ms step; the scripted player uses native MuJoCo at 2 ms. Final numbers should be confirmed by replaying the policy in native MuJoCo, which sees every contact.
 
 ## Reward
 
 | Term | Weight | Meaning |
 |---|---:|---|
-| reach | 1.0 | assigned fingertips near where they sit when the chord is fretted (4 cm scale) |
+| reach | 1.0 | assigned fingertips near their fretted position (4 cm scale) |
 | reach_fine | 1.0 | same, 6 mm scale |
 | clear | 0.5 | unused fingertips at least 15 mm above the fretboard |
-| contacts | 1.0 | fraction of assigned fingers pressing the right string and fret |
-| chord_ok | 3.0 | whole chord correct with no unwanted contact |
-| unwanted | −1.0 | unwanted contact force |
-| action_rate | −0.01 | change in action between steps |
-
-The critic additionally sees fingertip-to-target errors, contact forces and timers. The actor does not.
+| contacts | 1.0 | fraction of assigned fingers on the right string and fret |
+| chord_ok | 3.0 | whole chord correct, no unwanted contact |
+| unwanted | -1.0 | unwanted contact force |
+| action_rate | -0.01 | change in action between steps |
 
 ## Files
 
-- `assets/rl_chords_v1.json`: chord table (settled joint state, holding command and fingertip positions per chord, mount pose, train and held-out pairs). Regenerate with `python -m strum.rl.export_chords --run <calibrated run> --output assets/rl_chords_v1.json`.
-- `strum/rl/scene.py`: hand (with distal coupling and pad markers) and ukulele entities.
-- `strum/rl/mdp.py`: action, chord command, contact bookkeeping, observations, rewards.
-- `strum/rl/env_cfg.py`: environment and PPO configuration. Tasks `Strum-Fret-Shadow` and `Strum-Fret-Shadow-Heldout`.
-- `scripts/rl_selfcheck.py`: five checks of the contact bookkeeping; `slurm/fret_train.sbatch` runs it before training and stops if any fails.
-- `scripts/rl_train.py`, `scripts/rl_play.py`, `scripts/rl_eval.py`, `slurm/fret_train.sbatch`, `slurm/fret_eval.sbatch`.
+- `strum/rl_table.py`: makes the split and the chord table.
+- `strum/rl/chords.py`: loads the chord table; `MAX_FRET = 4`.
+- `strum/rl/scene.py`: the hand and ukulele entities.
+- `strum/rl/mdp.py`: actions (including the scripted arm), chord command, contact bookkeeping, observations, rewards.
+- `strum/rl/env_cfg.py`: environment and PPO settings. Tasks `Strum-Fret-Shadow` (training changes), `Strum-Fret-Shadow-Dev` and `Strum-Fret-Shadow-Heldout`.
+- `scripts/rl_selfcheck.py`: contact bookkeeping checks; `slurm/fret_train.sbatch` runs them before training and stops if any fails.
+- `scripts/rl_train.py`, `scripts/rl_play.py`, `scripts/rl_eval.py`, `scripts/rl_results.py`, `slurm/fret_train.sbatch`, `slurm/fret_eval.sbatch`.
 
-## Checks run (CPU, mjlab 1.4.0, MuJoCo Warp 3.8.1, 2026-11-10)
+## Checks on the first version (CPU, mjlab 1.4.0, 2026-11-10)
 
-- Ukulele collision geometry is identical to the calibrated native scene. After reset, fingertip markers match the chord table to 0.0001 mm.
-- `scripts/rl_selfcheck.py`: all five checks pass. With the pre-review bookkeeping restored, checks 2 and 3 fail, so they do detect the faults they are meant to.
-- Replaying the scripted planner through the action interface on the ten training changes (4 rollouts each, exact starts), with unwanted contact now checked every substep: held 100%, clean 100%. Before the review fixes the same replay with the training start noise gave held 100%, clean 97.5%; that noisy case has not been re-run.
-- PPO ran two iterations with 48 environments and saved checkpoints; `rl_eval.py` loaded one and scored it 0%, as expected for an untrained policy, with 0 early terminations.
-- Random actions for 120 steps: at most 53 constraints in one world (limit 256).
+- The ukulele's collision geometry matches the calibrated native scene; after reset, fingertip markers match the chord table to 0.0001 mm.
+- The self-check passes all five tests. With the bookkeeping bugs below restored, two of them fail, so they catch what they should.
+- Replaying the scripted planner through the policy's action interface on the ten training changes: held 100%, clean 100%.
+- Two PPO iterations ran and saved checkpoints; `rl_eval.py` scored one at 0%, as expected for an untrained policy.
 
-Not checked: learning itself, GPU speed, and video rendering.
-
-## Review fixes (2026-11-10)
-
-An external review of commit dc99086 found three faults in the evaluation path. All three were real.
-
-1. The contact summary was cached per env step only, so after a reset or target change inside the step it still described the previous target. Rewards were unaffected (they are computed first), but the logged success metrics and one critic observation were. The cache is now also keyed on a command version, and an env that restarts inside a step contributes nothing to its new episode's statistics for that step.
-2. The whole-hand sensor kept eight contacts and overflow was silent, and contact was read once per policy step. It now keeps sixteen, overflow is detected and fails the step, and unwanted force is checked every substep.
-3. `rl_eval.py` ignored early terminations, so a rollout that ended and was auto-reset could be scored on what happened afterwards. Such rollouts are now failures and their count is reported.
+**Fixes after a code review (2026-11-10).** A review of commit dc99086 found three real faults, all fixed before Run 1: the contact summary could describe the previous target after a reset inside a step; the whole-hand sensor kept only eight contacts and overflow went unnoticed; and `rl_eval.py` could score a rollout on what happened after an early reset. Rollouts that end early now count as failures.
 
 ## Run log
 
-### Run 1, "pilot" (2026-11-10, W&B run koxffwpk, checkpoint `2026-11-10_01-57-50_pilot/model_2999.pt`)
+### Run 1, "pilot" (2026-11-10, palm-down setup)
 
-4096 environments, 3000 iterations, 1 h 46 min on one A40 (about 46,000 steps/s). Self-check passed on the GPU. No NaN terminations, no sensor overflow.
+First setup: four chords (C, G, Am, F), frets 0 to 3, hand above the fretboard, ten training changes with Am→G and F→C held out. W&B run koxffwpk, checkpoint `2026-11-10_01-57-50_pilot/model_2999.pt`. 4096 environments, 3000 iterations, 1 h 46 min on one A40 (about 46,000 steps/s). No NaN terminations, no sensor overflow.
 
-Training-time metrics at the end (with exploration noise): chord correct 75.5% of the time, chord changes held 72.7%, clean 57.9%. Mean action noise rose from 0.50 to 3.10.
+At the end of training (with exploration noise): chord correct 75.5% of the time, changes held 72.7%, clean 57.9%. The exploration noise rose from 0.50 to 3.10.
 
-`rl_eval.py --split train` (no exploration noise, 256 rollouts per chord change, CARC job 14035653):
+Evaluation without noise, 256 rollouts per change (CARC job 14035653):
 
 | Change | Held | Clean | Median time to chord |
 |---|---:|---:|---:|
@@ -100,42 +92,20 @@ Training-time metrics at the end (with exploration noise): chord correct 75.5% o
 | G→F | 0.992 | 0.621 | 0.06 s |
 | All | 0.798 | 0.686 | |
 
-Reading: the eight changes that do not end in G are held essentially every time. Both changes into G fail every time. G is the only three-finger chord and the only one where two fingers share a fret. Leaving G works, but those rollouts start with G already fretted.
+Every change that does not end in G is held almost every time; both changes into G always fail. G is the only three-finger chord and the only one with two fingers on one fret. The scripted planner does all ten changes, so this is a learning problem, not a reach problem. Times to chord are short because the model's finger actuators are strong for their link masses (up to 1 N·m on links of a few grams), which also explains why "clean" lags "held": fast moves clip a neighbouring string or finger.
 
-The times to chord are a few policy steps. The model's finger actuators can apply up to 1 N·m to links of a few grams, so fingers cross the fretboard in tens of milliseconds. That is a property of the upstream hand model, not evidence about a real hand, and it is why "clean" lags "held": fast moves clip a neighbouring string or finger on the way.
+### Changes after Run 1 (2026-11-12)
 
-The scripted planner is held and clean on all ten of these changes, so into-G is a learning problem, not a reachability problem.
+1. **Hold periods.** With probability 0.25 the new target is the current chord, so the policy practises keeping a correct G instead of only discovering it. Holds are scored separately (`Metrics/chord/hold_success`).
+2. **Exploration noise capped** to [0.02, 0.5], with the entropy coefficient lowered from 0.003 to 0.001.
+3. **Evaluation diagnostics.** For a change held less than 95% of the time, `rl_eval.py` prints how often each finger was correct, each fingertip's distance from its target and how often there was unwanted contact.
 
-### Run 2 changes (2026-11-12)
+These were never run on the palm-down setup; they carry over into the human-like setup. Because two training changes were made at once, a later improvement cannot be credited to one of them alone.
 
-1. **Hold periods.** With probability 0.25 a new target equals the current chord. The episode then starts (or continues) with that chord already fretted, so the policy experiences a correct G and has to keep it, instead of having to discover a three-finger chord from scratch. In run 1 the policy was never asked to hold a chord it started in. Hold periods are scored as `Metrics/chord/hold_success` and are excluded from `transition_success` and `clean_success`. They are not chord changes and do not touch the held-out pairs.
-2. **Exploration noise capped.** Standard deviation limited to [0.02, 0.5] and entropy coefficient lowered from 0.003 to 0.001.
-3. **Evaluation diagnostics.** For any change held less than 95% of the time, `rl_eval.py` now prints, over the judged window, how often each required finger was correct, each fingertip's distance from where it sits in the calibrated chord, and how often there was unwanted contact.
+### Human-like setup, three seeds (2026-11-30)
 
-Two training changes at once, so run 2 cannot say which one mattered.
+Scores to be added: development and training changes by arm move, then the held-out changes once.
 
-Run 2 was not run on this setup. Its three changes carry over unchanged into the first run on the human-like setup (decided 2026-11-29, when RL moved to the frozen 28-chord table).
+## Ideas from published work, not yet in
 
-## Human-like setup (2026-11-29)
-
-Decided by the user 2026-11-29 ("go with your recommendations"): RL moves to the frozen table; 26 chords; arm placement scripted; split proposed by Claude, approved by the user.
-
-**Chords.** The 28 frozen chords minus Am7 (all strings open: nothing to place) and Dsus2barre (one finger on two strings: the contact rules assume one fingertip per string). Frets 0 to 4, so the goal input is one-hot over 0..4 per string (20 numbers; was 16).
-
-**Hand and scene.** The RL hand entity is built from a frozen calibrated scene (`outputs/holds-final/<chord>/scene.xml`; all 26 are the same model apart from their highlight markers and start pose, checked): forearm under the neck on three slide joints with position motors, real gravity (in the flat calibration frame, so it points straight down once the scene stands upright), J1 = J2 coupling, soft fingertip pad A. Only the hand is kept from that scene; the ukulele is rebuilt from `strum.ukulele` and matches the frozen one to 4e-14 m (12 shapes). No floor.
-
-**Arm placement scripted.** The policy drives the same 12 finger actuators as before. Wrist, thumb, LFJ5 and the forearm slide, shift and lift take the target chord's calibrated command and switch when the target switches; the arm's position motors (kp 3000, kv 150) carry it there. Why: the question is about the fingers, and the action stays at 12 numbers. 418 of the 650 changes include an arm move (slide over 1 mm or wrist over 0.02 rad).
-
-**Split** (`manifests/rl_split_v2.json`, `python -m strum.rl_table split`, seed 20261129): every directed change is labelled by structure: fingers kept in place, fingers that move or land, fingers that lift, arm move yes/no (44 groups). In each group of 5 or more changes, 10% (at least one) are the final held-out test and as many again the development set; smaller groups train only. Result: 518 train, 66 dev, 66 held-out (43 of the 66 with an arm move). Every held-out change has training changes of exactly its structure, and every chord appears in training as source and target. `dev` may be scored as often as needed; `heldout` once, after the setup is frozen.
-
-**Chord table** (`assets/rl_chords_v2.json`, `python -m strum.rl_table export`): per chord the calibrated start pose settled for 1 s in native MuJoCo, then checked held under the contact rule (all 26 held, no unwanted contact), the full holding command, and where each fretting pad sits.
-
-**Check before building it: does the frozen scene run in MuJoCo Warp?** (2026-11-29, MuJoCo and MuJoCo Warp 3.8.1 as on CARC, laptop RTX 4060.) C, G, Em, Dm7, E7 and Fmaj7 held for 2 s from their calibrated pose, natively and in Warp at 2 ms and at the RL's 4 ms with implicitfast: all held with the same contacts in all three (Em's first finger rests on the fretboard inside its own fret, allowed by the fretboard rule). Speed: about 74,000 physics steps/s with 4096 copies on the laptop GPU.
-
-## Ideas from published work (to adopt at the table freeze; 2026-11-23)
-
-Listed with sources and reasons in [final_report.md, section 7.7](final_report.md#77-ideas-from-published-work-to-adopt-when-rl-training-resumes-documented-2026-11-23): finger-to-string assignment in the observation (two-stage RL piano curriculum in mjlab, Biomimetics 2026), a two-stage curriculum with a finger-speed limit (same), extra weight for multi-finger chords (same), an open-string clearance term (Synchronize Dual Hands, arXiv 2409.16629), look-ahead and tempo variation for songs (same). Not implemented here: each changes the reward or observation, and must go in before any held-out evaluation.
-
-## Train on CARC
-
-Commands, what comes back and how it is evaluated: [experiment-design.md](experiment-design.md), sections 3–6. Do not run `SPLIT=heldout` until rewards, observations and training length are frozen. Any change made after looking at held-out numbers invalidates them as a test.
+Listed with sources in [final_report.md, section 7.7](final_report.md): telling the policy which finger presses which string, a two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, and look-ahead and tempo variation for songs. Each changes the reward or observation, so any of them must go in before the held-out evaluation.

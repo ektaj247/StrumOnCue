@@ -192,7 +192,7 @@ def build(repo, out, name, chord):
 
     print(
         f"COMPILED {name}/{chord}: "
-        f"{model.nq} positions, {model.nu} actuators — {scene}"
+        f"{model.nq} positions, {model.nu} actuators, {scene}"
     )
     return model, data
 

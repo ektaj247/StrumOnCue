@@ -1,11 +1,11 @@
 {
   "title": "Fly Me to the Moon",
   "artist": "Frank Sinatra",
-  "status": "Confirmed by the user 2026-11-29 (chart from Ultimate Guitar)",
+  "status": "Confirmed 2026-11-29 (chart from Ultimate Guitar)",
   "bpm": 120,
   "meter": "4/4",
   "pattern": "D.DU.UDU",
-  "pattern_note": "Island strum, confirmed by the user 2026-11-29. One cycle = one bar.",
+  "pattern_note": "Island strum, confirmed 2026-11-29. One cycle = one bar.",
   "substitutions": {},
   "sections": {
     "a": {"cycles": ["Am@1", "Dm7@1", "G7@1", "Cmaj7@1", "F@1", "Dm@1", "E7@1", "Am@1 A7@5"],
