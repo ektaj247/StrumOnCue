@@ -153,9 +153,10 @@ Training-time metrics at the end, seed 42 (with exploration noise): chord correc
 |---|---|---:|---:|---:|
 | 42 | 15143800 | 0.443 | 0.082 | 0 |
 | 1 | 15143801 | 0.451 | 0.106 | 0 |
-| 2 | not yet scored (queue) | | | |
+| 2 | 15143802 | 0.347 | 0.117 | 0 |
+| Mean | | 0.414 | 0.102 | |
 
-**Reading.** The two seeds agree to within a point on held and three points on clean. Failures are mostly stray contact, not wrong notes. In the failing dev changes listed by seed 1's evaluation, each required finger was on its string and fret 87 to 100% of the judged second (mostly above 95%), with its pad 2 to 7 mm from the calibrated spot, well inside a fret. But unwanted contact was present 7 to 13% of that second, and a change counts as held only if the whole chord is correct with no unwanted contact for 95% of it. The low hold rate has the same cause. More training alone is unlikely to fix this: clean did not improve over the 3000 iterations.
+**Reading.** Held varies by seed (0.35 to 0.45, mean 0.41); clean is low in all three (0.08 to 0.12, mean 0.10). Failures are mostly stray contact, not wrong notes. In the failing dev changes listed by seed 1's evaluation, each required finger was on its string and fret 87 to 100% of the judged second (mostly above 95%), with its pad 2 to 7 mm from the calibrated spot, well inside a fret. But unwanted contact was present 7 to 13% of that second, and a change counts as held only if the whole chord is correct with no unwanted contact for 95% of it. The low hold rate has the same cause. More training alone is unlikely to fix this: clean did not improve over the 3000 iterations.
 
 **Next** (proposed, not yet decided): record which shapes the unwanted contact involves (another string, the fretboard outside the finger's fret, or another finger), then make one change for the next run based on that, most likely a stronger unwanted-contact penalty. Decided on dev results only; the held-out split is untouched.
 
