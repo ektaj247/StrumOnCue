@@ -130,6 +130,30 @@ Training-time metrics at the end, seed 42 (with exploration noise): chord correc
 
 **Next** (proposed, not yet decided): record which shapes the unwanted contact involves (another string, the fretboard outside the finger's fret, or another finger), then make one change for the next run based on that, most likely a stronger unwanted-contact penalty. Decided on dev results only; the held-out split is untouched.
 
+### Sound rule and training split, same three seeds (2026-12-01, commit `33df59d`)
+
+Six evaluations of the three checkpoints above (CARC jobs 15187325 to 15187330: dev and train for seeds 42, 1 and 2; 256 rollouts per change, no exploration noise), scored with the sound rule (`strum/sound_rule.py`, the main score) as well as the strict rule. Full tables in [rl-results.md](rl-results.md), made by `scripts/rl_results.py`. No early terminations, no sound-sensor overflow.
+
+| Split | Changes | Sound | Held | Clean | Ready ≤ 0.221 s |
+|---|---:|---:|---:|---:|---:|
+| Dev | 66 | 44.7% ± 12.3 | 41.4% ± 5.7 | 10.2% ± 1.8 | 25.4% ± 3.0 |
+| Train, matched to dev's structure | 477 | 41.4% ± 8.6 | 37.8% ± 3.9 | 11.6% ± 1.6 | 24.3% ± 3.9 |
+| Train, all | 518 | 40.6% ± 8.5 | 36.8% ± 3.6 | 11.1% ± 1.2 | 24.3% ± 3.9 |
+
+Mean over seeds, ± the spread between seeds. Sound on dev by seed: 52.9% (seed 1), 50.7% (seed 42), 30.6% (seed 2).
+
+**Reading.**
+
+1. *No generalization gap.* Dev scores at least as well as matched training changes on every measure. What the policy fails on dev, it also fails in training.
+2. *The target chord decides most of the result.* On dev and train alike, five target chords never sound right (Am, C#m, Dm7, E, Em: 0%) and six more stay under 12% (A, F, Dm, Fmaj7, Amaj7, F#m), while six sound right 99 to 100% of the time (C, C7, Cmaj7, Em7, A7, Csus4). Every chord with the middle finger on the G string is in the failing group (Dsus2 sounds right 41% of the time but is held only 3%); the other two, E and Em, both need fret 4 on the C string. Am, one finger and no arm move, fails every time.
+3. *This revises the reading of the first runs.* "Failures are mostly stray contact" holds for chords the policy has learned. But about 12 of the 26 chords it never learns, and that is the largest single loss. For the chords it has learned, timing is not the limit: C, C7 and Cmaj7 are ready within 0.221 s about 80 to 100% of the time.
+4. *Arm move and finger count overlap with this.* 23 of dev's 43 arm-move changes go to one of those 12 chords, against 3 of the 23 changes without an arm move. Part of the arm-move gap (sound 31% against 70%) is the target chord, not the arm move.
+5. *Seeds learn different chords.* The large spread on G (65.6% ± 56.8), Gsus2, Dsus2 and Caug means a seed either finds a chord or does not, which points at exploration.
+
+**Next** (proposed, to decide with Ekta): read the per-finger diagnostics for the changes to Am already in the six `results.csv` files (is the middle finger off its string, on the wrong string, or blocked by the index finger?), then make one change for the next run aimed at that, for example sampling the failing target chords more often in training. This replaces the earlier proposal of a stronger unwanted-contact penalty as the first change. The pattern shows on the training split, so choosing a fix from it does not use the held-out split, which stays untouched.
+
+**Am diagnostics** (from the six `results.csv` files: all 23 changes into Am, three seeds). The middle fingertip sits 2.9 to 3.3 mm from its calibrated spot, so it does reach the G string at fret 2. But it presses correctly only 44 to 56% of the judged second, and unwanted contact is present 25 to 48% of it. The numbers barely change with the source chord, so each policy goes to the same wrong Am shape every time. Am fails on contact quality, not on reach: the same cause as the first runs' failures, much stronger. Before choosing the change for the next run, record which geoms the unwanted contact involves for Am (the C string, the fretboard, or another finger).
+
 ## Ideas from published work, not yet in
 
 Listed with sources in [final_report.md, section 7.7](final_report.md): telling the policy which finger presses which string, a two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, and look-ahead and tempo variation for songs. Each changes the reward or observation, so any of them must go in before the held-out evaluation.
