@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-11-30. Results so far are in [final_report.md](final_report.md) and the [hand-pose log](../experiments/hand_pose/README.md).
+Results: [final_report.md](final_report.md). Experiments: [experiment-plan-v3.md](experiment-plan-v3.md).
 
 ## This week
 
@@ -8,35 +8,11 @@ Updated 2026-11-30. Results so far are in [final_report.md](final_report.md) and
 - **Report, December 6**, 11:59 pm Pacific, PDF on Brightspace: six pages of written content, plus references and appendices. Draft: [report/report.md](report/report.md).
 - **Title:** *Learning to Play Ukulele with Robot Hands*.
 
-Order of work:
+Order of work: RL v3 and the timing stage, strumming RL, then held-out evaluation and the two-hand songs ([experiment-plan-v3.md](experiment-plan-v3.md)).
 
-1. RL scores from the three seeds on the development and training changes; the held-out changes once, after we agree the setup is frozen.
-2. Slides, with the RL numbers filled in.
-3. The report.
+## Chord list
 
-Fly Me to the Moon was recalibrated with a 10× stiffer arm on 2026-11-30: 41 of 69 changes on cue (was 24) and 98.2% of notes. The changes still late are limited by finger travel (hand-pose log, step 71).
-
-## How the chord list was reached
-
-The table was frozen on 2026-11-23 with **28 chords** ([chords/chord-table.md](chords/chord-table.md)), all with soft fingertip pad A: every open chord except D and Eb, plus barre Dsus2. All 28 pass the sound rule and the strict rule. The steps before the freeze:
-
-1. **Am7** (0 0 0 0) was added to check that calibration accepts a chord with no pressed strings. It adds changes where every finger lifts.
-2. **Failed chords were retried** using the contact measurements (hand-pose log, step 37). For Dm and Fm, the finger at the nut-side end of a shared fret landed on the fret-1 wire or the nut; a larger nut-side margin (6 mm, against 3 mm on the bridge side) fixed Dm. D and Dsus2 jam before the fingers reach the strings. Dsus2 later passed as a barre (one finger across two strings); D still fails, including with the big-hand fingerings in [research/ukulele-technique.md](research/ukulele-technique.md).
-3. **Barre chords** needed new code: one finger on several strings, the middle segment allowed to press, and a flat-finger target. Chosen to test:
-
-| Chord | Frets (G C E A) | Shape | Why |
-|---|---|---|---|
-| Gmaj7 | 0 2 2 2 | one finger across C, E, A at fret 2 | Same shape as Cm one fret lower |
-| Cm | 0 3 3 3 | one finger across C, E, A at fret 3 | Pairs with Gmaj7 |
-| Bb | 3 2 1 1 | index across E and A at fret 1, middle C2, ring G3 | Partial barre, very common |
-| B7 | 2 3 2 2 | index across all four strings at fret 2, middle C3 | Full barre within fret 3 |
-| D (barre form) | 2 2 2 0 | one finger across G, C, E at fret 2 | The big-hand fix for D |
-| Gm7 | 0 2 1 1 | index across E and A at fret 1, middle C2 | Small partial barre |
-| Eb | 0 3 3 1 | ring finger across C and E at fret 3, index A1 | The ring finger covers two strings |
-
-4. **Fret 4** was added because the songs need Em, Fmaj7, E and C#m. The ukulele model already had five frets, so only the policy's goal input changed (one-hot over frets 0 to 4, 20 numbers instead of 16). Bm, the barre E and B use fret 4 too and were tested with the barre chords.
-
-Barre chords get their own hand placement (two more forearm slides of up to 30 mm, `barre_place.py`). Fm was handled with the planner keeping fingers off the palm; E by spreading the pressing fingers slightly before landing. Barre chords were closed on 2026-11-23 (hand-pose log, step 55): the hand cannot bend its fingertip joint backward, which they need.
+Frozen 2026-11-23: 28 chords ([chords/chord-table.md](chords/chord-table.md)), every open chord except D and Eb plus barre Dsus2, all with soft fingertip pad A. Barre chords were closed because the hand cannot bend its fingertip joint backward (hand-pose log, step 55). Fret 4 is included, so the policy's goal input covers frets 0 to 4.
 
 ## Held-out chord changes
 

@@ -16,7 +16,10 @@
 #   ROLLOUTS sets rollouts per change (default 256); for SPLIT=train, ROLLOUTS=64 keeps it short.
 # SPLIT=dev scores the 66 development changes (as often as needed while tuning).
 # SPLIT=heldout scores the 66 final held-out changes: run it once, only after
-# the training setup is frozen. The train split (518 changes) takes longest.
+# the training setup is frozen. The train split (518 changes) takes longest. SPLIT=chordout scores the changes
+# into and out of the chords v3-chordout never saw.
+#   VARIANT: the condition the checkpoint was trained in (default v2); it must match, or the policy's inputs differ.
+#   SHIFT_MM: move the ukulele without telling the policy, "x y z" in mm, e.g. SHIFT_MM="0 2 0" (2 mm across).
 
 set -euo pipefail
 
@@ -32,4 +35,5 @@ cd "$PROJECT_DIR"
 echo "host: $(hostname)   commit: $(git rev-parse --short HEAD)   checkpoint: ${CHECKPOINT:?Set CHECKPOINT}"
 
 "$PY" scripts/rl_eval.py --checkpoint "$CHECKPOINT" --split "$SPLIT" --rollouts "${ROLLOUTS:-256}" \
+  --variant "${VARIANT:-v2}" --shift-mm ${SHIFT_MM:-0 0 0} \
   --output "outputs/rl-eval-$SPLIT-$SLURM_JOB_ID"

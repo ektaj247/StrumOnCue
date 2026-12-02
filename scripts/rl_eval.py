@@ -45,7 +45,10 @@ from strum.sound_rule import WINDOWS_S, sounds_right  # noqa: E402
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkpoint', type=Path, required=True)
-    parser.add_argument('--split', choices=['train', 'dev', 'heldout'], required=True)
+    parser.add_argument('--split', choices=['train', 'dev', 'heldout', 'chordout', 'all'], required=True)
+    parser.add_argument('--variant', default='v2', help='condition the policy was trained in (env_cfg.VARIANTS)')
+    parser.add_argument('--shift-mm', type=float, nargs=3, default=(0., 0., 0.), metavar=('X', 'Y', 'Z'),
+                        help='move the ukulele without telling the policy: along the strings, across, off the fretboard')
     parser.add_argument('--rollouts', type=int, default=256, help='rollouts per chord change')
     parser.add_argument('--period', type=float, default=3., help='seconds allowed per chord change')
     parser.add_argument('--seed', type=int, default=0)
@@ -58,7 +61,7 @@ def main():
     table = load_table()
     names = table['chord_names']
     todo = pairs(table, a.split)
-    cfg = make_fret_env_cfg(split=a.split, sound=True)
+    cfg = make_fret_env_cfg(split=a.split, sound=True, variant=a.variant)
     cfg.seed = a.seed
     per_batch = max(1, a.max_envs // a.rollouts)          # chord changes per batch
     cfg.scene.num_envs = min(len(todo), per_batch) * a.rollouts
@@ -72,6 +75,9 @@ def main():
     policy = runner.get_inference_policy(device=a.device)
     base = env.unwrapped
     term = base.command_manager.get_term('chord')
+    if any(a.shift_mm):
+        mdp.set_instrument_shift(base, torch.tensor(a.shift_mm) / 1000.)
+    chords = mdp._chords(base)
     steps = int(round(a.period / base.step_dt)) - 1      # stop before the target would change
     edges = torch.tensor(table['fret_edges'], device=a.device)
     goal_frets = torch.tensor([table['chords'][c]['frets'] for c in names], device=a.device, dtype=torch.float)
@@ -97,6 +103,7 @@ def main():
     ready_s = torch.full((n,), float('nan'), device=a.device)
     # Diagnostics over the judged window: which finger is missing, and why.
     finger_ok, pad_error, unwanted_steps, judged = zeros(4), zeros(4), zeros(), zeros()
+    press = zeros()          # weakest pressing force of the chord's fingers, summed over the judged window
     index = torch.arange(n, device=a.device) // a.rollouts
     window = None
     for begin in range(0, len(todo), per_batch):
@@ -116,6 +123,7 @@ def main():
         b_ended = torch.zeros(base.num_envs, dtype=torch.bool, device=a.device)
         b_finger, b_pad = torch.zeros(base.num_envs, 4, device=a.device), torch.zeros(base.num_envs, 4, device=a.device)
         b_unwanted, b_judged = torch.zeros(base.num_envs, device=a.device), torch.zeros(base.num_envs, device=a.device)
+        b_press = torch.zeros(base.num_envs, device=a.device)
         b_sound_win, b_sound_over = torch.zeros(base.num_envs, device=a.device), torch.zeros(base.num_envs, device=a.device)
         b_last_bad = torch.full((base.num_envs,), -1, dtype=torch.long, device=a.device)
         with torch.inference_mode():
@@ -132,6 +140,10 @@ def main():
                 b_pad += error.norm(dim=-1) * assigned * in_window[:, None]
                 b_unwanted += (state['unwanted'] >= mdp.FORCE_THRESHOLD) & in_window
                 b_judged += in_window
+                # Force of each assigned finger on its own string; the chord is as strong as its weakest press.
+                own = state['force'].gather(2, chords.string[term.target].clamp(min=0)[..., None])[..., 0]
+                weakest = torch.where(assigned, own, torch.full_like(own, float('inf'))).min(dim=1).values
+                b_press += torch.where(assigned.any(dim=1), weakest, torch.zeros_like(weakest)) * in_window
                 b_first = torch.where(ok & b_first.isnan(), torch.full_like(b_first, (step + 1) * base.step_dt), b_first)
                 b_ok += ok
                 sound_ok, sound_overflow = sound_now()
@@ -152,7 +164,7 @@ def main():
             window = w if window is None else min(window, w)
         for full, part in ((first_ok, b_first), (ok_steps, b_ok), (ended, b_ended), (held, b_held), (clean, b_clean),
                            (finger_ok, b_finger), (pad_error, b_pad), (unwanted_steps, b_unwanted), (judged, b_judged),
-                           (sound_held, b_sound_held), (sound_over, b_sound_over), (ready_s, b_ready)):
+                           (sound_held, b_sound_held), (sound_over, b_sound_over), (ready_s, b_ready), (press, b_press)):
             full[rows_here] = part[keep]
         print(f'scored changes {begin + 1}-{begin + len(batch)} of {len(todo)}', flush=True)
     window = window or 0
@@ -180,12 +192,14 @@ def main():
                      'reached': float((~first_ok[mine].isnan()).float().mean()),
                      'median_time_to_chord_s': round(float(first_ok[mine].nanmedian()), 2) if (~first_ok[mine].isnan()).any() else None,
                      'window_unwanted_fraction': round(float((unwanted_steps[mine] / scale[mine]).mean()), 3),
+                     'weakest_press_N': round(float((press[mine] / scale[mine]).mean()), 4),
                      'fingers': json.dumps(fingers)})
     with (a.output / 'results.csv').open('w', newline='') as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    summary = {'checkpoint': str(a.checkpoint), 'split': a.split, 'period_s': a.period, 'rollouts_per_pair': a.rollouts,
+    summary = {'checkpoint': str(a.checkpoint), 'split': a.split, 'variant': a.variant, 'shift_mm': list(a.shift_mm),
+               'weakest_press_N': float((press / scale).mean()), 'period_s': a.period, 'rollouts_per_pair': a.rollouts,
                'seed': a.seed, 'fretboard_rule': table['fretboard_rule'], 'force_threshold_N': mdp.FORCE_THRESHOLD,
                'required_hold_fraction': term.cfg.required_hold_fraction, 'hold_window_s': term.cfg.hold_window_s, 'hold_window_steps_judged': window,
                'sound_rule': 'strum/sound_rule.py', 'sound_held': float(sound_held.float().mean()),

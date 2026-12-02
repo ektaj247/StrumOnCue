@@ -1,12 +1,10 @@
 # Risks and trade-offs of the main choices
 
-One entry per major design choice: what we chose and why, what it gains, what it costs, how it affects the RL work, and which side weighs more. The entries were written as the choices were made (mostly 2026-11-21 to 11-23); the dated log at the bottom records what changed since.
-
-Where things stand now (2026-11-30): the RL task has moved to the human-like grip and the frozen 26-chord table, with scripted arm placement ([rl-fretting.md](rl-fretting.md)). Entries that say a choice is "not in the RL scene yet" describe the state before that move.
+One entry per major design choice: what it gains, what it costs, and its effect on the RL work. Written 2026-11-21 to 23; since then the RL task has moved to the human-like grip and the frozen table ([rl-fretting.md](rl-fretting.md)).
 
 ## Summary
 
-"Heavier side" is our judgement at the time each entry was written, with about twelve days left before the demo.
+"Heavier side": which outweighs the other.
 
 | # | Choice | Main reward | Main risk | Heavier side |
 |---|---|---|---|---|
@@ -23,7 +21,6 @@ Where things stand now (2026-11-30): the RL task has moved to the human-like gri
 | 11 | Fixed fingerings | Exact, interpretable targets; physics-checked | They shape RL's reward | **Reward** |
 | 12 | Songs as evaluation | Long-horizon held-out tests; the demo's appeal | Six of seven need unfinished chords | **Balanced**: reward if limited to frozen chords |
 | 13 | In-memory code; reuse of calibrations | Fast experiments without touching the project | Drift; mixed settings in one table | **Reward** for now; risk grows at adoption |
-| 14 | Schedule | | Chord work crowds out RL results | **Risk heavier**: freeze the chord list soon |
 
 ## 1. Human-like grip (palm up under the neck, ukulele upright)
 
@@ -235,29 +232,3 @@ So the rule is stricter than reality on contacts that do not change the sound, a
 **Rewards.** Fast iteration without touching the project; every patch checks it still applies.
 
 **Heavier side.** Reward now; the risk grows when porting to `strum/`.
-
-## 14. Schedule (most important)
-
-The project is judged on robot manipulation results, and the core RL results are still open: Run 2 (the fix for G) has no results yet, there is no timing (deadline) in the RL task, H1 is not started, and no held-out evaluation exists. The chord, barre and song work all happen before RL retraining on a new table. Twelve days remain.
-
-**Decided 2026-11-22:** chord list freezes on November 24.
-
-**Recommendation (made 2026-11-21):** time-box the chord list (for example: freeze by November 24 with whatever passes), build the single chord table once, and spend the remaining days on RL training and the held-out evaluation. Chords that do not pass by the freeze go to future work or the stretch set; songs use only frozen chords. To be decided together.
-
-**Heavier side.** Risk heavier: freeze the chord list soon.
-
-## Log
-
-- 2026-11-21: document created, covering choices up to the palm-exception test.
-- 2026-11-21: palm exception measured: Fm 0.22 N, Eb 22.9 N against the palm; entry 6 updated.
-- 2026-11-21: rewards and the heavier side added to every entry .
-- 2026-11-22: freeze date set (November 24); barre hand placement approved (adds two forearm slides for barre chords: entries 3 and 10); Fm sequence approved (entry 6).
-- 2026-11-22: first barre physics run void (wrist in the floor plane); floor lowered in the barre seed, static check judges floor contact (entry 10).
-- 2026-11-23: barre physics with the floor out of reach: barre Dsus2 passes, 13 fail; in every failure the barre finger presses at most one of its strings (entry 10). Floor removed from all physics scenes; RL ground plane checked, 99 mm clear.
-- 2026-11-23: barre chords closed: the hand lacks a fingertip joint that bends backward on its own (controlled test, 1 vs 6 of 14); demo uses song parts without barre chords (entry 10). Published work collected in [research/published-work.md](research/published-work.md).
-- 2026-11-23: strict rule compared with what makes a real chord sound (entry 6): stricter on harmless contacts, far more lenient on force; a sound-rule score proposed alongside.
-- 2026-11-23: Gmaj7 clean of unwanted contact after idle-finger fixes, but its fingertip end lifts under load (weak coupled fingertip actuation); soft pads tested (pad A safe for open chords, no barre accepted).
-- 2026-11-23: sound rule adopted as the main score, strict rule second (entry 6). Chord table frozen with soft fingertip pad A: 28 chords, the same as with hard fingertips. *Risk:* every later result (chord changes, RL, songs) must use the same pad, or the table no longer applies; the RL scene does not have it yet.
-- 2026-11-29: measures redesigned (entry 6). Stiffer arm motors need the chords calibrated again (holds depend on the arm's compliance). The 60 s hold never caught a trial the 10 s screen passed (285 trials): 10 s for new runs. Contact strumming built as an experiment: pluck forces 1–12 N and real mutes, notes 96–100%.
-- 2026-11-29 (later): all demo songs recorded. Changes without an arm move: 75/75 on cue; with one: 23/112 at default settings, so the arm placement move is the main difficulty for the scripted player (and the test factor to report for RL). Fly Me to the Moon (177 ms per arm-moving change) is the open case.
-- 2026-11-30: Fly Me to the Moon recalibrated with a x10 stiffer arm: 41/69 changes on cue (was 24), notes 98.2%; x30 is worse. The remaining late changes are finger-limited (Dm7→G7 about 300 ms against 177). RL: three seeds trained; the evaluation now scores the sound rule and ready time, but those sensors have not run on CARC yet, so the first evaluation with them is also their test.

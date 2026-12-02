@@ -1,6 +1,7 @@
 """Checks of the RL environment's contact bookkeeping. Run before training.
 
-    python scripts/rl_selfcheck.py            # GPU if present, else CPU
+    python scripts/rl_selfcheck.py                        # GPU if present, else CPU
+    python scripts/rl_selfcheck.py --variant v3-residual    # an experiment condition
 
 1. Holding each chord's calibrated command keeps the chord correct.
 2. Changing the target inside an env step changes the verdict at once.
@@ -8,6 +9,7 @@
 4. A contact that exists only between policy steps is still counted.
 5. More hand contacts than the sensor keeps is reported, not ignored.
 """
+import argparse
 import sys
 from pathlib import Path
 
@@ -23,8 +25,11 @@ from strum.rl.chords import load_table  # noqa: E402
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--variant', default='v2')
+    a = parser.parse_args()
     device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
-    cfg = make_fret_env_cfg()
+    cfg = make_fret_env_cfg(variant=a.variant)
     cfg.scene.num_envs = 2 * len(load_table()['chords'])      # every chord held twice
     cfg.events['reset_to_chord'].params['noise'] = 0.
     cfg.episode_length_s = 1e6
@@ -104,6 +109,19 @@ def main():
     state = mdp.contact_state(env)
     mdp._measure = original
     check('5 sensor overflow is reported and fails the chord', bool(state['overflow'].all() and not state['chord_ok'].any()))
+
+    # 6. A hidden shift moves the ukulele (and its strings) but not what the policy observes.
+    seen_before = mdp.pad_positions(env, observed=True).clone()
+    true_before = mdp.pad_positions(env).clone()
+    shift = torch.tensor([0., .002, 0.], device=device)
+    mdp.set_instrument_shift(env, shift)
+    env.sim.forward()
+    seen_after, true_after = mdp.pad_positions(env, observed=True), mdp.pad_positions(env)
+    moved = float((true_before - true_after - shift).abs().max())
+    hidden = float((seen_after - seen_before).abs().max())
+    mdp.set_instrument_shift(env, torch.zeros(3, device=device))
+    check('6 hidden instrument shift', moved < 1e-5 and hidden < 1e-5,
+          f'true frame off by {moved * 1000:.4f} mm, observed frame moved {hidden * 1000:.4f} mm')
 
     env.close()
     print('SELF-CHECK', 'FAILED: ' + ', '.join(failures) if failures else 'PASSED', f'({device})')

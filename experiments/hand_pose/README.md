@@ -263,6 +263,8 @@ Dates are 2026-11-19 to 2026-11-21. Runs are folders under `outputs/hand-pose/`.
 
     **Kept: x10, settle 0.1 s: 41 of 69 changes on cue (was 24), 98.2% of notes right (was 97.1%); the video is re-recorded with it.** Every change without an arm move is on cue (13/13); 28 of 56 arm-moving ones. Stiffer still (x30) is worse, and more feed-forward or a longer settle cuts the fingers' or the stroke's time. The changes still late all move the arm and need 210–320 ms against 177 ms (77 ms once 0.1 s is kept for settling); the most common is Dm7→G7 (12 times, 311 ms at x10, 303 ms at x30), so with a stiff arm the limit is the fingers' travel, as for Viva la Vida's C→Dsus2. A shared arm placement for chords that follow each other (step 61's idea) or a slower tempo are what is left.
 
+72. **How hard the hand can press (`force_probe.py`, 2026-12-02).** Each calibrated chord held, then the pressing fingers pushed further (knuckle +0.05 to +0.3 rad, fingertip tendon twice that). 22 of 26 RL chords still sound right at 1 N or more, up to 5.9 N (C7); only Am (0.53 N), A (0.48 N), Fmaj7 (0.86 N) and Dsus2 (0.98 N) stay below. Pushed too far, the fingertip slides off and other parts touch. The force a chord tolerates predicts whether RL v2 learns it (Spearman 0.57 against the v2 sound score, permutation p = 0.002). The most fragile, Am and A, have the middle finger on G2, the kind-2 failures; Em, a kind-1 failure, is robust (2.6 N). Results: `outputs/force-probe/summary.json`.
+
 ## Lessons
 
 - Write paths relative and with forward slashes from the start: a file made on Windows with `os.path.relpath` will not load on Linux (step 70).

@@ -1,8 +1,8 @@
 # RL for the fretting hand
 
-A PPO policy learns to move the fretting fingers from one chord to the next. This page describes the task, the success rule, the reward, the checks we ran and the training runs. How the jobs run on CARC and how results are scored is in [experiment-design.md](experiment-design.md).
+A PPO policy moves the fretting fingers from one chord to the next. CARC jobs and scoring: [experiment-design.md](experiment-design.md). Tables: [rl-results.md](rl-results.md). Next runs: [experiment-plan-v3.md](experiment-plan-v3.md).
 
-**Status (2026-11-30).** The task runs on the human-like setup. The smoke test passed and three seeds are trained. The self-check during the smoke test showed that the policy's range for the coupled fingertip tendon (0 to 2) left out most chords' holding commands (2.0 to 2.67), so the range now covers the actuators' full span (commit `c4e1cc9` on `jith`, which also fixes a crash in the batched evaluation). First results on the 66 development changes (strict rule, three seeds): held 0.41, clean 0.10 on average. The fingers are almost always on the right string and fret; stray contact is what fails most changes (run log below). These evaluations predate the sound rule in `rl_eval.py`; re-scoring the same checkpoints gives the main score.
+**Status (2026-12-01).** v2, three seeds: dev sound 44.7%, matched training changes 41.4% (no generalization gap); 12 of 26 chords never learned. Details in the run log.
 
 The fretting hand is a modified Shadow Hand: the upstream left hand with each finger's two outer joints (J1 and J2) coupled. Results are for that model.
 
@@ -154,6 +154,25 @@ Mean over seeds, ± the spread between seeds. Sound on dev by seed: 52.9% (seed 
 
 **Am diagnostics** (from the six `results.csv` files: all 23 changes into Am, three seeds). The middle fingertip sits 2.9 to 3.3 mm from its calibrated spot, so it does reach the G string at fret 2. But it presses correctly only 44 to 56% of the judged second, and unwanted contact is present 25 to 48% of it. The numbers barely change with the source chord, so each policy goes to the same wrong Am shape every time. Am fails on contact quality, not on reach: the same cause as the first runs' failures, much stronger. Before choosing the change for the next run, record which geoms the unwanted contact involves for Am (the C string, the fretboard, or another finger).
 
+## v3 conditions (2026-12-02)
+
+Built in `strum/rl` and selected with `VARIANT` in the CARC jobs ([experiment-plan-v3.md](experiment-plan-v3.md)):
+
+| Variant | Change |
+|---|---|
+| v3-assign | Policy input: each finger's pad-to-target vector and whether it is used (16) |
+| v3-touch | Policy input: fingertip contact forces, ±20% gain error and 0.02 N noise (21) |
+| v3-posture | Reward toward the calibrated finger joint angles (weight 1, σ 0.3 rad) |
+| v3-residual | Action = calibrated finger command + correction (±0.3 rad, tendon ±0.5) |
+| v3-arm | Five more actions: corrections to the scripted arm placement (±10 mm, ±0.1 rad) |
+| v3-chordout | Trained without Em7, Csus4, G, Dm; scored with `--split chordout` |
+
+Combinations with `+`, e.g. `v3-touch+posture`. Checked locally (RTX 4060): the self-check passes for every condition, a zero correction holds all 26 chords in v3-residual and v3-arm, and each trains and evaluates.
+
+**Hidden instrument shift** (`rl_eval.py --shift-mm x y z`; self-check 6): the ukulele moves, the policy's inputs stay in the old frame. Calibrated holds under a shift: 26/26 at 2 mm along the strings, 22/26 at 1 mm off the fretboard, 20/26 at 1 mm across, 6/26 at 2 mm across.
+
+**Pressing force:** every evaluation now reports each rollout's weakest press (`weakest_press_N`).
+
 ## Ideas from published work, not yet in
 
-Listed with sources in [final_report.md, section 7.7](final_report.md): telling the policy which finger presses which string, a two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, and look-ahead and tempo variation for songs. Each changes the reward or observation, so any of them must go in before the held-out evaluation.
+A two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, look-ahead and tempo variation for songs ([final_report.md](final_report.md), RL). Telling the policy which finger goes where is v3-assign.

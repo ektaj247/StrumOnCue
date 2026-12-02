@@ -46,8 +46,36 @@ def _sound_sensors():
                  for name in SOUND_SENSORS)
 
 
-def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = False) -> ManagerBasedRlEnvCfg:
-    """sound: add the sensors the sound rule reads (scripts/rl_eval.py); training does not use them."""
+# Experiment conditions (docs/experiment-plan-v3.md). Each is v2 plus the listed changes.
+VARIANTS = {
+    'v2': {},
+    'v3-assign': {'assign': True},        # policy sees each finger's pad-to-target vector
+    'v3-touch': {'touch': True},          # policy sees noisy fingertip contact forces
+    'v3-posture': {'posture': True},      # reward toward the calibrated finger joint angles
+    'v3-residual': {'residual': True},    # action = calibrated finger command + correction
+    'v3-arm': {'arm': True},              # policy also corrects the scripted arm placement
+    'v3-chordout': {'chordout': True},    # trained without CHORD_OUT (combine with others in v3-full)
+}
+
+
+def variant_options(variant: str) -> dict:
+    """Options for a variant name; '+' combines, e.g. 'v3-touch+posture'."""
+    options = {}
+    for part in variant.split('+'):
+        name = part if part.startswith('v') else 'v3-' + part
+        if name not in VARIANTS:
+            raise ValueError(f'Unknown variant {part!r}; known: {sorted(VARIANTS)}')
+        options.update(VARIANTS[name])
+    return options
+
+
+def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = False,
+                      variant: str = 'v2') -> ManagerBasedRlEnvCfg:
+    """sound: add the sensors the sound rule reads (scripts/rl_eval.py); training does not use them.
+    variant: an experiment condition from VARIANTS (the evaluation must use the variant the policy was trained in)."""
+    opt = variant_options(variant)
+    if opt.get('chordout') and split == 'train':
+        split = 'train-chordout'
     actor = {
         'joint_pos': ObservationTermCfg(func=mdp.joint_pos, noise=Unoise(n_min=-.005, n_max=.005)),
         'joint_vel': ObservationTermCfg(func=mdp.joint_vel, noise=Unoise(n_min=-.05, n_max=.05)),
@@ -55,6 +83,10 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
         'goal': ObservationTermCfg(func=mdp.goal_frets),
         'actions': ObservationTermCfg(func=base_mdp.last_action),
     }
+    if opt.get('assign'):
+        actor['assignment'] = ObservationTermCfg(func=mdp.assignment)
+    if opt.get('touch'):
+        actor['touch'] = ObservationTermCfg(func=mdp.touch)
     critic = {**actor,
               'targets': ObservationTermCfg(func=mdp.privileged_targets),
               'contacts': ObservationTermCfg(func=mdp.privileged_contacts)}
@@ -65,9 +97,10 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
                        sensors=_sensors() + (_sound_sensors() if sound else ())),
         observations={'actor': ObservationGroupCfg(actor, enable_corruption=not play),
                       'critic': ObservationGroupCfg(critic, enable_corruption=False)},
-        actions={'fingers': mdp.FretActionCfg(entity_name='hand')},
+        actions={'fingers': mdp.FretActionCfg(entity_name='hand', residual=bool(opt.get('residual')),
+                                              arm=bool(opt.get('arm')))},
         commands={'chord': mdp.ChordCommandCfg(resampling_time_range=(2.5, 3.5), split=split,
-                                               hold_probability=.25 if split == 'train' and not play else 0.)},
+                                               hold_probability=.25 if split.startswith('train') and not play else 0.)},
         events={'reset_to_chord': EventTermCfg(func=mdp.reset_to_chord, mode='reset',
                                                params={'noise': 0. if play else .02})},
         rewards={
@@ -91,6 +124,8 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
         decimation=5,
         episode_length_s=9.,
     )
+    if opt.get('posture'):
+        cfg.rewards['posture'] = RewardTermCfg(func=mdp.posture, weight=1., params={'std': .3})
     cfg.scene.entities = {'hand': hand_cfg(), 'ukulele': ukulele_cfg()}
     if play:
         cfg.episode_length_s = int(1e9)

@@ -3,11 +3,13 @@
 | Document | Contents |
 |---|---|
 | [report/report.md](report/report.md) | The final report draft |
-| [final_report.md](final_report.md) | Project notes behind the report: status, method details, results, presentation plan and changelog |
+| [experiment-plan-v3.md](experiment-plan-v3.md) | Next experiments: fretting v3, timing stage, strumming RL, the compositional generalization levels |
+| [final_report.md](final_report.md) | Project notes: status, scripted-player results, changelog |
+| [rl-results.md](rl-results.md) | RL results tables (made by `scripts/rl_results.py`) |
 | [manipulation.md](manipulation.md) | How each part of the project relates to robot manipulation |
 | [experiment-design.md](experiment-design.md) | The RL experiment end to end: what runs on CARC, how results come back and how they are scored |
 | [rl-fretting.md](rl-fretting.md) | The RL task for the fretting hand: observations, reward, checks and run log |
-| [roadmap.md](roadmap.md) | Plan for the last week, and how the chord list and songs were chosen |
+| [roadmap.md](roadmap.md) | Deadlines, chord list, songs and the demo set |
 | [risks.md](risks.md) | Risks and trade-offs of the main design choices |
 | [benchmark-v2.md](benchmark-v2.md) | Draft of the next benchmark: demo patterns and tempos, chord-change windows, test factors |
 | [chords/chord-table.md](chords/chord-table.md) | The frozen table of 28 chords, with scores per chord and every chord diagram |

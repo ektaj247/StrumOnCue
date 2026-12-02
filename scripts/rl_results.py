@@ -57,8 +57,11 @@ def load(folder):
     match = re.search(r'strum_fret[/\\]([^/\\]+)[/\\]model_(\d+)', summary['checkpoint'])
     run = match.group(1) if match else Path(summary['checkpoint']).parent.name
     seed = re.search(r's(\d+)$', run)
+    setup = re.sub(r'-s\d+$', '', run.split('_', 2)[-1])
+    if any(summary.get('shift_mm') or []):          # hidden instrument shift: a separate condition
+        setup += ' shift ' + ' '.join(f'{v:g}' for v in summary['shift_mm']) + ' mm'
     return {'folder': str(folder), 'run': run, 'iteration': int(match.group(2)) if match else None,
-            'setup': re.sub(r'-s\d+$', '', run.split('_', 2)[-1]), 'seed': seed.group(1) if seed else run,
+            'setup': setup, 'seed': seed.group(1) if seed else run,
             'split': summary['split'], 'summary': summary, 'pairs': pairs}
 
 

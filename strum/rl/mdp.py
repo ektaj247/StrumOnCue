@@ -21,6 +21,8 @@ if TYPE_CHECKING:
     from mjlab.envs import ManagerBasedRlEnv
 
 FORCE_THRESHOLD = .01       # N; same threshold as the scripted evaluation
+ARM_JOINTS = ('lh_slide', 'lh_shift', 'lh_lift', 'lh_WRJ1', 'lh_WRJ2')
+POSTURE_JOINTS = tuple(f'lh_{f}J{j}' for f in FINGERS for j in (4, 3, 2, 1))
 STRING_SENSORS = tuple(f'tip_string_{s}' for s in 'GCEA')
 NECK_SENSOR = 'tip_neck'
 HAND_SENSOR = 'hand_contacts'
@@ -97,6 +99,14 @@ class FretActionCfg(ActionTermCfg):
     control range. Was (0, 2) for the palm-down hand; in the human-like grip 24 of
     the 26 chords hold with a tendon command between 2.0 and 2.67, so a narrower
     range left them out of the policy's reach (found 2026-11-30, self-check 1)."""
+    residual: bool = False
+    """v3-residual: the action is a correction to the target chord's calibrated finger command."""
+    residual_scale: tuple[float, float] = (.3, .5)
+    """Largest correction: finger joints (rad), coupled-distal tendons."""
+    arm: bool = False
+    """v3-arm: five more actions, corrections to the scripted arm placement (slide, shift, lift, wrist)."""
+    arm_scale: tuple[float, float] = (.01, .1)
+    """Largest arm correction: slides (m), wrist joints (rad)."""
 
     def build(self, env: ManagerBasedRlEnv) -> 'FretAction':
         return FretAction(self, env)
@@ -116,12 +126,25 @@ class FretAction(ActionTerm):
         low = torch.cat([limits[:, 0], torch.full((len(ACTION_TENDONS),), cfg.tendon_range[0], device=self.device)])
         high = torch.cat([limits[:, 1], torch.full((len(ACTION_TENDONS),), cfg.tendon_range[1], device=self.device)])
         self._offset, self._scale = (high + low) / 2, (high - low) / 2
+        n_fingers = len(ACTION_JOINTS) + len(ACTION_TENDONS)
+        self._residual_scale = torch.tensor([cfg.residual_scale[0]] * len(ACTION_JOINTS)
+                                            + [cfg.residual_scale[1]] * len(ACTION_TENDONS), device=self.device)
+        # Arm correction: indices into the fixed (scripted) commands, and their scale.
+        self._arm_cols = torch.tensor([self._chords.fixed_names.index(j) for j in ARM_JOINTS], device=self.device)
+        self._arm_scale = torch.tensor([cfg.arm_scale[0]] * 3 + [cfg.arm_scale[1]] * 2, device=self.device)
+        self._n_fingers = n_fingers
         self._raw = torch.zeros(self.num_envs, self.action_dim, device=self.device)
         self._target = self._offset.repeat(self.num_envs, 1)
+        self._arm = torch.zeros(self.num_envs, len(ARM_JOINTS), device=self.device)
 
     @property
     def action_dim(self) -> int:
-        return len(ACTION_JOINTS) + len(ACTION_TENDONS)
+        return len(ACTION_JOINTS) + len(ACTION_TENDONS) + (len(ARM_JOINTS) if self.cfg.arm else 0)
+
+    def _calibrated(self) -> torch.Tensor:
+        """The target chord's calibrated finger command, [envs, 12]."""
+        target = self._env.command_manager.get_term(self.cfg.command_name).target
+        return torch.cat([self._chords.joint_cmd[target], self._chords.tendon_cmd[target]], dim=-1)
 
     @property
     def raw_action(self) -> torch.Tensor:
@@ -132,25 +155,44 @@ class FretAction(ActionTerm):
         return self._target
 
     def to_action(self, command: torch.Tensor) -> torch.Tensor:
-        """Inverse of the action map (used by the scripted check)."""
-        return (command - self._offset) / self._scale
+        """Inverse of the finger action map (used by the scripted check); arm corrections zero."""
+        if self.cfg.residual:
+            fingers = (command - self._calibrated()) / self._residual_scale
+        else:
+            fingers = (command - self._offset) / self._scale
+        if self.cfg.arm:
+            fingers = torch.cat([fingers, torch.zeros(len(fingers), len(ARM_JOINTS), device=self.device)], dim=-1)
+        return fingers
 
     def process_actions(self, actions: torch.Tensor) -> None:
         self._raw[:] = actions
-        wanted = self._offset + self._scale * actions.clamp(-1., 1.)
+        a = actions.clamp(-1., 1.)
+        fingers = a[:, :self._n_fingers]
+        if self.cfg.residual:
+            wanted = self._calibrated() + self._residual_scale * fingers
+        else:
+            wanted = self._offset + self._scale * fingers
         self._target[:] = self.cfg.ema_alpha * wanted + (1. - self.cfg.ema_alpha) * self._target
+        if self.cfg.arm:
+            self._arm[:] = (self.cfg.ema_alpha * self._arm_scale * a[:, self._n_fingers:]
+                            + (1. - self.cfg.ema_alpha) * self._arm)
 
     def apply_actions(self) -> None:
         split = len(ACTION_JOINTS)
         self._entity.set_joint_position_target(self._target[:, :split], joint_ids=self._joint_ids)
         self._entity.set_tendon_len_target(self._target[:, split:], tendon_ids=self._tendon_ids)
         target = self._env.command_manager.get_term(self.cfg.command_name).target
-        self._entity.set_joint_position_target(self._chords.fixed_cmd[target], joint_ids=self._fixed_ids)
+        fixed = self._chords.fixed_cmd[target]
+        if self.cfg.arm:
+            fixed = fixed.clone()
+            fixed[:, self._arm_cols] += self._arm
+        self._entity.set_joint_position_target(fixed, joint_ids=self._fixed_ids)
 
     def reset(self, env_ids: torch.Tensor | slice | None = None) -> None:
         if env_ids is None:
             env_ids = slice(None)
         self._raw[env_ids] = 0.
+        self._arm[env_ids] = 0.
         # Start from the command that holds the chord the hand was reset into.
         start = self._env.command_manager.get_term(self.cfg.command_name).source[env_ids]
         self._target[env_ids] = torch.cat([self._chords.joint_cmd[start], self._chords.tendon_cmd[start]], dim=-1)
@@ -316,13 +358,42 @@ def _chords(env: ManagerBasedRlEnv) -> ChordTable:
     return env._strum_chords
 
 
-def pad_positions(env: ManagerBasedRlEnv) -> torch.Tensor:
-    """Fingertip pad markers in the instrument frame, [envs, 4, 3]."""
+def pad_positions(env: ManagerBasedRlEnv, observed: bool = False) -> torch.Tensor:
+    """Fingertip pad markers in the instrument frame, [envs, 4, 3].
+
+    observed: relative to where the policy believes the instrument is. Differs from the true frame only when the
+    instrument has been shifted without telling the policy (set_instrument_shift); scoring always uses the true frame.
+    """
     hand = env.scene['hand']
     if not hasattr(env, '_strum_pad_ids'):
         env._strum_pad_ids = torch.tensor(hand.find_sites([f'pad_{f.lower()}' for f in FINGERS], preserve_order=True)[0], device=env.device)
     origin = env.scene['ukulele'].data.root_link_pos_w
+    if observed:
+        origin = origin - instrument_shift(env)
     return hand.data.site_pos_w[:, env._strum_pad_ids] - origin[:, None]
+
+
+def instrument_shift(env: ManagerBasedRlEnv) -> torch.Tensor:
+    """Current hidden shift of the ukulele per env, [envs, 3] (m)."""
+    if not hasattr(env, '_strum_shift'):
+        env._strum_shift = torch.zeros(env.num_envs, 3, device=env.device)
+    return env._strum_shift
+
+
+def set_instrument_shift(env: ManagerBasedRlEnv, shift: torch.Tensor) -> None:
+    """Move the ukulele by shift ([3] or [envs, 3], m, instrument frame) without telling the policy.
+
+    The physics and the scoring see the moved instrument; the policy's observations stay in the old frame.
+    The ukulele is a mocap body (mjlab's fixed-base entities), so its pose is data, not model: body_pos has no
+    effect. No reset event rewrites it, so the shift holds until set again.
+    """
+    ukulele = env.scene['ukulele']
+    if not hasattr(env, '_strum_ukulele_pose0'):
+        env._strum_ukulele_pose0 = torch.cat([ukulele.data.root_link_pos_w, ukulele.data.root_link_quat_w], dim=-1).clone()
+    shift = torch.as_tensor(shift, dtype=torch.float, device=env.device).expand(env.num_envs, 3)
+    # Written directly: mjlab 1.4's write_mocap_pose_to_sim adds a dimension the target does not have.
+    env.sim.data.mocap_pos[:, ukulele.indexing.mocap_id] = env._strum_ukulele_pose0[:, :3] + shift
+    instrument_shift(env)[:] = shift
 
 
 def _fingertip_order(sensor) -> list[int]:
@@ -450,7 +521,29 @@ def joint_vel(env: ManagerBasedRlEnv, scale: float = .1) -> torch.Tensor:
 
 
 def fingertip_pos(env: ManagerBasedRlEnv, scale: float = 20.) -> torch.Tensor:
-    return (pad_positions(env) * scale).flatten(1)
+    return (pad_positions(env, observed=True) * scale).flatten(1)
+
+
+def assignment(env: ManagerBasedRlEnv, scale: float = 20.) -> torch.Tensor:
+    """v3-assign: per finger, the vector from its pad to its target (zero if unused) and whether it is used.
+
+    In the frame the policy believes in, so a hidden instrument shift is not revealed."""
+    chords = _chords(env)
+    target = env.command_manager.get_term('chord').target
+    assigned = chords.assigned[target]
+    error = pad_positions(env, observed=True) - chords.pads[target]
+    return torch.cat([(error * assigned[..., None] * scale).flatten(1), assigned.float()], dim=1)
+
+
+def touch(env: ManagerBasedRlEnv, noise: float = .02, gain: float = .2) -> torch.Tensor:
+    """v3-touch: contact forces as a noisy fingertip touch sensor would report them (N, 0 to 2).
+
+    Per finger and string (16), each fingertip on the fretboard (4), all other hand contact (1). Each reading gets
+    a gain error up to ±gain and Gaussian noise of std `noise` N, in training and evaluation alike."""
+    state = contact_state(env)
+    force = torch.cat([state['force'].flatten(1), state['neck_force'], state['unwanted'][:, None]], dim=1)
+    force = force * (1. + gain * (2. * torch.rand_like(force) - 1.)) + noise * torch.randn_like(force)
+    return force.clamp(0., 2.)
 
 
 def goal_frets(env: ManagerBasedRlEnv) -> torch.Tensor:
@@ -490,6 +583,17 @@ def clear(env: ManagerBasedRlEnv, height: float = .015) -> torch.Tensor:
     up = (z / height).clamp(0., 1.)
     free = ~assigned
     return torch.where(free.any(dim=1), (up * free).sum(dim=1) / free.sum(dim=1).clamp(min=1), torch.ones_like(z[:, 0]))
+
+
+def posture(env: ManagerBasedRlEnv, std: float = .3) -> torch.Tensor:
+    """v3-posture: finger joint angles close to the target chord's calibrated pose (all four fingers)."""
+    hand = env.scene['hand']
+    if not hasattr(env, '_strum_posture_ids'):
+        env._strum_posture_ids = torch.tensor(hand.find_joints(POSTURE_JOINTS, preserve_order=True)[0], device=env.device)
+    ids = env._strum_posture_ids
+    target = env.command_manager.get_term('chord').target
+    error = hand.data.joint_pos[:, ids] - _chords(env).qpos[target][:, ids]
+    return torch.exp(-(error ** 2).mean(dim=1) / std ** 2)
 
 
 def correct_contacts(env: ManagerBasedRlEnv) -> torch.Tensor:

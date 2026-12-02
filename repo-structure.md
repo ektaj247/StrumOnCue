@@ -1,6 +1,6 @@
 # Repository structure
 
-Every folder and file, and what it is for. As of 2026-11-29. Generated files (`outputs/`, `logs/`) and private notes are listed at the end; only the outputs the demo, webpage and report need are in Git.
+Every folder and file, and what it is for. Generated files (`outputs/`, `logs/`) are listed at the end; only the outputs the demo and report need are in Git.
 
 Two code lines exist side by side until the human-like grip is adopted into the package (planned after the demo):
 
@@ -17,7 +17,7 @@ Two code lines exist side by side until the human-like grip is adopted into the 
 | `.gitignore`, `.gitmodules` | Ignored files; the Shadow Hand submodule |
 | `.vscode/` | Editor settings and two tasks: install requirements, run tests |
 | `external/mjlab_hand/` | Submodule: the Shadow Hand models (left and right) used by every scene |
-| `archive/` | Files no longer used or referred to, kept for the record: early palm-down scripts, superseded or rejected hand-pose scripts, old setup notes ([archive/README.md](archive/README.md)) |
+| `archive/` | Files no longer used: early palm-down scripts, superseded or rejected hand-pose scripts, old setup notes ([archive/README.md](archive/README.md)) |
 
 ## `strum/`: the project package
 

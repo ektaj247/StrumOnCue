@@ -79,6 +79,6 @@ Not in this round:
 
 - **Confirming final numbers in native MuJoCo**, which sees every contact (RL runs in MuJoCo Warp at 4 ms, calibration in native MuJoCo at 2 ms).
 - **A timing stage**, where the policy is given the deadline from the strum. Comparing goal formats (a timeline of upcoming notes against chord labels) and songs played by the learned hand both depend on it.
-- **Ideas from published work** ([final_report.md, section 7.7](final_report.md)).
+- **Ideas from published work** ([final_report.md](final_report.md), RL).
 
 The demo songs are played by the scripted player.

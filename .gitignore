@@ -31,6 +31,10 @@ outputs/strum-patterns/*/*
 !outputs/strum-patterns/final/summary.json
 !outputs/strum-patterns/benchmark/summary.json
 !outputs/strum-patterns/contact/summary.json
+# Force probe (hand-pose log, step 72)
+!outputs/force-probe/
+outputs/force-probe/*
+!outputs/force-probe/summary.json
 # RL evaluation scores (small; the run log and report quote them)
 !outputs/rl-eval-*/
 outputs/rl-eval-*/*
@@ -59,6 +63,9 @@ wandb/
 checkpoints/
 *.pt
 *.pth
+# trained policies the team shares (small)
+!outputs/rl-checkpoints/
+!outputs/rl-checkpoints/**/*.pt
 *.ckpt
 slurm-*.out
 slurm-*.err
