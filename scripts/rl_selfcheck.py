@@ -20,17 +20,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mjlab.envs import ManagerBasedRlEnv  # noqa: E402
 
 from strum.rl import mdp  # noqa: E402
-from strum.rl.env_cfg import make_fret_env_cfg  # noqa: E402
+from strum.rl.env_cfg import make_fret_env_cfg, set_physics_dt  # noqa: E402
 from strum.rl.chords import load_table  # noqa: E402
 
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--physics-dt', type=float, default=None,
+                        help='physics step in s (policy step stays 20 ms); 0.002 as in the two-hand scene')
     parser.add_argument('--variant', default='v2')
     a = parser.parse_args()
     device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
     cfg = make_fret_env_cfg(variant=a.variant)
     cfg.events.pop('instrument_shift', None)      # holds are checked on the ukulele where it belongs
+    if a.physics_dt:
+        set_physics_dt(cfg, a.physics_dt)
     cfg.scene.num_envs = 2 * len(load_table()['chords'])      # every chord held twice
     cfg.events['reset_to_chord'].params['noise'] = 0.
     cfg.episode_length_s = 1e6

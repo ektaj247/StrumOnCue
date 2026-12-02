@@ -38,7 +38,7 @@ from mjlab.rl import MjlabOnPolicyRunner, RslRlVecEnvWrapper  # noqa: E402
 
 from strum.rl import mdp  # noqa: E402
 from strum.rl.chords import ROOT, TABLE, load_table, pairs  # noqa: E402
-from strum.rl.env_cfg import SOUND_SENSORS, fret_ppo_cfg, make_fret_env_cfg  # noqa: E402
+from strum.rl.env_cfg import SOUND_SENSORS, fret_ppo_cfg, make_fret_env_cfg, set_physics_dt  # noqa: E402
 from strum.sound_rule import WINDOWS_S, sounds_right  # noqa: E402
 
 
@@ -46,6 +46,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkpoint', type=Path, required=True)
     parser.add_argument('--split', choices=['train', 'dev', 'heldout', 'chordout', 'all'], required=True)
+    parser.add_argument('--physics-dt', type=float, default=None,
+                        help='physics step in s (policy step stays 20 ms); 0.002 as in the two-hand scene')
     parser.add_argument('--variant', default='v2', help='condition the policy was trained in (env_cfg.VARIANTS)')
     parser.add_argument('--shift-mm', type=float, nargs=3, default=(0., 0., 0.), metavar=('X', 'Y', 'Z'),
                         help='move the ukulele without telling the policy: along the strings, across, off the fretboard')
@@ -63,6 +65,8 @@ def main():
     todo = pairs(table, a.split)
     cfg = make_fret_env_cfg(split=a.split, sound=True, variant=a.variant)
     cfg.events.pop('instrument_shift', None)      # shifts here come only from --shift-mm
+    if a.physics_dt:
+        set_physics_dt(cfg, a.physics_dt)
     cfg.seed = a.seed
     per_batch = max(1, a.max_envs // a.rollouts)          # chord changes per batch
     cfg.scene.num_envs = min(len(todo), per_batch) * a.rollouts
@@ -199,7 +203,7 @@ def main():
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    summary = {'checkpoint': str(a.checkpoint), 'split': a.split, 'variant': a.variant, 'shift_mm': list(a.shift_mm),
+    summary = {'checkpoint': str(a.checkpoint), 'split': a.split, 'variant': a.variant, 'shift_mm': list(a.shift_mm), 'physics_dt': a.physics_dt,
                'weakest_press_N': float((press / scale).mean()), 'period_s': a.period, 'rollouts_per_pair': a.rollouts,
                'seed': a.seed, 'fretboard_rule': table['fretboard_rule'], 'force_threshold_N': mdp.FORCE_THRESHOLD,
                'required_hold_fraction': term.cfg.required_hold_fraction, 'hold_window_s': term.cfg.hold_window_s, 'hold_window_steps_judged': window,

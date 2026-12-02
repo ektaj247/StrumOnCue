@@ -137,6 +137,16 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
     return cfg
 
 
+def set_physics_dt(cfg, dt):
+    """Run the physics at dt seconds per step with the policy still deciding every 20 ms (the two-hand scene runs
+    at 2 ms, which strumming needs; fretting trains at 4 ms)."""
+    step = cfg.sim.mujoco.timestep * cfg.decimation
+    cfg.decimation = round(step / dt)
+    if abs(cfg.decimation * dt - step) > 1e-9:
+        raise ValueError(f'{dt} s does not divide the {step} s policy step')
+    cfg.sim.mujoco.timestep = dt
+
+
 def fret_ppo_cfg() -> RslRlOnPolicyRunnerCfg:
     return RslRlOnPolicyRunnerCfg(
         actor=RslRlModelCfg(hidden_dims=(512, 256, 128), obs_normalization=True,
