@@ -55,6 +55,7 @@ VARIANTS = {
     'v3-residual': {'residual': True},    # action = calibrated finger command + correction
     'v3-arm': {'arm': True},              # policy also corrects the scripted arm placement
     'v3-chordout': {'chordout': True},    # trained without CHORD_OUT (combine with others in v3-full)
+    'v3-shift': {'shift': True},          # ukulele moved by a hidden random amount each training episode
 }
 
 
@@ -126,6 +127,10 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
     )
     if opt.get('posture'):
         cfg.rewards['posture'] = RewardTermCfg(func=mdp.posture, weight=1., params={'std': .3})
+    if opt.get('shift') and not play:
+        # Training only; evaluation sets shifts explicitly (rl_eval.py --shift-mm) and removes this event.
+        cfg.events['instrument_shift'] = EventTermCfg(func=mdp.random_instrument_shift, mode='reset',
+                                                      params={'max_mm': (2., 2., 1.)})
     cfg.scene.entities = {'hand': hand_cfg(), 'ukulele': ukulele_cfg()}
     if play:
         cfg.episode_length_s = int(1e9)

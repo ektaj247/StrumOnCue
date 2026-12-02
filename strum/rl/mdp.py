@@ -387,13 +387,24 @@ def set_instrument_shift(env: ManagerBasedRlEnv, shift: torch.Tensor) -> None:
     The ukulele is a mocap body (mjlab's fixed-base entities), so its pose is data, not model: body_pos has no
     effect. No reset event rewrites it, so the shift holds until set again.
     """
+    _write_shift(env, slice(None), torch.as_tensor(shift, dtype=torch.float, device=env.device).expand(env.num_envs, 3))
+
+
+def _write_shift(env: ManagerBasedRlEnv, env_ids, shift: torch.Tensor) -> None:
     ukulele = env.scene['ukulele']
-    if not hasattr(env, '_strum_ukulele_pose0'):
-        env._strum_ukulele_pose0 = torch.cat([ukulele.data.root_link_pos_w, ukulele.data.root_link_quat_w], dim=-1).clone()
-    shift = torch.as_tensor(shift, dtype=torch.float, device=env.device).expand(env.num_envs, 3)
+    if not hasattr(env, '_strum_ukulele_pos0'):
+        env._strum_ukulele_pos0 = (ukulele.data.root_link_pos_w - instrument_shift(env)).clone()
     # Written directly: mjlab 1.4's write_mocap_pose_to_sim adds a dimension the target does not have.
-    env.sim.data.mocap_pos[:, ukulele.indexing.mocap_id] = env._strum_ukulele_pose0[:, :3] + shift
-    instrument_shift(env)[:] = shift
+    env.sim.data.mocap_pos[env_ids, ukulele.indexing.mocap_id] = env._strum_ukulele_pos0[env_ids] + shift
+    instrument_shift(env)[env_ids] = shift
+
+
+def random_instrument_shift(env: ManagerBasedRlEnv, env_ids: torch.Tensor, max_mm=(2., 2., 1.)) -> None:
+    """v3-shift (reset event): move each restarted copy's ukulele by a new hidden random amount, uniform within
+    ±max_mm (along the strings, across, off the fretboard). The policy is not told; see set_instrument_shift."""
+    limit = torch.tensor(max_mm, device=env.device) / 1000.
+    shift = (2. * torch.rand(len(env_ids), 3, device=env.device) - 1.) * limit
+    _write_shift(env, env_ids, shift)
 
 
 def _fingertip_order(sensor) -> list[int]:

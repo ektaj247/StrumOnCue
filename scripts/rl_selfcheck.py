@@ -30,6 +30,7 @@ def main():
     a = parser.parse_args()
     device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
     cfg = make_fret_env_cfg(variant=a.variant)
+    cfg.events.pop('instrument_shift', None)      # holds are checked on the ukulele where it belongs
     cfg.scene.num_envs = 2 * len(load_table()['chords'])      # every chord held twice
     cfg.events['reset_to_chord'].params['noise'] = 0.
     cfg.episode_length_s = 1e6

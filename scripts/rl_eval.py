@@ -62,6 +62,7 @@ def main():
     names = table['chord_names']
     todo = pairs(table, a.split)
     cfg = make_fret_env_cfg(split=a.split, sound=True, variant=a.variant)
+    cfg.events.pop('instrument_shift', None)      # shifts here come only from --shift-mm
     cfg.seed = a.seed
     per_batch = max(1, a.max_envs // a.rollouts)          # chord changes per batch
     cfg.scene.num_envs = min(len(todo), per_batch) * a.rollouts

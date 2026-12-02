@@ -36,6 +36,8 @@ Every level reports two numbers side by side: success on the basic skills involv
 | v3-residual | Action = calibrated command + residual | Upper bound: learning, not physics | Every chord > 80%; slow changes remain those with an arm move |
 | v3-full | Best of the above combined | | |
 | v3-chordout | v3-full trained without Em7, Csus4, G, Dm | Level 2 | Those chords within 15 points of their v3-full score |
+| v3-shift | Ukulele moved by a hidden random amount each episode (±2 mm along and across, ±1 mm off the fretboard) | Practising with an uncertain object pose | Under a 2 mm hidden shift across the strings, sound +20 points over v2 |
+| v3-touch+shift | Both | Touch is what lets the policy correct | Under that shift, above v3-shift and v3-touch |
 
 A hypothesis holds if its prediction holds on dev and train with intervals excluding v2. The final policy is chosen on dev; the held-out split is then run once for v2 and that policy.
 
@@ -43,7 +45,7 @@ A hypothesis holds if its prediction holds on dev and train with intervals exclu
 
 | Test | How | Question |
 |---|---|---|
-| Hidden instrument shift | `rl_eval.py --shift-mm x y z`: the ukulele moves; the policy's inputs stay in the old frame | Does touch let a policy cope with an object that moved? The scripted player fails at 2 mm across |
+| Hidden instrument shift | `rl_eval.py --shift-mm x y z`: the ukulele moves; the policy's inputs stay in the old frame. v2, v3-touch, v3-shift and v3-touch+shift form a 2×2 (touch × trained with shifts) | Does touch let a policy cope with an object that moved? Calibrated holds: 6/26 at 2 mm across |
 | Pressing force | Every evaluation reports each rollout's weakest press | How close to the 1–3 N a real string needs? |
 | Force probe | `experiments/hand_pose/force_probe.py`: push each calibrated chord harder | Which placements stay right under force |
 | Arm control | v3-arm: the policy also corrects the scripted arm placement (5 more actions) | Can it make arm-moving changes faster? Run after v3-full |

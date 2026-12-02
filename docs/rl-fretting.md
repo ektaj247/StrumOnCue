@@ -166,6 +166,7 @@ Built in `strum/rl` and selected with `VARIANT` in the CARC jobs ([experiment-pl
 | v3-residual | Action = calibrated finger command + correction (±0.3 rad, tendon ±0.5) |
 | v3-arm | Five more actions: corrections to the scripted arm placement (±10 mm, ±0.1 rad) |
 | v3-chordout | Trained without Em7, Csus4, G, Dm; scored with `--split chordout` |
+| v3-shift | Training only: each episode the ukulele moves by a hidden random amount (±2 mm along and across, ±1 mm off the fretboard) |
 
 Combinations with `+`, e.g. `v3-touch+posture`. Checked locally (RTX 4060): the self-check passes for every condition, a zero correction holds all 26 chords in v3-residual and v3-arm, and each trains and evaluates.
 
