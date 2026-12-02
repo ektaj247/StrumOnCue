@@ -1,0 +1,426 @@
+<mujoco model="strum_geometry_v0">
+  <compiler angle="radian" meshdir="../external/mjlab_hand/src/mjlab_hand/robot/shadow_hand/xmls/assets" autolimits="true" />
+  <option cone="elliptic" impratio="10" timestep="0.002" gravity="2.53901483 9.47573236 0" integrator="implicitfast" />
+  <default>
+    <default class="left_hand">
+      <mesh scale="0.001 0.001 0.001" />
+      <joint axis="1 0 0" damping="0.05" armature="0.0002" frictionloss="0.01" />
+      <position forcerange="-1 1" />
+      <default class="wrist">
+        <joint damping="0.5" />
+        <default class="wrist_y">
+          <joint axis="0 -1 0" range="-0.523599 0.174533" />
+          <position kp="10" ctrlrange="-0.523599 0.174533" forcerange="-10 10" />
+        </default>
+        <default class="wrist_x">
+          <joint range="-0.698132 0.488692" />
+          <position kp="8" ctrlrange="-0.698132 0.488692" forcerange="-5 5" />
+        </default>
+      </default>
+      <default class="thumb">
+        <default class="thbase">
+          <joint axis="0 0 1" range="-1.0472 1.0472" />
+          <position kp="0.4" ctrlrange="-1.0472 1.0472" forcerange="-3 3" />
+        </default>
+        <default class="thproximal">
+          <joint axis="-1 0 0" range="0 1.22173" />
+          <position ctrlrange="0 1.22173" forcerange="-2 2" />
+        </default>
+        <default class="thhub">
+          <joint axis="-1 0 0" range="-0.20944 0.20944" />
+          <position kp="0.5" ctrlrange="-0.20944 0.20944" />
+        </default>
+        <default class="thmiddle">
+          <joint axis="0 -1 0" range="-0.698132 0.698132" />
+          <position kp="1.5" ctrlrange="-0.698132 0.698132" />
+        </default>
+        <default class="thdistal">
+          <joint range="-0.261799 1.5708" />
+          <position ctrlrange="-0.261799 1.5708" />
+        </default>
+      </default>
+      <default class="metacarpal">
+        <joint axis="0.573576 0 0.819152" range="0 0.785398" />
+        <position ctrlrange="0 0.785398" />
+      </default>
+      <default class="knuckle">
+        <joint axis="0 -1 0" range="-0.349066 0.349066" />
+        <position ctrlrange="-0.349066 0.349066" />
+      </default>
+      <default class="proximal">
+        <joint range="-0.261799 1.5708" />
+        <position ctrlrange="-0.261799 1.5708" />
+      </default>
+      <default class="middle_distal">
+        <joint range="0 1.5708" />
+        <position kp="0.5" ctrlrange="0 3.1415" />
+      </default>
+      <default class="plastic">
+        <geom solimp="0.5 0.99 0.0001" solref="0.005 1" />
+        <default class="plastic_visual">
+          <geom type="mesh" material="black" contype="0" conaffinity="0" group="2" />
+        </default>
+        <default class="plastic_collision">
+          <geom group="3" />
+        </default>
+      </default>
+    </default>
+    <default class="strum_right_hand">
+      <mesh scale="0.001 0.001 0.001" />
+      <joint axis="1 0 0" damping="0.05" armature="0.0002" frictionloss="0.01" />
+      <position forcerange="-1 1" />
+      <default class="strum_wrist">
+        <joint damping="0.5" />
+        <default class="strum_wrist_y">
+          <joint axis="0 1 0" range="-0.523599 0.174533" />
+          <position kp="10" ctrlrange="-0.523599 0.174533" forcerange="-10 10" />
+        </default>
+        <default class="strum_wrist_x">
+          <joint range="-0.698132 0.488692" />
+          <position kp="8" ctrlrange="-0.698132 0.488692" forcerange="-5 5" />
+        </default>
+      </default>
+      <default class="strum_thumb">
+        <default class="strum_thbase">
+          <joint axis="0 0 -1" range="-1.0472 1.0472" />
+          <position kp="0.4" ctrlrange="-1.0472 1.0472" forcerange="-3 3" />
+        </default>
+        <default class="strum_thproximal">
+          <joint range="0 1.22173" />
+          <position ctrlrange="0 1.22173" forcerange="-2 2" />
+        </default>
+        <default class="strum_thhub">
+          <joint range="-0.20944 0.20944" />
+          <position kp="0.5" ctrlrange="-0.20944 0.20944" />
+        </default>
+        <default class="strum_thmiddle">
+          <joint axis="0 -1 0" range="-0.698132 0.698132" />
+          <position kp="1.5" ctrlrange="-0.698132 0.698132" />
+        </default>
+        <default class="strum_thdistal">
+          <joint range="-0.261799 1.5708" />
+          <position ctrlrange="-0.261799 1.5708" />
+        </default>
+      </default>
+      <default class="strum_metacarpal">
+        <joint axis="0.573576 0 0.819152" range="0 0.785398" />
+        <position ctrlrange="0 0.785398" />
+      </default>
+      <default class="strum_knuckle">
+        <joint axis="0 -1 0" range="-0.349066 0.349066" />
+        <position ctrlrange="-0.349066 0.349066" />
+      </default>
+      <default class="strum_proximal">
+        <joint range="-0.261799 1.5708" />
+        <position ctrlrange="-0.261799 1.5708" />
+      </default>
+      <default class="strum_middle_distal">
+        <joint range="0 1.5708" />
+        <position kp="0.5" ctrlrange="0 3.1415" />
+      </default>
+      <default class="strum_plastic">
+        <geom solimp="0.5 0.99 0.0001" solref="0.005 1" />
+        <default class="strum_plastic_visual">
+          <geom type="mesh" material="strum_black" contype="0" conaffinity="0" group="2" />
+        </default>
+        <default class="strum_plastic_collision">
+          <geom group="3" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="black" specular="0.5" shininess="0.25" rgba="0.16355 0.16355 0.16355 1" />
+    <material name="gray" specular="0.0" shininess="0.25" rgba="0.80848 0.80848 0.80848 1" />
+    <material name="metallic" specular="0" shininess="0.25" rgba="0.9 0.9 0.9 1" />
+    <mesh class="left_hand" file="forearm_0.obj" />
+    <mesh class="left_hand" file="forearm_1.obj" />
+    <mesh class="left_hand" file="forearm_collision.obj" />
+    <mesh class="left_hand" file="wrist.obj" scale="-0.001 0.001 0.001" />
+    <mesh class="left_hand" file="palm.obj" scale="-0.001 0.001 0.001" />
+    <mesh class="left_hand" file="f_knuckle.obj" />
+    <mesh class="left_hand" file="f_proximal.obj" />
+    <mesh class="left_hand" file="f_middle.obj" />
+    <mesh class="left_hand" file="f_distal_pst.obj" />
+    <mesh class="left_hand" file="lf_metacarpal.obj" scale="-0.001 0.001 0.001" />
+    <mesh class="left_hand" file="th_proximal.obj" />
+    <mesh class="left_hand" file="th_middle.obj" />
+    <mesh class="left_hand" file="th_distal_pst.obj" />
+    <material name="strum_black" specular="0.5" shininess="0.25" rgba="0.16355 0.16355 0.16355 1" />
+    <material name="strum_gray" specular="0.0" shininess="0.25" rgba="0.80848 0.80848 0.80848 1" />
+    <material name="strum_metallic" specular="0" shininess="0.25" rgba="0.9 0.9 0.9 1" />
+    <mesh class="strum_right_hand" file="forearm_0.obj" name="strum_forearm_0" />
+    <mesh class="strum_right_hand" file="forearm_1.obj" name="strum_forearm_1" />
+    <mesh class="strum_right_hand" file="forearm_collision.obj" name="strum_forearm_collision" />
+    <mesh class="strum_right_hand" file="wrist.obj" name="strum_wrist" />
+    <mesh class="strum_right_hand" file="palm.obj" name="strum_palm" />
+    <mesh class="strum_right_hand" file="f_knuckle.obj" name="strum_f_knuckle" />
+    <mesh class="strum_right_hand" file="f_proximal.obj" name="strum_f_proximal" />
+    <mesh class="strum_right_hand" file="f_middle.obj" name="strum_f_middle" />
+    <mesh class="strum_right_hand" file="f_distal_pst.obj" name="strum_f_distal_pst" />
+    <mesh class="strum_right_hand" file="lf_metacarpal.obj" name="strum_lf_metacarpal" />
+    <mesh class="strum_right_hand" file="th_proximal.obj" name="strum_th_proximal" />
+    <mesh class="strum_right_hand" file="th_middle.obj" name="strum_th_middle" />
+    <mesh class="strum_right_hand" file="th_distal_pst.obj" name="strum_th_distal_pst" />
+  </asset>
+  <worldbody>
+    <light pos="0.2 -0.3 1" dir="0 0 -1" />
+    <body name="ukulele" pos="0 -.12 .12">
+      <geom name="neck" type="box" pos="0.1 0 -0.01" size="0.1 0.022 0.01" rgba=".36 .19 .09 1" />
+      <geom name="body_proxy" type="ellipsoid" pos=".29 0 -.035" size=".105 .075 .035" rgba=".62 .34 .14 1" />
+      <geom name="fret_visual_0" type="capsule" fromto="0 -0.022 0.0005 0 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_1" type="capsule" fromto="0.0213838868683 -0.022 0.0005 0.0213838868683 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_2" type="capsule" fromto="0.0415675883885 -0.022 0.0005 0.0415675883885 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_3" type="capsule" fromto="0.0606184657883 -0.022 0.0005 0.0606184657883 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_4" type="capsule" fromto="0.0786000996001 -0.022 0.0005 0.0786000996001 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="fret_visual_5" type="capsule" fromto="0.095572501855 -0.022 0.0005 0.095572501855 0.022 0.0005" size="0.0005" rgba=".65 .65 .65 1" contype="0" conaffinity="0" />
+      <geom name="string_G" type="capsule" fromto="0 -0.0145 0.0016 0.381 -0.02 0.0054" size="0.00045" rgba=".88 .88 .77 1" friction=".7 .01 .001" contype="2" conaffinity="9" />
+      <site name="target_G_1" pos="0.0183838868683 -0.0147653841936 0.00223335635197" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_G_2" pos="0.0385675883885 -0.0150567499636 0.00243466361122" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_G_3" pos="0.0576184657883 -0.0153317626295 0.00262467236219" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_G_4" pos="0.0756000996001 -0.0155913400205 0.00280401674142" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_G_5" pos="0.092572501855 -0.015836348452 0.00297329529409" size=".0008" rgba=".2 .7 .9 .35" />
+      <geom name="string_C" type="capsule" fromto="0 -0.00483333333333 0.0016 0.381 -0.00666666666667 0.0054" size="0.00045" rgba=".88 .88 .77 1" friction=".7 .01 .001" contype="2" conaffinity="9" />
+      <site name="target_C_1" pos="0.0183838868683 -0.00492179473121 0.00223335635197" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_C_2" pos="0.0385675883885 -0.00501891665454 0.00243466361122" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_C_3" pos="0.0576184657883 -0.00511058754316 0.00262467236219" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_C_4" pos="0.0756000996001 -0.00519711334016 0.00280401674142" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_C_5" pos="0.092572501855 -0.00527878281732 0.00297329529409" size=".0008" rgba=".2 .7 .9 .35" />
+      <geom name="string_E" type="capsule" fromto="0 0.00483333333333 0.0016 0.381 0.00666666666667 0.0054" size="0.00045" rgba=".88 .88 .77 1" friction=".7 .01 .001" contype="2" conaffinity="9" />
+      <site name="target_E_1" pos="0.0183838868683 0.00492179473121 0.00223335635197" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_E_2" pos="0.0385675883885 0.00501891665454 0.00243466361122" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_E_3" pos="0.0576184657883 0.00511058754316 0.00262467236219" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_E_4" pos="0.0756000996001 0.00519711334016 0.00280401674142" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_E_5" pos="0.092572501855 0.00527878281732 0.00297329529409" size=".0008" rgba=".2 .7 .9 .35" />
+      <geom name="string_A" type="capsule" fromto="0 0.0145 0.0016 0.381 0.02 0.0054" size="0.00045" rgba=".88 .88 .77 1" friction=".7 .01 .001" contype="2" conaffinity="9" />
+      <site name="target_A_1" pos="0.0183838868683 0.0147653841936 0.00223335635197" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_A_2" pos="0.0385675883885 0.0150567499636 0.00243466361122" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_A_3" pos="0.0576184657883 0.0153317626295 0.00262467236219" size=".0025" rgba="1 .2 .1 1" />
+      <site name="target_A_4" pos="0.0756000996001 0.0155913400205 0.00280401674142" size=".0008" rgba=".2 .7 .9 .35" />
+      <site name="target_A_5" pos="0.092572501855 0.015836348452 0.00297329529409" size=".0008" rgba=".2 .7 .9 .35" />
+    </body>
+    <body name="right_stage" gravcomp="1">
+      <inertial pos="0 0 0" mass=".1" diaginertia="1e-4 1e-4 1e-4" />
+      <joint name="right_stage_x" type="slide" axis="1 0 0" range="-1 1" damping="1" />
+      <joint name="right_stage_y" type="slide" axis="0 1 0" range="-1 1" damping="1" />
+      <joint name="right_stage_z" type="slide" axis="0 0 1" range="-1 1" damping="1" />
+      <body name="strum_rh_forearm" childclass="strum_right_hand" quat="0.0 0.7391149635174662 0.0 -0.6735792980077212" gravcomp="1" pos="0.6105776085582804 -0.1089999999975201 0.25237319672724223">
+        <joint name="right_swing" type="hinge" pos="0 0 0" axis="-0.9957050765461947 0.0 -0.09258185859085082" range="-1 1" damping=".5" armature=".01" />
+        <inertial mass="3" pos="0 0 0.09" diaginertia="0.0138 0.0138 0.00744" />
+        <geom class="strum_plastic_visual" mesh="strum_forearm_0" material="strum_gray" name="strum_rh_forearm_geom_0" />
+        <geom class="strum_plastic_visual" mesh="strum_forearm_1" name="strum_rh_forearm_geom_1" />
+        <geom class="strum_plastic_collision" type="mesh" mesh="strum_forearm_collision" name="strum_rh_forearm_geom_2" contype="4" conaffinity="1" />
+        <geom class="strum_plastic_collision" size="0.035 0.035 0.035" pos="0.01 0.0 0.181" quat="0.380188 0.924909 0 0" type="box" name="strum_rh_forearm_geom_3" contype="4" conaffinity="1" />
+        <body name="strum_rh_wrist" pos="0.01 0 0.21301" quat="1 0 0 1" gravcomp="1">
+          <inertial mass="0.1" pos="0 0 0.029" quat="0.5 0.5 0.5 0.5" diaginertia="6.4e-05 4.38e-05 3.5e-05" />
+          <joint class="strum_wrist_y" name="strum_rh_WRJ2" />
+          <geom class="strum_plastic_visual" mesh="strum_wrist" material="strum_metallic" name="strum_rh_wrist_geom_0" />
+          <geom size="0.0135 0.015" quat="0.499998 0.5 0.5 -0.500002" type="cylinder" class="strum_plastic_collision" name="strum_rh_wrist_geom_1" contype="4" conaffinity="1" />
+          <geom size="0.011 0.005" pos="-0.026 0 0.034" quat="1 0 1 0" type="cylinder" class="strum_plastic_collision" name="strum_rh_wrist_geom_2" contype="4" conaffinity="1" />
+          <geom size="0.011 0.005" pos="0.031 0 0.034" quat="1 0 1 0" type="cylinder" class="strum_plastic_collision" name="strum_rh_wrist_geom_3" contype="4" conaffinity="1" />
+          <geom size="0.0135 0.009 0.005" pos="-0.021 0 0.011" quat="0.923879 0 0.382684 0" type="box" class="strum_plastic_collision" name="strum_rh_wrist_geom_4" contype="4" conaffinity="1" />
+          <geom size="0.0135 0.009 0.005" pos="0.026 0 0.01" quat="0.923879 0 -0.382684 0" type="box" class="strum_plastic_collision" name="strum_rh_wrist_geom_5" contype="4" conaffinity="1" />
+          <body name="strum_rh_palm" pos="0 0 0.034" gravcomp="1">
+            <inertial mass="0.3" pos="0 0 0.035" quat="1 0 0 1" diaginertia="0.0005287 0.0003581 0.000191" />
+            <joint class="strum_wrist_x" name="strum_rh_WRJ1" />
+            <site name="strum_grasp_site" pos="0 -.035 0.09" group="4" />
+            <geom class="strum_plastic_visual" mesh="strum_palm" name="strum_rh_palm_geom_0" />
+            <geom size="0.031 0.0035 0.049" pos="0.011 0.0085 0.038" type="box" class="strum_plastic_collision" name="strum_rh_palm_geom_1" contype="4" conaffinity="1" />
+            <geom size="0.018 0.0085 0.049" pos="-0.002 -0.0035 0.038" type="box" class="strum_plastic_collision" name="strum_rh_palm_geom_2" contype="4" conaffinity="1" />
+            <geom size="0.013 0.0085 0.005" pos="0.029 -0.0035 0.082" type="box" class="strum_plastic_collision" name="strum_rh_palm_geom_3" contype="4" conaffinity="1" />
+            <geom size="0.013 0.007 0.009" pos="0.0265 -0.001 0.07" quat="0.987241 0.0990545 0.0124467 0.124052" type="box" class="strum_plastic_collision" name="strum_rh_palm_geom_4" contype="4" conaffinity="1" />
+            <geom size="0.0105 0.0135 0.012" pos="0.0315 -0.0085 0.001" type="box" class="strum_plastic_collision" name="strum_rh_palm_geom_5" contype="4" conaffinity="1" />
+            <geom size="0.011 0.0025 0.015" pos="0.0125 -0.015 0.004" quat="0.971338 0 0 -0.237703" type="box" class="strum_plastic_collision" name="strum_rh_palm_geom_6" contype="4" conaffinity="1" />
+            <geom size="0.009 0.012 0.002" pos="0.011 0 0.089" type="box" class="strum_plastic_collision" name="strum_rh_palm_geom_7" contype="4" conaffinity="1" />
+            <geom size="0.01 0.012 0.02" pos="-0.03 0 0.009" type="box" class="strum_plastic_collision" name="strum_rh_palm_geom_8" contype="4" conaffinity="1" />
+            <body name="strum_rh_ffknuckle" pos="0.033 0 0.095" gravcomp="1">
+              <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+              <joint name="strum_rh_FFJ4" class="strum_knuckle" />
+              <geom pos="0 0 0.0005" class="strum_plastic_visual" mesh="strum_f_knuckle" material="strum_metallic" name="strum_rh_ffknuckle_geom_0" />
+              <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="strum_plastic_collision" name="strum_rh_ffknuckle_geom_1" contype="4" conaffinity="1" />
+              <body name="strum_rh_ffproximal" gravcomp="1">
+                <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+                <joint name="strum_rh_FFJ3" class="strum_proximal" />
+                <geom class="strum_plastic_visual" mesh="strum_f_proximal" name="strum_rh_ffproximal_geom_0" />
+                <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="strum_plastic_collision" name="strum_rh_ffproximal_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                <body name="strum_rh_ffmiddle" pos="0 0 0.045" gravcomp="1">
+                  <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                  <joint name="strum_rh_FFJ2" class="strum_middle_distal" />
+                  <geom class="strum_plastic_visual" mesh="strum_f_middle" name="strum_rh_ffmiddle_geom_0" />
+                  <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="strum_plastic_collision" name="strum_rh_ffmiddle_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                  <body name="strum_rh_ffdistal" pos="0 0 0.025" gravcomp="1">
+                    <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                    <joint name="strum_rh_FFJ1" class="strum_middle_distal" />
+                    <geom class="strum_plastic_visual" mesh="strum_f_distal_pst" name="strum_rh_ffdistal_geom_0" />
+                    <geom class="strum_plastic_collision" type="mesh" mesh="strum_f_distal_pst" name="strum_rh_ffdistal_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="strum_rh_mfknuckle" pos="0.011 0 0.099" gravcomp="1">
+              <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+              <joint name="strum_rh_MFJ4" class="strum_knuckle" />
+              <geom pos="0 0 0.0005" class="strum_plastic_visual" mesh="strum_f_knuckle" material="strum_metallic" name="strum_rh_mfknuckle_geom_0" />
+              <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="strum_plastic_collision" name="strum_rh_mfknuckle_geom_1" contype="4" conaffinity="1" />
+              <body name="strum_rh_mfproximal" gravcomp="1">
+                <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+                <joint name="strum_rh_MFJ3" class="strum_proximal" />
+                <geom class="strum_plastic_visual" mesh="strum_f_proximal" name="strum_rh_mfproximal_geom_0" />
+                <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="strum_plastic_collision" name="strum_rh_mfproximal_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                <body name="strum_rh_mfmiddle" pos="0 0 0.045" gravcomp="1">
+                  <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                  <joint name="strum_rh_MFJ2" class="strum_middle_distal" />
+                  <geom class="strum_plastic_visual" mesh="strum_f_middle" name="strum_rh_mfmiddle_geom_0" />
+                  <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="strum_plastic_collision" name="strum_rh_mfmiddle_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                  <body name="strum_rh_mfdistal" pos="0 0 0.025" gravcomp="1">
+                    <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                    <joint name="strum_rh_MFJ1" class="strum_middle_distal" />
+                    <geom class="strum_plastic_visual" mesh="strum_f_distal_pst" name="strum_rh_mfdistal_geom_0" />
+                    <geom class="strum_plastic_collision" type="mesh" mesh="strum_f_distal_pst" name="strum_rh_mfdistal_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                    <site name="right_strum_tip" pos="2.4799079207137945e-12 0.00597160379210703 0.03162303931013316" size=".0015" rgba="1 .3 .1 1" />
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="strum_rh_rfknuckle" pos="-0.011 0 0.095" gravcomp="1">
+              <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+              <joint name="strum_rh_RFJ4" class="strum_knuckle" axis="0 1 0" />
+              <geom pos="0 0 0.0005" class="strum_plastic_visual" mesh="strum_f_knuckle" material="strum_metallic" name="strum_rh_rfknuckle_geom_0" />
+              <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="strum_plastic_collision" name="strum_rh_rfknuckle_geom_1" contype="4" conaffinity="1" />
+              <body name="strum_rh_rfproximal" gravcomp="1">
+                <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+                <joint name="strum_rh_RFJ3" class="strum_proximal" />
+                <geom class="strum_plastic_visual" mesh="strum_f_proximal" name="strum_rh_rfproximal_geom_0" />
+                <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="strum_plastic_collision" name="strum_rh_rfproximal_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                <body name="strum_rh_rfmiddle" pos="0 0 0.045" gravcomp="1">
+                  <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                  <joint name="strum_rh_RFJ2" class="strum_middle_distal" />
+                  <geom class="strum_plastic_visual" mesh="strum_f_middle" name="strum_rh_rfmiddle_geom_0" />
+                  <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="strum_plastic_collision" name="strum_rh_rfmiddle_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                  <body name="strum_rh_rfdistal" pos="0 0 0.025" gravcomp="1">
+                    <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                    <joint name="strum_rh_RFJ1" class="strum_middle_distal" />
+                    <geom class="strum_plastic_visual" mesh="strum_f_distal_pst" name="strum_rh_rfdistal_geom_0" />
+                    <geom class="strum_plastic_collision" type="mesh" mesh="strum_f_distal_pst" name="strum_rh_rfdistal_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="strum_rh_lfmetacarpal" pos="-0.033 0 0.02071" gravcomp="1">
+              <inertial mass="0.03" pos="0 0 0.04" quat="1 0 0 1" diaginertia="1.638e-05 1.45e-05 4.272e-06" />
+              <joint name="strum_rh_LFJ5" class="strum_metacarpal" />
+              <geom class="strum_plastic_visual" mesh="strum_lf_metacarpal" name="strum_rh_lfmetacarpal_geom_0" />
+              <geom size="0.011 0.012 0.025" pos="0.002 0 0.033" type="box" class="strum_plastic_collision" name="strum_rh_lfmetacarpal_geom_1" contype="4" conaffinity="1" />
+              <body name="strum_rh_lfknuckle" pos="0 0 0.06579" gravcomp="1">
+                <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+                <joint name="strum_rh_LFJ4" class="strum_knuckle" axis="0 1 0" />
+                <geom pos="0 0 0.0005" class="strum_plastic_visual" mesh="strum_f_knuckle" material="strum_metallic" name="strum_rh_lfknuckle_geom_0" />
+                <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="strum_plastic_collision" name="strum_rh_lfknuckle_geom_1" contype="4" conaffinity="1" />
+                <body name="strum_rh_lfproximal" gravcomp="1">
+                  <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+                  <joint name="strum_rh_LFJ3" class="strum_proximal" />
+                  <geom class="strum_plastic_visual" mesh="strum_f_proximal" name="strum_rh_lfproximal_geom_0" />
+                  <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="strum_plastic_collision" name="strum_rh_lfproximal_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                  <body name="strum_rh_lfmiddle" pos="0 0 0.045" gravcomp="1">
+                    <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                    <joint name="strum_rh_LFJ2" class="strum_middle_distal" />
+                    <geom class="strum_plastic_visual" mesh="strum_f_middle" name="strum_rh_lfmiddle_geom_0" />
+                    <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="strum_plastic_collision" name="strum_rh_lfmiddle_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                    <body name="strum_rh_lfdistal" pos="0 0 0.025" gravcomp="1">
+                      <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                      <joint name="strum_rh_LFJ1" class="strum_middle_distal" />
+                      <geom class="strum_plastic_visual" mesh="strum_f_distal_pst" name="strum_rh_lfdistal_geom_0" />
+                      <geom class="strum_plastic_collision" type="mesh" mesh="strum_f_distal_pst" name="strum_rh_lfdistal_geom_1" contype="8" conaffinity="1" condim="1" priority="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="strum_rh_thbase" pos="0.034 -0.00858 0.029" quat="0.92388 0 0.382683 0" gravcomp="1">
+              <inertial mass="0.01" pos="0 0 0" diaginertia="1.6e-07 1.6e-07 1.6e-07" />
+              <joint name="strum_rh_THJ5" class="strum_thbase" />
+              <geom class="strum_plastic_collision" size="0.013" name="strum_rh_thbase_geom_0" contype="4" conaffinity="1" />
+              <body name="strum_rh_thproximal" gravcomp="1">
+                <inertial mass="0.04" pos="0 0 0.019" diaginertia="1.36e-05 1.36e-05 3.13e-06" />
+                <joint name="strum_rh_THJ4" class="strum_thproximal" />
+                <geom class="strum_plastic_visual" mesh="strum_th_proximal" name="strum_rh_thproximal_geom_0" />
+                <geom class="strum_plastic_collision" size="0.0105 0.009" pos="0 0 0.02" type="capsule" name="strum_rh_thproximal_geom_1" contype="4" conaffinity="1" />
+                <body name="strum_rh_thhub" pos="0 0 0.038" gravcomp="1">
+                  <inertial mass="0.005" pos="0 0 0" diaginertia="1e-06 1e-06 3e-07" />
+                  <joint name="strum_rh_THJ3" class="strum_thhub" />
+                  <geom size="0.011" class="strum_plastic_collision" name="strum_rh_thhub_geom_0" contype="4" conaffinity="1" />
+                  <body name="strum_rh_thmiddle" gravcomp="1">
+                    <inertial mass="0.02" pos="0 0 0.016" diaginertia="5.1e-06 5.1e-06 1.21e-06" />
+                    <joint name="strum_rh_THJ2" class="strum_thmiddle" />
+                    <geom class="strum_plastic_visual" mesh="strum_th_middle" name="strum_rh_thmiddle_geom_0" />
+                    <geom size="0.009 0.009" pos="0 0 0.012" type="capsule" class="strum_plastic_collision" name="strum_rh_thmiddle_geom_1" contype="4" conaffinity="1" />
+                    <geom size="0.01" pos="0 0 0.03" class="strum_plastic_collision" name="strum_rh_thmiddle_geom_2" contype="4" conaffinity="1" />
+                    <body name="strum_rh_thdistal" pos="0 0 0.032" quat="1 0 0 -1" gravcomp="1">
+                      <inertial mass="0.017" pos="0 0 0.0145588" quat="1 0 0 1" diaginertia="2.37794e-06 2.27794e-06 1e-06" />
+                      <joint name="strum_rh_THJ1" class="strum_thdistal" />
+                      <geom class="strum_plastic_visual" mesh="strum_th_distal_pst" name="strum_rh_thdistal_geom_0" />
+                      <geom class="strum_plastic_collision" type="mesh" mesh="strum_th_distal_pst" name="strum_rh_thdistal_geom_1" contype="4" conaffinity="1" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="strum_rh_wrist" body2="strum_rh_forearm" />
+    <exclude body1="strum_rh_thproximal" body2="strum_rh_thmiddle" />
+  </contact>
+  <tendon>
+    <fixed name="strum_rh_FFJ0">
+      <joint joint="strum_rh_FFJ2" coef="1" />
+      <joint joint="strum_rh_FFJ1" coef="1" />
+    </fixed>
+    <fixed name="strum_rh_MFJ0">
+      <joint joint="strum_rh_MFJ2" coef="1" />
+      <joint joint="strum_rh_MFJ1" coef="1" />
+    </fixed>
+    <fixed name="strum_rh_RFJ0">
+      <joint joint="strum_rh_RFJ2" coef="1" />
+      <joint joint="strum_rh_RFJ1" coef="1" />
+    </fixed>
+    <fixed name="strum_rh_LFJ0">
+      <joint joint="strum_rh_LFJ2" coef="1" />
+      <joint joint="strum_rh_LFJ1" coef="1" />
+    </fixed>
+  </tendon>
+  <equality />
+  <actuator>
+    <position name="strum_rh_A_WRJ2" joint="strum_rh_WRJ2" class="strum_wrist_y" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_WRJ1" joint="strum_rh_WRJ1" class="strum_wrist_x" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_THJ5" joint="strum_rh_THJ5" class="strum_thbase" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_THJ4" joint="strum_rh_THJ4" class="strum_thproximal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_THJ3" joint="strum_rh_THJ3" class="strum_thhub" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_THJ2" joint="strum_rh_THJ2" class="strum_thmiddle" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_THJ1" joint="strum_rh_THJ1" class="strum_thdistal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_FFJ4" joint="strum_rh_FFJ4" class="strum_knuckle" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_FFJ3" joint="strum_rh_FFJ3" class="strum_proximal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_FFJ0" tendon="strum_rh_FFJ0" class="strum_middle_distal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_MFJ4" joint="strum_rh_MFJ4" class="strum_knuckle" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_MFJ3" joint="strum_rh_MFJ3" class="strum_proximal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_MFJ0" tendon="strum_rh_MFJ0" class="strum_middle_distal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_RFJ4" joint="strum_rh_RFJ4" class="strum_knuckle" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_RFJ3" joint="strum_rh_RFJ3" class="strum_proximal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_RFJ0" tendon="strum_rh_RFJ0" class="strum_middle_distal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_LFJ5" joint="strum_rh_LFJ5" class="strum_metacarpal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_LFJ4" joint="strum_rh_LFJ4" class="strum_knuckle" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_LFJ3" joint="strum_rh_LFJ3" class="strum_proximal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="strum_rh_A_LFJ0" tendon="strum_rh_LFJ0" class="strum_middle_distal" kp="20" kv="1" forcerange="-10 10" />
+    <position name="right_stage_x_servo" joint="right_stage_x" kp="8000" kv="200" ctrlrange="-1 1" forcerange="-200 200" />
+    <position name="right_stage_y_servo" joint="right_stage_y" kp="8000" kv="200" ctrlrange="-1 1" forcerange="-200 200" />
+    <position name="right_stage_z_servo" joint="right_stage_z" kp="8000" kv="200" ctrlrange="-1 1" forcerange="-200 200" />
+    <position name="right_swing_servo" joint="right_swing" kp="400.0" kv="20.0" ctrlrange="-1 1" forcerange="-80 80" />
+  </actuator>
+  <statistic center=".20 -.06 .17" extent=".6" />
+  <keyframe>
+    <key name="neutral" qpos="0 0 0 0 0 0 0 1.2 0.7 0.7 0 1.2 0.7 0.7 0 1.2 0.7 0.7 0 0 1.2 0.7 0.7 0 0 0 0 0" ctrl="0 0 0 0 0 0 0 0 1.2 1.4 0 1.2 1.4 0 1.2 1.4 0 0 1.2 1.4 0 0 0 0" />
+  </keyframe>
+</mujoco>

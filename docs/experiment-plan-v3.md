@@ -11,7 +11,7 @@ Can a learned dexterous policy reach multi-finger contact configurations on time
 | 1 | Chord changes between practised chords | 518 / 66 / 66 split | v2: dev 44.7% vs matched training 41.4% (sound rule); failures are basic skills, not composition |
 | 2 | Chords never seen: Em7, Csus4, G, Dm | v3-chordout: trained without them; each of their string–fret contacts and finger assignments appears in at least two training chords | to run |
 | 3 | Chord change × deadline (pattern, tempo) | Timing stage: the fretting policy sees the time to the next strum | to build |
-| 4 | Rhythm × tempo | Strumming RL: held-out tempos 102 and 138, held-out pattern × tempo pairs | to build |
+| 4 | Rhythm × tempo | Strumming RL: held-out tempos 102 and 138, held-out pattern × tempo pairs | built; training |
 | 5 | Whole songs | Both learned hands together on the demo songs | last |
 
 Every level reports two numbers side by side: success on the basic skills involved (holding each chord, single strokes) and on the new combination.
@@ -60,18 +60,37 @@ The fretting policy additionally sees the time until the next strum. The reward 
 
 | Part | Design |
 |---|---|
-| Scene | Right Shadow Hand on its stage and elbow hinge, ukulele with finger–string contact pairs (from `strum_contact.py`); strings open |
-| Actions | Elbow hinge, stage lift, wrist (2), fingers (12) |
-| Observations | Joint state, strum-point position and speed, last action, next 4 strokes (time to it, down/up/mute, firm/soft) |
-| Notes | A pluck: a finger pressing a string with ≥ 0.05 N lets go while sweeping; a mute: all strings ≥ 0.05 N. Checked every physics step |
-| Reward | Correct pluck within ±25 ms +1, wrong −0.5, missed −2, strum point near the string at the expected time, mute term, action-rate penalty |
-| Split | Train: P1–P8 at 70, 90, 110, 120 BPM. Held out: 102 and 138 BPM, P6 at 120 and pairs chosen by the same rule. Dev: P5 at 110, P7 at 90 |
-| Measures | Pluck F1, onset error, mute success, top tempo with F1 ≥ 0.95 per pattern |
-| Baseline | Scripted swinging strummer: every note within ±5 ms (geometric), 96–100% from contact |
+| Scene | Right Shadow Hand on its stage and elbow hinge, the experiment's finger–string contact, ukulele from the chord table; strings open (`assets/strum_scene_v1.xml`) |
+| Actions (18) | Stage x, y, z, elbow hinge, wrist (2), fingers J4, J3 and coupled J0 (12); thumb held. 100 Hz, physics 2 ms |
+| Observations | Joint state, strum point, press force per string (±20% gain error, 0.02 N noise), next 4 strokes (time to it, down/up/mute, soft), last action |
+| Notes | A finger part pressing a string with ≥ 0.05 N lets go while the hand sweeps (≥ 0.05 m/s); presses of one string within 60 ms are one note. A hit is within ±50 ms of an expected note of the same string and direction. A mute: every string ≥ 0.05 N during its 60 ms hold. Checked every physics step |
+| Reward | Hit +1, timing up to +0.5, extra note −0.5, missed note −1, mute ±2; the strum point following the scripted strummer's path; hand on the neck or body, string pressed above 10 N, action rate |
+| Split | Train: 26 pairs of P1–P8 × 70, 90, 110, 120 BPM. Dev: P5 at 110, P7 at 90. Held-out pairs: P6 at 120, P2 at 90, P4 at 70, P7 at 110 (each pattern and tempo trained in other pairs). Held-out tempos: all patterns at 102 and 138 |
+| Conditions | strum; strum-shift (the hidden ukulele shift of v3-shift, so both hands can be tested on one moved instrument). Three seeds each |
+| Measures | Note F1, hit and extra rates, onset error, mutes landed, soft-to-firm loudness; bootstrap intervals over pairs, seed range |
 
-Hypotheses: F1 ≥ 0.95 and onset error within ±10 ms on training combinations; under 5 points lost at 102 BPM, more at 138; back-to-back downstrokes faster than the scripted elbow swing (above 160 BPM).
+The path term makes this imitation plus task reward: the policy never sees the path, so held-out pairs and tempos test whether it produces the motion for combinations it did not practise. With the path rewarded only during strokes, a 300-iteration run learned only to keep off the strings (0 notes).
 
-Build: export the scene and check the scripted strummer gives the same notes in it; mjlab task with per-step pluck detection; self-check replaying the scripted strummer (F1 ≥ 0.95); evaluation script; three seeds.
+**Scripted baseline** (contact strummer, replayed through the policy's actions; training pairs):
+
+| Hidden shift | Note F1 | Mutes |
+|---|---|---|
+| none | 0.998 (plain MuJoCo: 1.000) | 12/12 |
+| 2 mm along the strings | 0.998 | 12/12 |
+| 2 mm across | 0.998 | 0/12 |
+| 1 mm toward the hand | 0.947 (112 extra notes) | 12/12 |
+| 1 mm away from the hand | 0.791 (35% missed) | 0/12 |
+
+**Predictions:**
+
+| | Prediction |
+|---|---|
+| S1 | Training pairs: F1 ≥ 0.95, mutes ≥ 90%, onset error ≤ 15 ms (scripted replay: 11.5 ms) |
+| S2 | Held-out pairs: within 5 F1 points of training pairs with the same pattern |
+| S3 | Held-out tempos: within 5 points at 102 BPM (between trained tempos); 5–20 points lost at 138 (beyond them) |
+| S4 | 1 mm away from the hand: strum-shift F1 ≥ 0.90 with mutes ≥ 50%; strum falls with the script |
+
+Riptide is played at 160 BPM, above every training tempo, so in the songs (level 5) it is an extrapolation in tempo as well as a composition.
 
 ## Compute
 

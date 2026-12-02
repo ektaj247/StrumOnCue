@@ -3,6 +3,7 @@ third_party/
 
 # Generated files
 assets/*.xml
+!assets/strum_scene_v1.xml
 logs/
 
 # Run outputs stay local, except what the demo, webpage and report need (2026-11-29):
@@ -40,6 +41,10 @@ outputs/force-probe/*
 outputs/rl-eval-*/*
 !outputs/rl-eval-*/summary.json
 !outputs/rl-eval-*/results.csv
+!outputs/rl-strum-eval-*/
+outputs/rl-strum-eval-*/*
+!outputs/rl-strum-eval-*/summary.json
+!outputs/rl-strum-eval-*/results.csv
 
 # Local notes
 private/
