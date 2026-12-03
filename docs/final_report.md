@@ -49,7 +49,7 @@ Ideas from published work not yet tested: a two-stage curriculum with a finger-s
 
 ## Presentation (December 3)
 
-At most 4 min 30 s, strictly timed, no questions. Seven slides: problem, approach, chords, songs, RL, challenges and next steps. Deck: https://claude.ai/artifact/P4z6iksaiHbhZYc59VaMGJ
+At most 4 min 30 s, strictly timed, no questions. Seven slides: problem, approach, chords, songs, RL, challenges and next steps.
 
 ## Changelog
 
