@@ -1,6 +1,6 @@
 # RL for the strumming hand
 
-**Status (2026-12-02).** Task built and self-checked. Nine runs on CARC: strum, strum-residual and strum-residual-shift, seeds 42, 1 and 2, 2000 iterations. Locally the policy does not learn notes from scratch; the residual policy does, under hidden shifts.
+**Status (2026-12-03).** Nine runs on CARC (strum, strum-residual and strum-residual-shift, seeds 42, 1 and 2, 2000 iterations), all scored. From scratch the policy never plays a note: the path-tracking reward is earned by resting where the path rests, and the short strokes risk the extra-note penalty, so it skips them. The residual policy plays held-out patterns and tempos at F1 0.995 to 0.999, closer to the beat than the script (4–5 ms against 11.5 ms); trained on a moved ukulele, it keeps playing (0.99, every mute) where the script drops to 0.79.
 
 ## The task
 

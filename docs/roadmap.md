@@ -8,7 +8,7 @@ Results: [final_report.md](final_report.md). Experiments: [experiment-plan-v3.md
 - **Report, December 6**, 11:59 pm Pacific, PDF on Brightspace: six pages of written content, plus references and appendices. Draft: [report/report.md](report/report.md).
 - **Title:** *Learning to Play Ukulele with Robot Hands*.
 
-Order of work: RL v3 and the timing stage, strumming RL, then held-out evaluation and the two-hand songs ([experiment-plan-v3.md](experiment-plan-v3.md)).
+Experiments done: RL v3 and the timing stage, strumming RL, held-out evaluation and the two-hand songs ([rl-levels.md](rl-levels.md)). Left: the report.
 
 ## Chord list
 

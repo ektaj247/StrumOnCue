@@ -29,15 +29,21 @@ A multi-fingered hand must reach a multi-finger contact configuration (which fin
 | Collision shapes and depth can mislead | Validity of contact models | The palm's box is larger than the visible palm; Eb's finger base presses it with 22.9 N at under 0.1 mm depth |
 | A learned policy fails on specific configurations, not on new combinations | Atomic skills versus composition | v2: never-practised changes as good as matched practised ones (sound 44.7% vs 41.4%); 12 of 26 chords never learned |
 | Configurations that tolerate force are the ones learned | Contact stability and learnability | Force a chord tolerates vs v2 learnability: Spearman 0.57, p = 0.002 |
+| New sequences of known contact sets cost nothing | Skill libraries: cover each grasp, not each transition | No gap between held-out and training changes for any condition; held-out strum patterns and tempos; whole songs from two hands trained apart (song F1 0.90–0.99) |
+| A new set of three simultaneous contacts does not compose from its parts | Multi-contact grasps need their own practice | Never-practised G and Dm: 11% and 16%, though every contact appears in training chords; two-finger Em7 and Csus4: 85% and 83% |
+| Telling the hand the goal helps more than sensing | Goal-conditioned grasping | Per-finger targets +24 points; fingertip forces +7, within seed noise |
+| Making contact is the bottleneck; corrections on a planned pose close it | Residual RL on a planned or demonstrated pose | Fretting 74% learned vs 100% residual; strumming from scratch never touches a string, residual F1 0.998 |
+| Shaping can pay a policy to avoid the risky contact | Reward design for strikes (hammering, pressing, drumming) | From scratch the strummer rests on the path and skips the strokes |
+| A learned correction copes with a moved object where the script fails | Robustness to object pose | Ukulele 1 mm away from the strumming hand: script 0.79, residual 0.92, residual trained on moved ukuleles 0.99 |
 
 ## What the experiments do not cover yet
 
 | Gap | Why it matters for manipulation | Where it can enter |
 |---|---|---|
-| The policy cannot feel contact | Closed-loop contact correction is central to dexterous manipulation; the actor sees no touch signal, only the critic does | v3: add fingertip contact forces to the actor's observation |
-| Calibrated presses are light (0.02–0.15 N) | Force regulation: a real string needs 1–3 N. The hand can do it: 22 of 26 chords still sound right at ≥ 1 N when pushed harder (hand-pose log, step 72) | Report pressing force in every evaluation; a force target in the reward; bendable strings |
-| No uncertainty in object pose | Robustness: a closed-loop policy should cope with an instrument that moved; the scripted player fails at 2 mm | Evaluation with an unobserved instrument shift |
+| Calibrated presses are light (0.02–0.15 N) | Force regulation: a real string needs 1–3 N. The hand can do it: 22 of 26 chords still sound right at ≥ 1 N when pushed harder (hand-pose log, step 72) | A force target in the reward; bendable strings |
 | Arm placement is scripted | Arm–hand coordination is where changes are slowest | A run where the policy also controls the arm |
+| Touch did not help the fretting hand | Closed-loop contact correction should matter most when the object moves | The hidden-shift sweep (exploratory, [rl-fretting.md](rl-fretting.md)); a reward that requires correcting after a shift |
+| Simulation only, rigid strings | Transfer to real hands and instruments | Bendable strings ([future/deformable-strings.md](future/deformable-strings.md)) |
 
 ## Contribution
 

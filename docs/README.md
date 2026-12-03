@@ -3,8 +3,9 @@
 | Document | Contents |
 |---|---|
 | [report/report.md](report/report.md) | The final report draft |
-| [experiment-plan-v3.md](experiment-plan-v3.md) | Next experiments: fretting v3, timing stage, strumming RL, the compositional generalization levels |
-| [final_report.md](final_report.md) | Project notes: status, scripted-player results, changelog |
+| [experiment-plan-v3.md](experiment-plan-v3.md) | The compositional generalization levels, the v3 fretting conditions, the timing stage and strumming RL, with predictions |
+| [rl-levels.md](rl-levels.md) | Results by level, each prediction marked held or failed (made by `scripts/rl_morning.py`) |
+| [final_report.md](final_report.md) | Project notes: status, scripted-player results, presentation, changelog |
 | [rl-results.md](rl-results.md) | RL results tables (made by `scripts/rl_results.py`) |
 | [manipulation.md](manipulation.md) | How each part of the project relates to robot manipulation |
 | [experiment-design.md](experiment-design.md) | The RL experiment end to end: what runs on CARC, how results come back and how they are scored |
@@ -13,7 +14,7 @@
 | [rl-songs.md](rl-songs.md) | Both hands in one scene: songs scored by rhythm, chord and pitch |
 | [roadmap.md](roadmap.md) | Deadlines, chord list, songs and the demo set |
 | [risks.md](risks.md) | Risks and trade-offs of the main design choices |
-| [benchmark-v2.md](benchmark-v2.md) | Draft of the next benchmark: demo patterns and tempos, chord-change windows, test factors |
+| [benchmark-v2.md](benchmark-v2.md) | The strumming benchmark: demo patterns and tempos, chord-change windows, test factors |
 | [chords/chord-table.md](chords/chord-table.md) | The frozen table of 28 chords, with scores per chord and every chord diagram |
 | [songs/](songs/) | Strum charts for the demo songs |
 | [research/](research/) | Notes on ukulele technique, chord technique and published work |

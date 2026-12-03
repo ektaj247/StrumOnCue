@@ -1,6 +1,6 @@
 # Project notes
 
-Details behind the report ([report/report.md](report/report.md)). Next experiments: [experiment-plan-v3.md](experiment-plan-v3.md). CSCI 645, Fall 2026, Ekta Jichkar and Jithin Rajan. Report due December 6 (six pages plus references and appendices).
+Details behind the report ([report/report.md](report/report.md)). Experiments and predictions: [experiment-plan-v3.md](experiment-plan-v3.md); results by level: [rl-levels.md](rl-levels.md). CSCI 645, Fall 2026, Ekta Jichkar and Jithin Rajan. Report due December 6 (six pages plus references and appendices).
 
 ## Status
 
@@ -12,8 +12,11 @@ Details behind the report ([report/report.md](report/report.md)). Next experimen
 | Chord table | 28 chords (27 of 29 open, barre Dsus2); barre chords limited by the hand (1 of 14 as built, 6 of 14 with a backward-bending fingertip) | [chords/chord-table.md](chords/chord-table.md) |
 | Strumming hand | Any pattern and demo tempo, every note within ±5 ms | hand-pose log, steps 60, 63 |
 | Songs, both hands, with sound | Five songs; changes on cue 75/75 without an arm move, 23/112 with one | hand-pose log, steps 61–71 |
-| RL v2, fretting (26 chords, 518/66/66) | Three seeds; dev sound 44.7%, no gap to matched training changes; 12 chords never learned | [rl-fretting.md](rl-fretting.md), [rl-results.md](rl-results.md) |
-| RL v3, timing stage, strumming RL, held-out | Planned | [experiment-plan-v3.md](experiment-plan-v3.md) |
+| RL fretting (26 chords, 518/66/66) | Held-out sound: v2 40.9%, v3-full 73.8%, v3-residual 100%; no gap to training changes | [rl-fretting.md](rl-fretting.md), [rl-results.md](rl-results.md) |
+| Chords never practised (Em7, Csus4, G, Dm) | Two-finger chords compose (85%, 83%); three-finger ones do not (11%, 16%) | [rl-fretting.md](rl-fretting.md) |
+| Told strum deadline (timing stage) | No gain over a control trained as long | [rl-fretting.md](rl-fretting.md) |
+| RL strumming | From scratch: no notes. Residual: held-out patterns and tempos F1 0.995–0.999; on a moved ukulele 0.99 | [rl-strumming.md](rl-strumming.md) |
+| Both learned hands, songs | Song F1 0.90–0.99 on four songs (scripted 0.95–1.00) | [rl-songs.md](rl-songs.md) |
 
 ## Scripted player
 
@@ -43,13 +46,13 @@ The changes still late need 210–320 ms of finger travel against a 177 ms windo
 
 ## RL
 
-Task, reward, checks and the run log: [rl-fretting.md](rl-fretting.md). Tables: [rl-results.md](rl-results.md). Run 1 (palm down, four chords): 80% of changes held, every change into G failed. v2 (human-like grip, 26 chords): see the status table.
+Task, reward, checks and the run log: [rl-fretting.md](rl-fretting.md). Tables: [rl-results.md](rl-results.md). Run 1 (palm down, four chords): 80% of changes held, every change into G failed. v2 and v3 (human-like grip, 26 chords), strumming and songs: see the status table and [rl-levels.md](rl-levels.md).
 
 Ideas from published work not yet tested: a two-stage curriculum with a finger-speed limit and per-chord weighting (Biomimetics 2026 piano curriculum); a reward for keeping open strings clear, and look-ahead and tempo variation for songs (Synchronize Dual Hands, arXiv 2409.16629). Telling the policy which finger goes where is v3-assign.
 
 ## Presentation (December 3)
 
-At most 4 min 30 s, strictly timed, no questions. Seven slides: problem, approach, chords, songs, RL, challenges and next steps.
+At most 4 min 30 s, strictly timed, no questions. The deck is built around robot manipulation, with the ukulele as the testbed: problem, research question, approach, the scripted player (chords, songs), the five levels with results, failures and fixes, the answer, what transfers to manipulation, and next steps.
 
 ## Changelog
 
@@ -64,6 +67,8 @@ At most 4 min 30 s, strictly timed, no questions. Seven slides: problem, approac
 - 2026-11-29: sound synthesis and videos; contact strumming experiment; all five songs recorded; arm move identified as the slow part of a change.
 - 2026-11-30: title *Learning to Play Ukulele with Robot Hands*; Riptide at 160 BPM; Fly Me to the Moon 41/69 with a 10× stiffer arm; RL v2 trained (three seeds); sound rule and ready time in the RL evaluation; report and slides drafted.
 - 2026-12-01: RL v2 scored with the sound rule on dev and train: no generalization gap, 12 chords never learned (two failure kinds); v3 plan.
+- 2026-12-02: v3 conditions trained and scored (assign +24 points, posture +16, touch and shift within seed noise, residual 100%); strumming RL built and trained; force probe; hidden instrument shift.
+- 2026-12-03: held-out run once; v3-full (assign + posture) 73.8%; chords never practised; told deadline (no gain over its control); strumming from scratch diagnosed, residual strumming generalizes and survives a moved ukulele; both learned hands play songs (song F1 0.90–0.99); presentation.
 
 ## Reproducing
 
@@ -84,4 +89,8 @@ python experiments/hand_pose/song_player.py riptide --video
 sbatch slurm/fret_train.sbatch
 sbatch --export=ALL,CHECKPOINT=<model_N.pt>,SPLIT=dev slurm/fret_eval.sbatch
 python scripts/rl_results.py outputs/rl-eval-* --markdown docs/rl-results.md --json outputs/rl-results.json
+python scripts/rl_morning.py --markdown docs/rl-levels.md
+
+# a song with both learned hands, with video and sound
+python scripts/rl_song.py riptide --cycles 8 --fret outputs/rl-checkpoints/v3-residual-s42/model_2999.pt --fret-variant v3-residual --strum outputs/rl-checkpoints/strum-residual-s42/model_1999.pt --strum-variant strum-residual --output outputs/rl-song-riptide --video
 ```

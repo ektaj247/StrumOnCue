@@ -35,6 +35,9 @@ Two code lines exist side by side until the human-like grip is adopted into the 
 | `rl_table.py` | The RL chord table and split for the human-like setup (`python -m strum.rl_table split` / `export`: `manifests/rl_split_v2.json`, `assets/rl_chords_v2.json`) |
 | `sound_rule.py` | The sound rule on arrays (numpy or torch) and the demo songs' change windows, for RL evaluation |
 | `rl/` | The mjlab RL task: `scene.py` (hand and ukulele), `mdp.py` (actions, chord command, contacts, observations, rewards), `env_cfg.py` (environment and PPO settings), `chords.py` (chord table loader, `MAX_FRET`), `__init__.py` (registers the tasks) |
+| `strum_patterns.py`, `strum_scene.py` | Strum patterns, tempos and their split for strumming RL; the strumming scene (`assets/strum_scene_v1.xml`) |
+| `rl_strum/` | The mjlab strumming task: `scene.py`, `mdp.py` (notes from contact, stroke command, rewards), `env_cfg.py` (variants: strum, strum-shift, strum-residual, strum-residual-shift) |
+| `rl_song/` | Both hands in one scene: `song.py` (a song as timed strokes, chord targets and expected notes), `env_cfg.py` (each policy with its own observations; the fretting policy told the time to the next stroke) |
 
 ## `experiments/hand_pose/`: human-like grip and everything since
 
@@ -60,6 +63,11 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 | `build_manifest.py` | Generates the benchmark (`manifests/benchmark_v1.json`) |
 | `rl_train.py`, `rl_eval.py`, `rl_play.py`, `rl_selfcheck.py` | RL entry points: train, score a checkpoint on a split (sound rule, ready time, strict rule), watch a policy, contact bookkeeping checks |
 | `rl_results.py` | Tables from `rl_eval.py` outputs: seeds averaged, by arm move, moving fingers and target chord, with matched training changes |
+| `rl_morning.py` | Results by level (`docs/rl-levels.md`): every level's table, each prediction marked held or failed |
+| `rl_add_inputs.py` | Continues a trained fretting policy in a variant with more inputs (e.g. the told deadline), starting from the same behaviour |
+| `rl_strum_eval.py`, `rl_strum_report.py`, `rl_strum_selfcheck.py` | Strumming RL: score a checkpoint on a split; the result tables after the CARC runs (training pairs, held-out, moved ukulele); replay the scripted strummer through the policy's actions |
+| `rl_song.py` | A song with each hand a trained policy or its scripted stand-in; `--video` renders it in the scripted player's concert scene, with sound |
+| `report_figures.py` | Charts for the report |
 | `check_checkpoint.py` | Loads a Shadow Hand checkpoint and records a short GPU rollout (cluster smoke test) |
 | `visual_assets/koa_grain.png` | Wood texture for the looks |
 
@@ -69,6 +77,7 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 |---|---|
 | `fret_train.sbatch` | Self-check, then train the fretting policy (settings by environment variables) |
 | `fret_eval.sbatch` | Score a checkpoint on the train or held-out split |
+| `strum_train.sbatch` | Train the strumming policy |
 | `check_checkpoint.sbatch`, `shadow_smoke.sbatch` | Cluster smoke tests |
 
 ## Data
@@ -89,11 +98,16 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 | `report/report.md` | The final report draft |
 | `final_report.md` | Project notes behind the report: status, method details, results, presentation plan, changelog |
 | `experiment-design.md` | The RL experiment end to end: design, CARC jobs, mjlab, getting results back, evaluation |
-| `benchmark-v2.md` | Draft of the next benchmark: 8 patterns, demo tempos, the window each gives, three test factors, held-out design |
+| `benchmark-v2.md` | The strumming benchmark: 8 patterns, demo tempos, the window each gives, three test factors, held-out design |
 | `roadmap.md` | Plan for the last week; how the chord list and songs were chosen; webpage |
 | `risks.md` | Risks and trade-offs of the main design choices, with a log |
 | `manipulation.md` | How the project relates to robot manipulation; which choices must stay close to reality |
-| `rl-fretting.md` | The RL task in detail and its run log |
+| `experiment-plan-v3.md` | The compositional generalization levels, v3 conditions, timing stage and strumming RL, with predictions |
+| `rl-levels.md` | Results by level, each prediction marked held or failed (made by `scripts/rl_morning.py`) |
+| `rl-results.md` | Fretting RL tables (made by `scripts/rl_results.py`) |
+| `rl-fretting.md` | The fretting RL task in detail and its run log |
+| `rl-strumming.md` | The strumming RL task and its run log |
+| `rl-songs.md` | Both hands in one scene: songs with learned and scripted hands |
 | `chords/` | The frozen chord table (`chord-table.md`) and chart (`chord-chart.md`, `.svg`) |
 | `songs/` | Strum charts (Viva la Vida so far); song files for the player are in `manifests/songs/` |
 | `research/` | Published work, chord technique, ukulele technique for big hands |
@@ -101,7 +115,7 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 | `future/` | Ideas after the current goals (bendable strings) |
 | `Final_Project_Proposal.pdf`, `references.md` | The course proposal; the reading list |
 
-## Outputs in Git (2026-11-29; the rules are in `.gitignore`)
+## Outputs in Git (the rules are in `.gitignore`)
 
 | Path | Purpose |
 |---|---|
@@ -110,6 +124,11 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 | `outputs/songs/<song>/video/` | One mp4 per demo song with picture and sound (in Git) |
 | `outputs/songs/<song>/holds-*/summary.json` | Each song run's scores: notes, chord changes on cue, arm moves (in Git; traces and note lists stay local) |
 | `outputs/strum-patterns/` | Strumming clips at quarter speed and the summaries of the pattern, benchmark and contact runs (in Git) |
+| `outputs/force-probe/summary.json` | How hard each chord can be pressed (hand-pose log, step 72) |
+| `outputs/rl-checkpoints/` | The trained policies the team shares: fretting v2 and v3 conditions, level 2 and 3, strumming |
+| `outputs/rl-eval-*/`, `outputs/rl-strum-eval-*/` | Scores of each fretting and strumming evaluation (`summary.json`, `results.csv`) |
+| `outputs/rl-song-*/summary.json`, `outputs/rl-strum-report/` | Song scores with learned hands; strumming held-out and moved-ukulele scores |
+| `outputs/demo-rl/` | Song clips with learned hands, with sound, and their scores |
 
 ## Not in Git
 

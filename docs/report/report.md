@@ -2,11 +2,11 @@
 
 Ekta Jichkar and Jithin Rajan. CSCI 645, Fall 2026.
 
-*Draft. RL numbers are from the development set under the strict rule; cells marked "pending" (sound rule, timing, matched training changes, held-out) are filled as the evaluations come in. Figures are in `figures/`.*
+*Draft. RL scores are shares of rollouts under the sound rule unless named, mean ± spread over three seeds. Figures are in `figures/`.*
 
 ## Abstract
 
-Playing a chord on a string instrument is a contact-rich manipulation problem with a deadline: several fingertips must each press one string inside one fret, nothing else may touch a string that should ring, and the chord must be in place before the other hand strums. We build a MuJoCo testbed in which two simulated Shadow Hands play a ukulele, with every note judged from physical contact rather than from distance to a target. A scripted player, using inverse kinematics and per-chord calibration, holds 28 chords in a human-like grip and plays five songs with both hands, with sound synthesized from the detected notes. Every chord change that keeps the arm in place is ready before the next strum (75 of 75); changes that move the forearm or wrist are the hard ones (23 of 112). We then train a PPO policy for the fretting fingers on 518 chord changes and test it on held-out changes matched by structure. On 66 development changes it never practised, the policy holds 41% of changes under the strict rule: 68% when the arm stays still and 27% when it moves, the same split as the scripted player. Where chords fail, the limit is the hand itself: barre chords need a fingertip joint that bends backward, which the Shadow Hand does not have.
+Playing a chord on a string instrument is a contact-rich manipulation problem with a deadline: several fingertips must each press one string inside one fret, nothing else may touch a string that should ring, and the chord must be in place before the other hand strums. We build a MuJoCo testbed in which two simulated Shadow Hands play a ukulele, with every note judged from physical contact rather than from distance to a target. A scripted player, using inverse kinematics and per-chord calibration, holds 28 chords in a human-like grip and plays five songs with both hands, with sound synthesized from the detected notes. Every chord change that keeps the arm in place is ready before the next strum (75 of 75); changes that move the forearm or wrist are the hard ones (23 of 112). We then ask whether skills learned in parts carry over to new combinations, at five levels: chord changes never practised, chords never practised, a change under a told deadline, strum patterns and tempos never practised, and whole songs played by two hands trained apart. New sequences of known contacts cost nothing: no policy scores worse on held-out chord changes, strum patterns or tempos than in training, and two learned hands that never trained together play four songs at song F1 0.90 to 0.99. A new set of simultaneous contacts does not carry over: chords with three pressing fingers that were never practised fail (11% and 16%), though each of their contacts appears in training chords. The bottleneck is making contact: the best purely learned fretting policy gets 74% of held-out changes, a strumming policy learned from scratch never plays a note, and a learned correction on top of a calibrated pose reaches 100% and note F1 0.998. Where the scripted player fails, the limit is the hand itself: barre chords need a fingertip joint that bends backward, which the Shadow Hand does not have.
 
 ## 1. Introduction
 
@@ -20,6 +20,7 @@ Our contributions are:
 2. **A human-like fretting grip and a verified chord table.** With the palm under the neck, real gravity and soft fingertip pads, 28 chords pass a 60-second physics hold. We show that barre chords fail because of the hand's kinematics, using a controlled test that changes only one joint's range.
 3. **Songs with both hands, measured for timing.** Five songs play with sound, and every chord change gets a ready margin: how long before the strum the new chord sounds right.
 4. **A learned fretting policy with a structured held-out test.** 650 directed chord changes are split by structure into training, development and held-out sets, so each held-out change has training changes of the same kind.
+5. **Compositional tests at five levels, up to whole songs with both hands learned.** Each level reports the basic skill next to the new combination, so a failure can be traced to one or the other.
 
 ## 2. Related work
 
@@ -35,7 +36,7 @@ Our contributions are:
 
 ### 3.1 Ukulele
 
-The ukulele is a concert model with a 381 mm scale and standard re-entrant tuning (G4 C4 E4 A4). Fret positions follow equal temperament, x_n = L(1 - 2^(-n/12)), and are checked by unit tests. Five frets are modelled. Strings are rigid capsules from nut to saddle. The strumming hand does not collide with the strings; it produces notes when its fingertip crosses a string (Section 3.4).
+The ukulele is a concert model with a 381 mm scale and standard re-entrant tuning (G4 C4 E4 A4). Fret positions follow equal temperament, x_n = L(1 - 2^(-n/12)), and are checked by unit tests. Five frets are modelled. Strings are rigid capsules from nut to saddle. In the scripted player the strumming hand does not collide with the strings; it produces notes when its fingertip crosses a string (Section 3.4). The learned strumming hand plays by contact (Section 5.4).
 
 ### 3.2 Hands and grip
 
@@ -103,21 +104,27 @@ The RL table has 26 chords: the frozen 28 without Am7 (no finger presses anythin
 
 Each test rollout starts holding the source chord, receives the target, and has 3 s. We score it by the sound rule (the chord sounds right for 95% of the last second), by the strict rule (held, and clean if there was no unwanted contact at all), and by its ready time: when the chord starts sounding right and stays right. We report the share of rollouts ready within each demo song's tightest window, from 114 ms (Riptide at 160 BPM) to 435 ms (Stand By Me), at 20 ms resolution. The development set is used for tuning; the held-out set is run once, after the setup is frozen.
 
+### 5.4 Strumming hand and songs
+
+The strumming policy moves the right hand's stage, elbow swing, wrist and fingers (18 actuators, 100 Hz, 2 ms physics). A note sounds when a finger part presses a string with at least 0.05 N and lets go while the hand sweeps. The policy sees its joints, the press force on each string and the next four strokes (time to each, direction, mute, soft). Eight strum patterns at 70, 90, 110 and 120 BPM give 32 pairs: 26 train, 2 development and 4 held out, plus held-out tempos 102 and 138 BPM for every pattern. Two variants, three seeds each, 2000 iterations: *strum* produces the whole motion; *strum-residual* adds a small learned correction (±2 mm, ±0.05 rad) to the scripted stroke.
+
+For songs, both trained policies act on one ukulele in one scene. The song file gives the strumming hand its timed strokes and switches the fretting target to the next chord as soon as the last stroke on the old one is over; each policy gets exactly the inputs it was trained with. Song F1 counts every note at the right string, pitch and time, from both hands together.
+
 ## 6. Results
 
-### 6.1 Learned fretting policy
+### 6.1 Learned fretting policy (v2)
 
 | Changes | Sound rule | Strict, held | Strict, clean | Ready ≤ 177 ms |
 |---|---|---|---|---|
-| All development changes (66) | pending | 41.4 ± 5.8 | 10.2 ± 1.8 | pending |
-| Development, no arm move (23) | pending | 68.4 ± 6.2 | 22.4 ± 4.1 | pending |
-| Development, arm moves (43) | pending | 26.9 ± 5.7 | 3.6 ± 0.6 | pending |
-| Matched training changes | pending | pending | pending | pending |
-| Held-out (run once) | pending | pending | pending | pending |
+| All development changes (66) | 44.9 ± 12.3 | 41.6 ± 5.6 | 10.2 ± 1.9 | 23.7 ± 1.9 |
+| Development, no arm move (23) | 70.5 ± 13.7 | 68.7 ± 5.9 | 22.4 ± 4.2 | 44.9 ± 3.4 |
+| Development, arm moves (43) | 31.2 ± 12.9 | 27.0 ± 5.6 | 3.6 ± 0.6 | 12.4 ± 1.2 |
+| All training changes (518) | 40.6 ± 8.5 | 36.8 ± 3.6 | 11.1 ± 1.2 | 23.5 ± 3.3 |
+| Held-out (66, run once) | 40.9 ± 10.1 | 37.6 ± 4.5 | 10.5 ± 1.7 | 21.9 ± 2.5 |
 
 Percent of rollouts (256 per change), mean ± standard deviation over three seeds. Intervals in the text are 95% bootstrap intervals over chord changes.
 
-On the 66 development changes, which the policy never trained on, 41% of rollouts hold the new chord under the strict rule (95% interval 32 to 52%), but only 10% are also free of any stray contact. The failures are mostly not wrong notes: in the failing changes, each required finger sits on its string inside its fret for most of the final second, 2 to 7 mm from its calibrated spot, while some other part of the hand touches a string or the fretboard 7 to 13% of the time. Clean success also stayed between 2 and 5% throughout training. The sound rule, which ignores touches that do not change the sound, will show how many of these stray contacts actually matter.
+On the 66 development changes, which the policy never trained on, 41% of rollouts hold the new chord under the strict rule (95% interval 32 to 52%), but only 10% are also free of any stray contact. The failures are mostly not wrong notes: in the failing changes, each required finger sits on its string inside its fret for most of the final second, 2 to 7 mm from its calibrated spot, while some other part of the hand touches a string or the fretboard 7 to 13% of the time. Clean success also stayed between 2 and 5% throughout training. Under the sound rule, which ignores touches that do not change the sound, 45% succeed: most stray contacts do not matter. There is no generalization gap: training changes matched to the development set's structure score 41.4%, and the held-out changes, run once, 40.9%.
 
 The split by arm move mirrors the scripted player: 68% of changes held when the arm stays still, 27% when it moves, with intervals that do not overlap (52 to 84% and 17 to 38%). Difficulty also rises with the number of fingers that have to move or land: 82% held with one, 41% with two, 16% with three. By target chord, changes into the one-finger chords (C, C7, Cmaj7, A7) are held almost always, and changes into crowded three- and four-finger chords (C#m, Dm7, E, Em, Dm) almost never. The seeds agree on this pattern (overall held 35 to 45%).
 
@@ -125,7 +132,36 @@ The split by arm move mirrors the scripted player: 68% of changes held when the 
 
 *Figure 3. Chord changes without and with an arm move. Blue: scripted player, changes on cue in five songs. Orange: learned policy, development changes held under the strict rule, mean of three seeds with 95% bootstrap intervals over chord changes. The two bars measure different things; the pattern is the point.*
 
-### 6.2 What an earlier run showed
+### 6.2 What the policy lacked (v3)
+
+v2 fails on 12 of its 26 chords in two ways: one finger never reaches its target, or every finger lands but contact is poor. Each v3 condition changes one thing (three seeds each):
+
+| Condition | Change from v2 | Development | vs v2 (points) | Held-out |
+|---|---|---|---|---|
+| v2 | | 44.9 | | 40.9 |
+| v3-shift | ukulele moved at random in training | 45.4 | +0.5 [−3.6, +4.6] | |
+| v3-touch | fingertip contact forces as input | 51.9 | +6.9 [+3.4, +10.5] | |
+| v3-long | twice the training | 53.5 | +8.6 [+6.1, +11.3] | |
+| v3-posture | reward toward calibrated finger angles | 61.4 | +16.5 [+13.6, +19.5] | |
+| v3-assign | each finger's target and assignment as input | 69.2 | +24.3 [+19.3, +29.2] | 63.7 |
+| v3-full | assign and posture | 77.3 | +32.4 [+26.6, +38.0] | 73.8 |
+| v3-residual | calibrated command plus a learned correction | 99.6 | +54.7 [+45.1, +64.0] | 100.0 |
+
+Paired differences over the same changes, 95% bootstrap intervals. Telling the policy which finger goes where helps most; sensing contact helps no more than training longer. Every condition scores at least as well on development as on training changes.
+
+### 6.3 Compositional generalization by level
+
+| Level | New at test time | Basic skill | New combination |
+|---|---|---|---|
+| 1 | Chord changes never practised | v3-full, training changes: 72.7% | held-out: 73.8% |
+| 2 | Chords never practised, Em7, Csus4, G, Dm (changes into each) | v3-full, trained with them: 100, 100, 99.8, 49.7% | trained without them: 85, 83, 11, 16% |
+| 3 | A change under a told deadline (ready ≤ 177 ms) | same training without the deadline: 34.6% | told the deadline: 33.6% |
+| 4 | Strum patterns and tempos never practised | strum-residual, training pairs: F1 0.998 | held-out pairs 0.998; 102 and 138 BPM 0.998 and 0.997 |
+| 5 | Whole songs, hands trained apart (first 8 bars) | scripted song player: 0.95 to 1.00 | both learned: 0.90 to 0.99 |
+
+New sequences of known contacts cost nothing (levels 1, 4, 5). Level 2 separates two kinds of new chord: Em7 and Csus4, with two pressing fingers, are played from their parts; G and Dm, with three, are not, although G is a practised two-finger chord plus one finger. Level 3: telling the policy the deadline adds nothing over a control trained as long without it. Learned from scratch, the strumming hand never plays a note (F1 0.003): the path-tracking reward is earned by resting where the path rests, and the short strokes, which risk the extra-note penalty, are skipped. With a learned correction on top of the scripted stroke it lands notes 4 to 5 ms from the beat (script: 11.5 ms), and when trained on a randomly moved ukulele it keeps playing with the ukulele 1 mm further away (F1 0.99, every mute), where the script drops to 0.79. With v2 fretting the songs reach only 0.56 to 0.88: the chord is right at 11 to 64% of strokes.
+
+### 6.4 What an earlier run showed
 
 Before moving to the human-like grip, we trained on the palm-down hand with four chords (C, G, Am, F). That policy held 80% of chord changes. Every change ending on G failed, while the scripted planner did all of them, so the failure was in learning, not reach. G was the only chord with two fingers on one fret. The changes we made in response (hold periods during training and a cap on exploration noise) are part of the current setup.
 
@@ -133,16 +169,16 @@ Before moving to the human-like grip, we trained on the palm-down hand with four
 
 - **Rigid strings.** Strings do not bend, so the presses that pass here (0.02 to 0.15 N at the weakest string) are far below the 1 to 3 N a real nylon string needs, and buzzing is not modelled.
 - **Fixed instrument and supported arm.** The ukulele and the forearm's base are fixed in space, with no stand dynamics, noise or disturbances.
-- **Strumming without string collisions.** Notes come from fingertip crossings; mutes rely on the strumming hand passing slightly into the strings. An experiment with real strumming contact detects 96 to 100% of notes but is not yet used in the songs.
+- **Scripted strumming without string collisions.** The scripted player's notes come from fingertip crossings; mutes rely on the strumming hand passing slightly into the strings. The learned strumming hand plays by contact.
 - **Fast fingers.** The Shadow Hand's finger actuators are strong for their link masses, so finger moves are faster than a human's. The arm, not the fingers, limits most changes.
-- **Two simulators.** RL trains in MuJoCo Warp at a 4 ms step; calibration and the scripted player use native MuJoCo at 2 ms. Final RL numbers should be confirmed by replaying in native MuJoCo.
+- **Two simulators.** Fretting RL trains in MuJoCo Warp at a 4 ms step; strumming RL and the song scene run at 2 ms, where the fretting policy scores within 1.2 points of 4 ms. Calibration and the scripted player use native MuJoCo.
 - **Scripted arm in RL.** The policy controls the fingers only. Learning the arm placement as well would be a harder and more complete test.
 
 ## 8. Conclusion and future work
 
-A Shadow Hand can play a useful set of ukulele chords under real contact in a human-like grip, and two hands can play whole songs on time, as long as the arm stays still between chords. Where the hand fails, the cause is specific and testable: barre chords need a fingertip joint that bends backward, and arm repositioning, not finger travel, is the slow part of most chord changes. A learned fretting policy carries part of this skill to chord changes it never practised, and fails where the scripted player does: on changes that move the arm, and on crowded chords.
+A Shadow Hand can play a useful set of ukulele chords under real contact in a human-like grip, and two hands can play whole songs on time, as long as the arm stays still between chords. Where the hand fails, the cause is specific and testable: barre chords need a fingertip joint that bends backward, and arm repositioning, not finger travel, is the slow part of most chord changes. Learned in parts, the skills carry over to new sequences: chord changes, strum patterns and tempos never practised, and whole songs played by two hands that never trained together. They do not carry over to a new set of three simultaneous contacts, and the hardest part to learn is making contact at all; a learned correction on top of a calibrated pose closes that gap for both hands.
 
-Next steps are to give the policy the strum deadline, so the learned hand can play the songs itself; to let the policy learn the arm placement; and to replace rigid strings with bendable ones, which turns fretting into manipulating a tensioned deformable object where force matters.
+Next steps are to let the policy learn the arm placement; to reward the strike itself, so that strumming can be learned from scratch; and to replace rigid strings with bendable ones, which turns fretting into manipulating a tensioned deformable object where force matters.
 
 ## References
 
@@ -168,7 +204,7 @@ Next steps are to give the policy the strum deadline, so the learned hand can pl
 
 ## Appendix A. Reproducing the results
 
-Commands for every number above are in the repository: chord calibration and the sound rule (`experiments/hand_pose/`), songs (`experiments/hand_pose/song_player.py`), RL training and evaluation on CARC (`slurm/fret_train.sbatch`, `slurm/fret_eval.sbatch`) and the results tables (`scripts/rl_results.py`).
+Commands for every number above are in the repository: chord calibration and the sound rule (`experiments/hand_pose/`), songs (`experiments/hand_pose/song_player.py`), RL training and evaluation on CARC (`slurm/fret_train.sbatch`, `slurm/fret_eval.sbatch`, `slurm/strum_train.sbatch`), local scoring (`scripts/rl_eval.py`, `scripts/rl_strum_eval.py`, `scripts/rl_strum_report.py`), songs with learned hands (`scripts/rl_song.py`) and the results tables (`scripts/rl_results.py`, `scripts/rl_morning.py`). The trained policies are in `outputs/rl-checkpoints/`.
 
 ## Appendix B. The chord table
 
@@ -184,4 +220,5 @@ Commands for every number above are in the repository: chord calibration and the
 | 2. What the hand can hold | `figures/fig_chords.png` (from `scripts/report_figures.py`) | done |
 | 3. Chord changes by arm move | `figures/fig_arm_move.png` (from `scripts/report_figures.py --rl outputs/rl-results.json`) | done with strict-rule numbers; regenerate with the sound rule |
 | A1. The chord table, contact points marked | `figures/fig_chord_chart.png` (from `docs/chords/chord-chart.svg`) | done |
-| RL training curves, three seeds | from W&B | to do (Jithin) |
+| RL training curves, three seeds | from W&B | to do |
+| Results by level, songs, strumming | the presentation's charts | to do |

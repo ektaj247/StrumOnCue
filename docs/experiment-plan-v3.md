@@ -8,13 +8,13 @@ Can a learned dexterous policy reach multi-finger contact configurations on time
 
 | Level | New at test time | Experiment | Status |
 |---|---|---|---|
-| 1 | Chord changes between practised chords | 518 / 66 / 66 split | v2: dev 44.7% vs matched training 41.4% (sound rule); failures are basic skills, not composition |
-| 2 | Chords never seen: Em7, Csus4, G, Dm | v3-chordout: trained without them; each of their string–fret contacts and finger assignments appears in at least two training chords | to run |
-| 3 | Chord change × deadline | Timing stage (v3-timing): the fretting policy sees the time to the next strum | built; baseline measured (v2 ready within Riptide's 114 ms: 16–21%) |
-| 4 | Rhythm × tempo | Strumming RL: held-out tempos 102 and 138, held-out pattern × tempo pairs | built; training |
-| 5 | Whole songs | Both learned hands together on the demo songs | last |
+| 1 | Chord changes between practised chords | 518 / 66 / 66 split | Done. No gap for any condition; held-out sound v2 40.9%, v3-full 73.8%, v3-residual 100% |
+| 2 | Chords never seen: Em7, Csus4, G, Dm | v3-chordout: trained without them; each of their string–fret contacts and finger assignments appears in at least two training chords | Done. Em7 and Csus4 compose (85%, 83%); G and Dm do not (11%, 16%) |
+| 3 | Chord change × deadline | Timing stage (v3-timing): the fretting policy sees the time to the next strum | Done. No gain over a control trained as long without the deadline, in changes or in songs |
+| 4 | Rhythm × tempo | Strumming RL: held-out tempos 102 and 138, held-out pattern × tempo pairs | Done. Residual strumming: no gap (F1 0.995–0.999); from scratch: no notes |
+| 5 | Whole songs | Both learned hands together on the demo songs | Done. Song F1 0.90–0.99 (scripted player 0.95–1.00) |
 
-Every level reports two numbers side by side: success on the basic skills involved (holding each chord, single strokes) and on the new combination.
+Every level reports two numbers side by side: success on the basic skills involved (holding each chord, single strokes) and on the new combination. Each prediction below is marked held or failed in [rl-levels.md](rl-levels.md).
 
 ## Fretting v3
 
@@ -94,7 +94,7 @@ The path term makes strum imitation plus task reward: the policy never sees the 
 | S1 | Training pairs: F1 ≥ 0.95, mutes ≥ 90%, onset error ≤ 15 ms (scripted replay: 11.5 ms) |
 | S2 | Held-out pairs: within 5 F1 points of training pairs with the same pattern |
 | S3 | Held-out tempos: within 5 points at 102 BPM (between trained tempos); 5–20 points lost at 138 (beyond them) |
-| S4 | 1 mm away from the hand: strum-residual-shift F1 ≥ 0.90 with mutes ≥ 50%; strum-residual falls with the script |
+| S4 | 1 mm away from the hand: strum-residual-shift F1 ≥ 0.90 with mutes ≥ 50%; strum-residual falls with the script (half held: 0.993 with every mute; strum-residual did not fall, 0.918) |
 | S5 | strum (whole motion) reaches F1 ≥ 0.5 on training pairs within 2000 iterations |
 
 Riptide is played at 160 BPM, above every training tempo, so in the songs (level 5) it is an extrapolation in tempo as well as a composition.

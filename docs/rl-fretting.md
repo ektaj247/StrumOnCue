@@ -2,7 +2,7 @@
 
 A PPO policy moves the fretting fingers from one chord to the next. CARC jobs and scoring: [experiment-design.md](experiment-design.md). Tables: [rl-results.md](rl-results.md). Next runs: [experiment-plan-v3.md](experiment-plan-v3.md).
 
-**Status (2026-12-01).** v2, three seeds: dev sound 44.7%, matched training changes 41.4% (no generalization gap); 12 of 26 chords never learned. Details in the run log.
+**Status (2026-12-03).** Held-out sound, run once, three seeds: v2 40.9%, v3-assign 63.7%, v3-full (assign + posture) 73.8%, v3-residual 100%. No condition scores worse on held-out changes than on training changes. Chords never practised: two-finger Em7 and Csus4 compose (85%, 83%), three-finger G and Dm do not (11%, 16%). A told strum deadline adds nothing over training longer. Results by level: [rl-levels.md](rl-levels.md); details in the run log.
 
 The fretting hand is a modified Shadow Hand: the upstream left hand with each finger's two outer joints (J1 and J2) coupled. Results are for that model.
 
