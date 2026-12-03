@@ -1,0 +1,67 @@
+# RL for the strumming hand
+
+**Status (2026-12-02).** Task built and self-checked. Nine runs on CARC: strum, strum-residual and strum-residual-shift, seeds 42, 1 and 2, 2000 iterations. Locally the policy does not learn notes from scratch; the residual policy does, under hidden shifts.
+
+## The task
+
+| Part | Design |
+|---|---|
+| Scene | Right Shadow Hand on its stage and elbow hinge, ukulele from the chord table, strings open ([assets/strum_scene_v1.xml](../assets/strum_scene_v1.xml), exported by [strum/strum_scene.py](../strum/strum_scene.py)) |
+| Actions (18, 100 Hz) | Stage x, y, z, elbow swing, wrist (2), fingers J4, J3 and coupled J0 (12); thumb held. The swing command leads its target by kv/kp times its rate of change, as the scripted strummer drives the servo |
+| Observations | Joint state, strum point, press force per string (±20% gain error, 0.02 N noise), next 4 strokes (time to it, down/up/mute, soft), last action |
+| Notes | A finger part pressing a string with at least 0.05 N lets go (below 0.025 N) while the hand sweeps at 0.05 m/s or more; presses of one string within 60 ms are one note. A hit is within ±50 ms of an expected note of the same string and direction. A mute: every string at least 0.05 N during its 60 ms hold. Checked every 2 ms physics step |
+| Reward | Hit +1, timing up to +0.5, extra note −0.5, missed note −1, mute ±2, the strum point following the scripted strummer's path (coarse, middle and fine terms), hand on the neck or body, a string pressed above 10 N, action rate |
+| Split | [strum/strum_patterns.py](../strum/strum_patterns.py): P1–P8 × 70, 90, 110, 120 BPM. Train 26 pairs; dev P5 at 110, P7 at 90; held-out pairs P6 at 120, P2 at 90, P4 at 70, P7 at 110; held-out tempos 102 and 138 for every pattern |
+
+| Variant | Change |
+|---|---|
+| strum | The policy produces the whole motion |
+| strum-shift | Training only: the ukulele moves by a hidden random amount each episode (±2 mm along and across, ±1 mm off the fretboard; the fretting task's v3-shift) |
+| strum-residual | Swing and stage height = the scripted strummer's command + correction; every action a small correction (swing ±0.05 rad, stage ±2 mm, wrist ±0.05 rad, fingers ±0.1); exploration noise starts at 0.1 |
+| strum-residual-shift | Both |
+
+Files: [strum/rl_strum/](../strum/rl_strum/) (task), [scripts/rl_strum_selfcheck.py](../scripts/rl_strum_selfcheck.py), [scripts/rl_strum_eval.py](../scripts/rl_strum_eval.py), [slurm/strum_train.sbatch](../slurm/strum_train.sbatch) (self-check, training, train and dev evaluation).
+
+## Checks
+
+**Scene export.** The scripted contact strummer plays the same notes in the exported scene as in the experiment scene: Riptide 80/80 (onset error −1.42 ms in both), Stand By Me 32/32 with 8/8 mutes, Viva la Vida 144/144.
+
+**Self-check** (run first in every job). The scripted strummer, replayed through the policy's actions on all 26 training pairs:
+
+1. the environment's expected notes equal the scripted strummer's (26/26);
+2. note F1 1.000 (996/996, no extra notes), mutes 12/12, onset error 11.2 ms (10 ms control);
+3. the online note count agrees with `strum.strumming.score` (26/26);
+4. the path in the reward equals the scripted plan to 0.0001 mm; the replay scores 0.92 on it;
+5. a hidden shift moves the strings but not what the policy observes.
+
+Residual variants replay with zero correction: the same F1 1.000.
+
+## Run log (local, RTX 4060, 2048 environments)
+
+| Design | Iterations | Notes | What it learned |
+|---|---:|---|---|
+| Path rewarded only while a stroke or mute is due | 40, 300 | 0 | to keep off the strings: extra notes fell from 79% to 8% |
+| Path rewarded at all times (coarse and fine, then a middle term; exploration 0.3) | 300, 538 | 0 | path reward flat at 0.6 from iteration 300: 2 mm from the path between strokes, 35 mm behind it during strokes, hovering above the strings |
+| + velocity lead in the swing action | 300 | 0 of 2600 | the same, 35.6 mm behind during strokes: it never times the sweep |
+| Residual on swing and height only, under hidden shifts | 100 | F1 0.04–0.16 | worse than the script: the 16 full-range actions (wrist, fingers, stage) wreck every stroke |
+| Residual on every action, exploration 0.1, under hidden shifts | 100 | F1 0.94 at iteration 80, 99% of notes, mutes 5% | plays and adapts to the moved ukulele; mutes not yet |
+
+A strum gives no partial credit: the sweep (about 55 mm in 50 ms), its timing (±50 ms), its depth (2 mm into the strings) and the release must all line up, and touching the strings at the wrong time costs an extra-note penalty, so keeping away is the easy optimum. The from-scratch runs on CARC test whether 13 times more experience breaks through (prediction S5 in [experiment-plan-v3.md](experiment-plan-v3.md)).
+
+## Scripted strummer under a hidden shift
+
+The scripted strummer replayed through the actions, training pairs:
+
+| Hidden shift | Note F1 | Mutes |
+|---|---|---|
+| none | 0.998 | 12/12 |
+| 2 mm along the strings | 0.998 | 12/12 |
+| 2 mm across | 0.998 | 0/12 |
+| 1 mm toward the hand | 0.947 (112 extra notes) | 12/12 |
+| 1 mm away from the hand | 0.791 (35% missed) | 0/12 |
+
+Measured before the velocity lead moved into the action (replay F1 then 0.998 without shift, now 1.000).
+
+## Finger drift in long episodes
+
+Each finger's two outer joints (J1, J2) are driven by one tendon that sets only their sum; unlike the fretting hand, the strumming hand has no constraint keeping them equal. Under repeated strokes the split creeps: over 25 s of Viva la Vida, middle finger J1 −0.097 rad and J2 +0.097 rad, index finger ±0.08, ring finger ±0.04. The strum point rises from 0.13 to 1.1 mm above its stroke depth, and soft strokes (1.5 mm deep) stop reaching the G string after about 9 s: 258 of 288 notes with both hands scripted. 100 solver iterations instead of 20 change nothing (260/288, the same drift). Training episodes (6 s) reach about 0.7 mm. Fix for the next scene version: a J1 = J2 equality per finger, as in the fretting hand; it changes the scene, so it needs new strumming runs.

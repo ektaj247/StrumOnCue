@@ -21,6 +21,7 @@
 #   VARIANT: the condition the checkpoint was trained in (default v2); it must match, or the policy's inputs differ.
 #   SHIFT_MM: move the ukulele without telling the policy, "x y z" in mm, e.g. SHIFT_MM="0 2 0" (2 mm across).
 #   PHYSICS_DT: physics step in s (policy step stays 20 ms), e.g. PHYSICS_DT=0.002 as in the two-hand scene.
+#   DEADLINE_MS: v3-timing only, the strum deadline the policy is told for every change, e.g. DEADLINE_MS=114.
 
 set -euo pipefail
 
@@ -36,5 +37,5 @@ cd "$PROJECT_DIR"
 echo "host: $(hostname)   commit: $(git rev-parse --short HEAD)   checkpoint: ${CHECKPOINT:?Set CHECKPOINT}"
 
 "$PY" scripts/rl_eval.py --checkpoint "$CHECKPOINT" --split "$SPLIT" --rollouts "${ROLLOUTS:-256}" \
-  --variant "${VARIANT:-v2}" --shift-mm ${SHIFT_MM:-0 0 0} ${PHYSICS_DT:+--physics-dt "$PHYSICS_DT"} \
+  --variant "${VARIANT:-v2}" --shift-mm ${SHIFT_MM:-0 0 0} ${PHYSICS_DT:+--physics-dt "$PHYSICS_DT"} ${DEADLINE_MS:+--deadline-ms "$DEADLINE_MS"} \
   --output "outputs/rl-eval-$SPLIT-$SLURM_JOB_ID"

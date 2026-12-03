@@ -60,6 +60,8 @@ def load(folder):
     setup = re.sub(r'-s\d+$', '', run.split('_', 2)[-1])
     if any(summary.get('shift_mm') or []):          # hidden instrument shift: a separate condition
         setup += ' shift ' + ' '.join(f'{v:g}' for v in summary['shift_mm']) + ' mm'
+    if summary.get('deadline_ms') is not None:        # v3-timing evaluated at one told deadline
+        setup += f" deadline {summary['deadline_ms']:g} ms"
     if summary.get('physics_dt'):                   # physics step changed from training (two-hand scene: 2 ms)
         setup += f" dt {summary['physics_dt'] * 1000:g} ms"
     return {'folder': str(folder), 'run': run, 'iteration': int(match.group(2)) if match else None,

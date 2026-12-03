@@ -8,6 +8,8 @@
 3. Envs that restart do not inherit contact history from their last episode.
 4. A contact that exists only between policy steps is still counted.
 5. More hand contacts than the sensor keeps is reported, not ignored.
+6. A hidden shift moves the ukulele, not what the policy observes.
+7. v3-timing: the strum deadline counts down and the strum reward follows the chord.
 """
 import argparse
 import sys
@@ -127,6 +129,20 @@ def main():
     mdp.set_instrument_shift(env, torch.zeros(3, device=device))
     check('6 hidden instrument shift', moved < 1e-5 and hidden < 1e-5,
           f'true frame off by {moved * 1000:.4f} mm, observed frame moved {hidden * 1000:.4f} mm')
+
+    # 7. v3-timing: the deadline counts down with time and the strum reward follows the chord after it.
+    if 'time_to_strum' in env.observation_manager.active_terms['actor']:
+        term.deadline[:] = .1
+        term.since_switch[:] = 0.
+        before = mdp.time_to_strum(env)[:, 0].clone()
+        for _ in range(10):
+            env.step(hold)
+        after = mdp.time_to_strum(env)[:, 0]
+        drop = float((before - after).mean())
+        cue = mdp.on_cue(env)
+        right = mdp.contact_state(env)['chord_ok']
+        check('7 strum deadline', abs(drop - 2. * 10 * env.step_dt) < 1e-4 and bool((cue == 2. * right.float() - 1.).all()),
+              f'countdown {drop / 2:.3f} s over {10 * env.step_dt:.3f} s, reward +1 on {int((cue > 0).sum())}/{env.num_envs} held chords')
 
     env.close()
     print('SELF-CHECK', 'FAILED: ' + ', '.join(failures) if failures else 'PASSED', f'({device})')

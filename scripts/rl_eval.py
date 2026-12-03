@@ -53,6 +53,8 @@ def main():
                         help='move the ukulele without telling the policy: along the strings, across, off the fretboard')
     parser.add_argument('--rollouts', type=int, default=256, help='rollouts per chord change')
     parser.add_argument('--period', type=float, default=3., help='seconds allowed per chord change')
+    parser.add_argument('--deadline-ms', type=float, default=None,
+                        help='v3-timing: the strum deadline the policy is told, the same for every change')
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--max-envs', type=int, default=4096, help='simulated copies per batch')
     parser.add_argument('--device', default='cuda:0' if torch.cuda.is_available() else 'cpu')
@@ -72,6 +74,8 @@ def main():
     cfg.scene.num_envs = min(len(todo), per_batch) * a.rollouts
     cfg.commands['chord'].resampling_time_range = (a.period, a.period)
     cfg.commands['chord'].hold_probability = 0.
+    if a.deadline_ms is not None:
+        cfg.commands['chord'].deadline_s = a.deadline_ms / 1000.
     cfg.episode_length_s = 1e6
     agent = fret_ppo_cfg()
     env = RslRlVecEnvWrapper(ManagerBasedRlEnv(cfg=cfg, device=a.device), clip_actions=agent.clip_actions)
@@ -203,7 +207,7 @@ def main():
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    summary = {'checkpoint': str(a.checkpoint), 'split': a.split, 'variant': a.variant, 'shift_mm': list(a.shift_mm), 'physics_dt': a.physics_dt,
+    summary = {'checkpoint': str(a.checkpoint), 'split': a.split, 'variant': a.variant, 'shift_mm': list(a.shift_mm), 'physics_dt': a.physics_dt, 'deadline_ms': a.deadline_ms,
                'weakest_press_N': float((press / scale).mean()), 'period_s': a.period, 'rollouts_per_pair': a.rollouts,
                'seed': a.seed, 'fretboard_rule': table['fretboard_rule'], 'force_threshold_N': mdp.FORCE_THRESHOLD,
                'required_hold_fraction': term.cfg.required_hold_fraction, 'hold_window_s': term.cfg.hold_window_s, 'hold_window_steps_judged': window,

@@ -9,6 +9,8 @@
 | [manipulation.md](manipulation.md) | How each part of the project relates to robot manipulation |
 | [experiment-design.md](experiment-design.md) | The RL experiment end to end: what runs on CARC, how results come back and how they are scored |
 | [rl-fretting.md](rl-fretting.md) | The RL task for the fretting hand: observations, reward, checks and run log |
+| [rl-strumming.md](rl-strumming.md) | The RL task for the strumming hand: notes from contact, variants, checks and run log |
+| [rl-songs.md](rl-songs.md) | Both hands in one scene: songs scored by rhythm, chord and pitch |
 | [roadmap.md](roadmap.md) | Deadlines, chord list, songs and the demo set |
 | [risks.md](risks.md) | Risks and trade-offs of the main design choices |
 | [benchmark-v2.md](benchmark-v2.md) | Draft of the next benchmark: demo patterns and tempos, chord-change windows, test factors |

@@ -17,6 +17,9 @@
 #   sbatch --export=ALL,VARIANT=v3-touch,RUN_NAME=v3-touch-s42,SEED=42 slurm/fret_train.sbatch
 #   RESUME_RUN continues a run folder under logs/rsl_rl/strum_fret/ for ITERATIONS more (v3-long):
 #   sbatch --export=ALL,RESUME_RUN=<v2-s42 run folder>,ITERATIONS=3000,RUN_NAME=v3-long-s42,SEED=42 slurm/fret_train.sbatch
+#   WIDEN_FROM continues a trained checkpoint in a variant with more inputs (level 3: + timing); WIDEN_FROM_VARIANT is
+#   the variant it was trained in (scripts/rl_add_inputs.py):
+#   sbatch --export=ALL,VARIANT=v3-touch+timing,WIDEN_FROM=logs/rsl_rl/strum_fret/<run>/model_2999.pt,WIDEN_FROM_VARIANT=v3-touch,ITERATIONS=1000,RUN_NAME=v3-touch+timing-s42,SEED=42 slurm/fret_train.sbatch
 
 set -euo pipefail
 
@@ -42,6 +45,13 @@ TASK="Strum-Fret-Shadow"
 echo "variant: $VARIANT   task: $TASK"
 "$PY" scripts/rl_selfcheck.py --variant "$VARIANT"
 
+if [ -n "${WIDEN_FROM:-}" ]; then
+  WIDENED=$("$PY" scripts/rl_add_inputs.py --checkpoint "$WIDEN_FROM" --from-variant "${WIDEN_FROM_VARIANT:?Set WIDEN_FROM_VARIANT}" \
+    --to-variant "$VARIANT" --run-name "${RUN_NAME:-pilot}" | tee /dev/stderr | grep '^RESUME_RUN=')
+  RESUME_RUN=$(echo "$WIDENED" | sed 's/RESUME_RUN=\([^ ]*\).*/\1/')
+  RESUME_CHECKPOINT=$(echo "$WIDENED" | sed 's/.*RESUME_CHECKPOINT=//')
+  echo "widened $WIDEN_FROM ($WIDEN_FROM_VARIANT) -> $RESUME_RUN/$RESUME_CHECKPOINT"
+fi
 RESUME=()
 [ -n "${RESUME_RUN:-}" ] && RESUME=(--agent.resume True --agent.load-run "$RESUME_RUN" --agent.load-checkpoint "${RESUME_CHECKPOINT:-model_2999.pt}")
 "$PY" scripts/rl_train.py "$TASK" \

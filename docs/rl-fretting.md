@@ -154,6 +154,20 @@ Mean over seeds, ± the spread between seeds. Sound on dev by seed: 52.9% (seed 
 
 **Am diagnostics** (from the six `results.csv` files: all 23 changes into Am, three seeds). The middle fingertip sits 2.9 to 3.3 mm from its calibrated spot, so it does reach the G string at fret 2. But it presses correctly only 44 to 56% of the judged second, and unwanted contact is present 25 to 48% of it. The numbers barely change with the source chord, so each policy goes to the same wrong Am shape every time. Am fails on contact quality, not on reach: the same cause as the first runs' failures, much stronger. Before choosing the change for the next run, record which geoms the unwanted contact involves for Am (the C string, the fretboard, or another finger).
 
+### 2 ms physics and the hidden shift, v2 (2026-12-02)
+
+The two-hand scene runs at 2 ms, as strumming needs. v2 seed 42 on dev, 32 rollouts, at 4 and 2 ms: sound 50.0% and 51.1% (paired +1.2 points [+0.1, +2.3]), strict held 43.6% and 43.3%, clean 8.6% and 7.2%; no change moves by more than 25 points ([rl-songs.md](rl-songs.md)). The fretting runs stay at 4 ms.
+
+Hidden shift across the strings, dev sound by seed (42, 1, 2), current scoring code:
+
+| Shift across | Seed 42 | Seed 1 | Seed 2 | Calibrated holds |
+|---|---:|---:|---:|---:|
+| none | 50.7% | 52.9% | 30.6% | 26/26 |
+| 1 mm | 56.0% | 54.1% | 30.1% | 20/26 |
+| 2 mm | 55.4% | 53.7% | 34.7% | 6/26 |
+
+The learned policy is not hurt where the calibrated holds fail, likely because it presses with the whole pad, and a shift can cancel its own placement bias (seed 42 improves). The planned test (v3-shift 20 points above v2 under a 2 mm shift) cannot show an effect. Next: larger shifts in both directions (±4 and ±6 mm across, ±1 mm off the fretboard) for v2, v3-touch, v3-shift and v3-touch+shift, reported as exploratory.
+
 ## v3 conditions (2026-12-02)
 
 Built in `strum/rl` and selected with `VARIANT` in the CARC jobs ([experiment-plan-v3.md](experiment-plan-v3.md)):

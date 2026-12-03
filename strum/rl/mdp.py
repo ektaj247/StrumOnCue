@@ -213,6 +213,10 @@ class ChordCommandCfg(CommandTermCfg):
     """After a switch, contacts of the previous chord are not counted as unwanted."""
     required_hold_fraction: float = .95
     hold_probability: float = 0.
+    deadline_range: tuple[float, float] | None = None
+    """v3-timing, training: each target period gets a strum deadline drawn from this range (s after the switch)."""
+    deadline_s: float | None = None
+    """v3-timing, evaluation: the same deadline for every period (rl_eval.py --deadline-ms)."""
     """Chance that a new target equals the current chord (training only).
 
     A hold period starts with the chord already fretted, so the policy sees
@@ -240,6 +244,7 @@ class ChordCommand(CommandTerm):
         self.version = 0            # bumped whenever any source or target changes
         self._restart_step = torch.full((self.num_envs,), -1, dtype=torch.long, device=self.device)
         self.since_switch = zeros()
+        self.deadline = torch.full((self.num_envs,), 1e3, device=self.device)   # no deadline unless v3-timing
         self.window_steps, self.window_ok = zeros(), zeros()
         self.period_unwanted = zeros(torch.bool)
         self._steps, self._ok_sum, self._periods, self._held, self._clean = zeros(), zeros(), zeros(), zeros(), zeros()
@@ -315,6 +320,11 @@ class ChordCommand(CommandTerm):
         if self.forced is not None:
             self.target[env_ids] = torch.where(first, self.forced[1][env_ids], self.target[env_ids])
         self.since_switch[env_ids] = 0.
+        if self.cfg.deadline_s is not None:
+            self.deadline[env_ids] = self.cfg.deadline_s
+        elif self.cfg.deadline_range is not None:
+            lo, hi = self.cfg.deadline_range
+            self.deadline[env_ids] = lo + (hi - lo) * torch.rand(len(env_ids), device=self.device)
         self.window_steps[env_ids] = 0.
         self.window_ok[env_ids] = 0.
         self.period_unwanted[env_ids] = False
@@ -557,6 +567,12 @@ def touch(env: ManagerBasedRlEnv, noise: float = .02, gain: float = .2) -> torch
     return force.clamp(0., 2.)
 
 
+def time_to_strum(env: ManagerBasedRlEnv, scale: float = 2.) -> torch.Tensor:
+    """v3-timing: time left until the next strum (s, negative once it has passed; clipped to -0.5..1)."""
+    term: ChordCommand = env.command_manager.get_term('chord')
+    return ((term.deadline - term.since_switch).clamp(-.5, 1.) * scale)[:, None]
+
+
 def goal_frets(env: ManagerBasedRlEnv) -> torch.Tensor:
     """Target fret of each string, one-hot over frets 0..MAX_FRET (0 is open)."""
     return env.command_manager.get_command('chord')
@@ -614,6 +630,13 @@ def correct_contacts(env: ManagerBasedRlEnv) -> torch.Tensor:
 
 def chord_ok(env: ManagerBasedRlEnv) -> torch.Tensor:
     return contact_state(env)['chord_ok'].float()
+
+
+def on_cue(env: ManagerBasedRlEnv) -> torch.Tensor:
+    """v3-timing: from the strum on, +1 for each step the chord is right and -1 for each step it is not."""
+    term: ChordCommand = env.command_manager.get_term('chord')
+    due = term.since_switch >= term.deadline
+    return due * (2. * contact_state(env)['chord_ok'].float() - 1.)
 
 
 def unwanted_contact(env: ManagerBasedRlEnv, scale: float = .5) -> torch.Tensor:

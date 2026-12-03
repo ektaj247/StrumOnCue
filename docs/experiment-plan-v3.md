@@ -10,7 +10,7 @@ Can a learned dexterous policy reach multi-finger contact configurations on time
 |---|---|---|---|
 | 1 | Chord changes between practised chords | 518 / 66 / 66 split | v2: dev 44.7% vs matched training 41.4% (sound rule); failures are basic skills, not composition |
 | 2 | Chords never seen: Em7, Csus4, G, Dm | v3-chordout: trained without them; each of their string–fret contacts and finger assignments appears in at least two training chords | to run |
-| 3 | Chord change × deadline (pattern, tempo) | Timing stage: the fretting policy sees the time to the next strum | to build |
+| 3 | Chord change × deadline | Timing stage (v3-timing): the fretting policy sees the time to the next strum | built; baseline measured (v2 ready within Riptide's 114 ms: 16–21%) |
 | 4 | Rhythm × tempo | Strumming RL: held-out tempos 102 and 138, held-out pattern × tempo pairs | built; training |
 | 5 | Whole songs | Both learned hands together on the demo songs | last |
 
@@ -54,7 +54,13 @@ A hypothesis holds if its prediction holds on dev and train with intervals exclu
 
 ## Timing stage
 
-The fretting policy additionally sees the time until the next strum. The reward pays for the chord sounding right at the strum and penalizes it sounding wrong then. Training windows 114–435 ms from patterns P1–P8 at 70, 90, 110 and 120 BPM. Held out: 102 and 138 BPM, and change × pattern pairs chosen by the split rule.
+`v3-timing`, combined with the condition chosen on dev (e.g. `v3-touch+timing`). Each target change gets a strum deadline; the policy observes the time left until it, and from the deadline on is paid +1 for each step the chord is right and −1 for each step it is not (weight 2). Training deadlines are uniform in 100–450 ms, the span of the demo songs' change windows. It continues from that condition's trained checkpoint (`scripts/rl_add_inputs.py` adds the new input with zero weights, so the policy starts exactly as before; checked: identical actions), 1000 iterations, three seeds. Evaluation tells every change the same deadline (`rl_eval.py --deadline-ms`), once per song window (114, 144, 177, 221, 260, 435 ms), on the dev changes: never-practised changes under a deadline is the composition. The baseline is the same parent policy, which never sees a deadline.
+
+| | Prediction |
+|---|---|
+| T1 | Ready within the window, dev: +10 points over the parent at 177, 221 and 260 ms |
+| T2 | At 114 ms, changes that move the arm stay below 10% for both: the arm needs 210–320 ms |
+| T3 | Sound held, dev: within 5 points of the parent (no loss of chord quality) |
 
 ## Strumming RL
 
