@@ -2,7 +2,7 @@
  "song": "viva-la-vida",
  "bpm": 138,
  "cycles": 8,
- "fret": "C:/Users/user/AppData/Local/Temp/claude/b72d9f4a7b42403d/9b430801-6f8a-41ef-aa31-9f0c81216deb/scratchpad/ckpt/v2-s42/model_2999.pt",
+ "fret": "outputs/rl-checkpoints/v2-s42/model_2999.pt",
  "strum": "scripted",
  "fret_variant": "v2",
  "strum_variant": "strum",
