@@ -35,6 +35,7 @@ A multi-fingered hand must reach a multi-finger contact configuration (which fin
 | Making contact is the bottleneck; corrections on a planned pose close it | Residual RL on a planned or demonstrated pose | Fretting 74% learned vs 100% residual; strumming from scratch never touches a string, residual F1 0.998 |
 | Shaping can pay a policy to avoid the risky contact | Reward design for strikes (hammering, pressing, drumming) | From scratch the strummer rests on the path and skips the strokes |
 | A learned correction copes with a moved object where the script fails | Robustness to object pose | Ukulele 1 mm away from the strumming hand: script 0.79, residual 0.92, residual trained on moved ukuleles 0.99 |
+| Practising with a moved object helps beyond the range practised; touch does not | Robustness to object pose | Ukulele moved 4 mm across the strings: fretting trained on ±2 mm shifts keeps 11.5 points more than v2; touch adds nothing (exploratory sweep) |
 
 ## What the experiments do not cover yet
 
@@ -42,7 +43,7 @@ A multi-fingered hand must reach a multi-finger contact configuration (which fin
 |---|---|---|
 | Calibrated presses are light (0.02–0.15 N) | Force regulation: a real string needs 1–3 N. The hand can do it: 22 of 26 chords still sound right at ≥ 1 N when pushed harder (hand-pose log, step 72) | A force target in the reward; bendable strings |
 | Arm placement is scripted | Arm–hand coordination is where changes are slowest | A run where the policy also controls the arm |
-| Touch did not help the fretting hand | Closed-loop contact correction should matter most when the object moves | The hidden-shift sweep (exploratory, [rl-fretting.md](rl-fretting.md)); a reward that requires correcting after a shift |
+| Touch did not help the fretting hand, even with the instrument moved 4–6 mm | Closed-loop contact correction should matter most when the object moves | A reward that pays for correcting after a shift; touch with a history of contacts |
 | Simulation only, rigid strings | Transfer to real hands and instruments | Bendable strings ([future/deformable-strings.md](future/deformable-strings.md)) |
 
 ## Contribution

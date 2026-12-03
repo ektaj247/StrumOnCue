@@ -147,7 +147,7 @@ v2 fails on 12 of its 26 chords in two ways: one finger never reaches its target
 | v3-full | assign and posture | 77.3 | +32.4 [+26.6, +38.0] | 73.8 |
 | v3-residual | calibrated command plus a learned correction | 99.6 | +54.7 [+45.1, +64.0] | 100.0 |
 
-Paired differences over the same changes, 95% bootstrap intervals. Telling the policy which finger goes where helps most; sensing contact helps no more than training longer. Every condition scores at least as well on development as on training changes.
+Paired differences over the same changes, 95% bootstrap intervals. Telling the policy which finger goes where helps most; sensing contact helps no more than training longer. Every condition scores at least as well on development as on training changes. Training under random ±2 mm shifts adds nothing at small shifts, but where the hand breaks, with the ukulele moved 4 mm across the strings, it keeps 11.5 points more than v2 [7.9, 15.3]; touch adds nothing there either (an exploratory sweep).
 
 ### 6.3 Compositional generalization by level
 

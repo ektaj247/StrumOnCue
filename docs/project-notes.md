@@ -68,7 +68,7 @@ At most 4 min 30 s, strictly timed, no questions. The deck is built around robot
 - 2026-11-30: title *Learning to Play Ukulele with Robot Hands*; Riptide at 160 BPM; Fly Me to the Moon 41/69 with a 10× stiffer arm; RL v2 trained (three seeds); sound rule and ready time in the RL evaluation; report and slides drafted.
 - 2026-12-01: RL v2 scored with the sound rule on dev and train: no generalization gap, 12 chords never learned (two failure kinds); v3 plan.
 - 2026-12-02: v3 conditions trained and scored (assign +24 points, posture +16, touch and shift within seed noise, residual 100%); strumming RL built and trained; force probe; hidden instrument shift.
-- 2026-12-03: held-out run once; v3-full (assign + posture) 73.8%; chords never practised; told deadline (no gain over its control); strumming from scratch diagnosed, residual strumming generalizes and survives a moved ukulele; both learned hands play songs (song F1 0.90–0.99); presentation.
+- 2026-12-03: held-out run once; v3-full (assign + posture) 73.8%; chords never practised; told deadline (no gain over its control); strumming from scratch diagnosed, residual strumming generalizes and survives a moved ukulele; both learned hands play songs (song F1 0.90–0.99); hidden-shift sweep (practice under shifts helps at 4–6 mm, touch does not); presentation.
 
 ## Reproducing
 

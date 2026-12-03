@@ -191,7 +191,7 @@ Mean over seeds ± the spread between seeds; the change from v2 is over the same
 2. *Telling the policy where each finger goes is the best learned change.* v3-assign improves every seed, on dev and train, with intervals that exclude v2's, and roughly doubles dev sound on arm-moving changes (58.1% against 31.2%).
 3. *Posture helps less.* v3-posture improves every seed; its train interval excludes v2, its dev interval overlaps v2's by about a point.
 4. *v2 was somewhat undertrained.* Doubling training adds 8.6 points on dev, within the planned control prediction (under 10); v3-assign and v3-posture beat it at half the training.
-5. *Touch and shift do not help.* v3-touch is within the seed spread of v2, and v3-shift and v3-touch+shift match or trail it, with or without a hidden shift. No condition loses sound under a 2 mm shift, so this test cannot show a benefit (see the shift entry above).
+5. *Touch and shift do not help.* v3-touch is within the seed spread of v2, and v3-shift and v3-touch+shift match or trail it, with or without a hidden shift. No condition loses sound under a 2 mm shift, so this test cannot show a benefit (see the shift entry above). Larger shifts do: see the hidden-shift sweep below.
 6. *Still no generalization gap.* Every condition scores at least as well on dev as on matched training changes, except v3-residual, which is at the ceiling on both (99.6% and 100%).
 7. *Timing remains the gap for learned policies.* Ready within 0.221 s rises from 25% (v2) to 33% at best (v3-assign), against 96% for v3-residual.
 
@@ -241,6 +241,35 @@ The prediction (each chord within 15 points of v3-full) failed. The two-finger c
 | 435 ms | 35.0% | 38.1% | 36.8% | −1.3 [−3.1, +0.4] |
 
 T1 (+10 points over parent and control at 177–260 ms) failed: the timing policy gains about 2 points over its parent, and the control gains about 3 without any deadline, so the gain is extra training. Knowing when the strum comes does not make the hand ready sooner; reaching and settling the chord is the limit (v3-residual, which starts from the calibrated pose, is ready within 221 ms 96% of the time). T2 (arm-moving changes below 10% at 114 ms) failed the other way: 13%. T3 (sound within 5 points of the parent) held: +3.6. Without the control, the +2 would have read as a timing effect.
+
+### Hidden-shift sweep, exploratory (2026-12-03)
+
+The ukulele moved without telling the policy, one direction at a time: across the strings −6, −4, −2, −1, +4 and +6 mm, off the fretboard ±1 mm. v2, v3-touch, v3-shift (trained under random shifts of ±2 mm across) and v3-touch+shift, three seeds, dev, 64 rollouts per change (`outputs/rl-eval-dev-local-shift-*`, 96 evaluations, laptop).
+
+| Shift | v2 | v3-touch | v3-shift | v3-touch+shift |
+|---|---:|---:|---:|---:|
+| none | 44.9% | 51.9% | 45.4% | 42.6% |
+| −1 mm across | 44.5% | 47.5% | 44.4% | 41.8% |
+| −2 mm across | 40.8% | 38.9% | 43.1% | 42.0% |
+| −4 mm across | 24.3% | 20.5% | 35.7% | 36.5% |
+| −6 mm across | 15.6% | 9.4% | 23.7% | 21.2% |
+| +4 mm across | 47.3% | 56.8% | 47.9% | 44.9% |
+| +6 mm across | 41.1% | 53.0% | 47.0% | 44.6% |
+| ±1 mm off the fretboard | 44.4–45.4% | 50.9–52.7% | 45.0–46.5% | 42.2–42.3% |
+
+Paired over the same changes [95% bootstrap]:
+
+| Comparison | −4 mm | −6 mm |
+|---|---|---|
+| v3-shift − v2 | +11.5 [+7.9, +15.3] | +8.1 [+4.4, +11.8] |
+| v3-touch − v2 | −3.8 [−7.2, −0.3] | −6.2 [−10.9, −2.0] |
+| v3-touch+shift − v3-shift | +0.7 [−3.9, +5.6] | −2.5 [−7.0, +2.2] |
+
+1. *Only one direction hurts.* Every policy loses sound when the ukulele moves 4–6 mm one way across the strings (v2: −20.6 points at 4 mm); the other way and off the fretboard cost little or nothing.
+2. *Practice under shifts helps where the hand breaks, beyond the range practised.* v3-shift was trained on ±2 mm and keeps 11.5 points more than v2 at 4 mm and 8.1 at 6 mm; its loss at 4 mm is −9.7 points against v2's −20.6.
+3. *Touch does not help the hand correct.* v3-touch loses more than v2 on the harmful side, and adding touch to shift training changes nothing. Its gain on the harmless side (+9.4 at +4 mm) matches its gain without a shift.
+
+Exploratory: shifts and directions were not chosen before the runs, and the harmful direction has not been traced to a geometric cause.
 
 ## v3 conditions (2026-12-02)
 
