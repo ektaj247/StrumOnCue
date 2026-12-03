@@ -1,0 +1,41 @@
+{
+ "song": "riptide",
+ "bpm": 160,
+ "cycles": 4,
+ "fret": "outputs/rl-checkpoints/v2-s42/model_2999.pt",
+ "strum": "scripted",
+ "fret_variant": "v2",
+ "strum_variant": "strum",
+ "rollouts": 1,
+ "song_f1": 0.9433962264150944,
+ "rhythm_f1": 0.9937106918238994,
+ "chord_at_stroke": 0.85,
+ "song_f1_min": 0.9433962264150944,
+ "rhythm_f1_min": 0.9937106918238994,
+ "chord_at_stroke_min": 0.85,
+ "changes_on_cue": 0.5,
+ "changes": [
+  {
+   "from": "Am",
+   "to": "G",
+   "window_ms": 128,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  },
+  {
+   "from": "G",
+   "to": "C",
+   "window_ms": 128,
+   "ready_margin_ms_median": 20.0,
+   "on_cue": 1.0
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.9433962264150944,
+   "rhythm_f1": 0.9937106918238994,
+   "chord_at_stroke": 0.85,
+   "onset_error_ms": 11.322543876307588
+  }
+ ]
+}

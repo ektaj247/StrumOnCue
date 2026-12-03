@@ -199,6 +199,49 @@ Per-chord verdicts on the two failure kinds (plan predictions for assign, postur
 
 **Next** (to decide together): v3-full. Proposed: `v3-assign+posture`, three seeds, with v3-residual reported as the upper bound. Held-out still untouched.
 
+### Held-out, run once (2026-12-03)
+
+v3-assign is the best learned condition on dev; v2 is the baseline, v3-residual the upper bound. Held-out split (66 changes, never used for any choice), 256 rollouts per change, three seeds, on the laptop (`rl_eval.py`, same code as CARC):
+
+| | Train | Dev | Held-out | Held-out vs v2, paired [95% interval] | Held-out, arm moves | Held-out ready ≤ 221 ms |
+|---|---:|---:|---:|---|---:|---:|
+| v2 | 40.6% | 44.9% | 40.9% ± 10.1 | | 34.8% | 23.1% |
+| v3-assign | 62.2% | 69.2% | 63.7% ± 4.8 | +22.8 [+18.4, +27.2] | 57.8% | 30.7% |
+| v3-residual | 100.0% | 99.6% | 100.0% ± 0.0 | +59.1 [+49.6, +67.9] | 100.0% | 97.7% |
+
+The dev gain of v3-assign holds on held-out (+24.3 on dev, +22.8 on held-out), and held-out is within the train-to-dev range: still no generalization gap. Timing is unchanged by assign (ready ≤ 221 ms 23% → 31%).
+
+**Launched** (Jithin's account, V100, 2026-12-03 ~01:25): v3-full = `v3-assign+posture` and level 2 = `v3-assign+posture+chordout` (3000 iterations, three seeds each); level 3 = `v3-assign+timing` and its control `v3-assign` continued without the deadline (1000 iterations from v3-assign, three seeds each). Smoke-tested locally first: two training iterations of the level 2 variant, and widening plus resuming for level 3.
+
+### v3-full and level 2: unseen chords (2026-12-03)
+
+v3-full = `v3-assign+posture`; level 2 = the same trained without every change into or out of Em7, Csus4, G and Dm (`+chordout`). 3000 iterations, three seeds each, V100. Dev: v3-full 77.3% (+32.4 [+26.6, +38.0] over v2), above v3-assign (69.2%) and the v3-assign control continued to 4000 iterations (72.6%), so v3-full is the policy chosen on dev. Held-out, run once: 73.8% ± 3.3 (+33.0 [+27.5, +38.6] over v2), the dev gain kept as for v3-assign. Level 2, the chordout split (every change into or out of the four chords, 64 rollouts per change):
+
+| Changes into | Contacts | v3-full (trained on them) | Never saw them, seeds 42 / 1 / 2 | Difference |
+|---|---:|---:|---|---:|
+| Em7 | 2 | 100% | 85% (98 / 100 / 57) | −15 |
+| Csus4 | 2 | 100% | 83% (88 / 85 / 78) | −16 |
+| G | 3 | 100% | 11% (29 / 4 / 0) | −89 |
+| Dm | 3 | 50% | 16% (1 / 12 / 36) | −33 |
+| Out of any of the four | | 72–75% | 64–68% | −5 to −9 |
+
+The prediction (each chord within 15 points of v3-full) failed. The two-finger chords mostly compose from contacts seen in other chords; the three-finger chords fail in every seed, although G is Em7 plus the ring finger on E3. Leaving an unseen chord is nearly free. This is the project's first composition penalty: sequencing known contact sets costs nothing (level 1, songs), but a new set of three simultaneous contacts does not compose from its parts.
+
+### Level 3: told the strum deadline (2026-12-03)
+
+`v3-assign+timing` (sees the time to the next strum, paid for holding the chord from then on) and the control, `v3-assign` continued for the same 1000 iterations without the deadline; both from v3-assign's checkpoints, three seeds, V100. Dev, 128 rollouts per change; each timing evaluation tells every change one deadline. Ready within the deadline (sound rule):
+
+| Told deadline | Parent v3-assign | Control (+1000 it.) | v3-assign+timing | Timing − control [95%] |
+|---|---:|---:|---:|---|
+| 114 ms | 24.7% | 29.4% | 26.1% | −3.4 [−6.5, −0.5] |
+| 144 ms | 30.0% | 33.5% | 32.1% | −1.4 [−4.1, +1.0] |
+| 177 ms | 31.5% | 34.6% | 33.6% | −1.0 [−3.4, +1.2] |
+| 221 ms | 33.1% | 35.9% | 35.3% | −0.6 [−2.8, +1.4] |
+| 260 ms | 33.6% | 36.6% | 35.6% | −0.9 [−2.9, +0.9] |
+| 435 ms | 35.0% | 38.1% | 36.8% | −1.3 [−3.1, +0.4] |
+
+T1 (+10 points over parent and control at 177–260 ms) failed: the timing policy gains about 2 points over its parent, and the control gains about 3 without any deadline, so the gain is extra training. Knowing when the strum comes does not make the hand ready sooner; reaching and settling the chord is the limit (v3-residual, which starts from the calibrated pose, is ready within 221 ms 96% of the time). T2 (arm-moving changes below 10% at 114 ms) failed the other way: 13%. T3 (sound within 5 points of the parent) held: +3.6. Without the control, the +2 would have read as a timing effect.
+
 ## v3 conditions (2026-12-02)
 
 Built in `strum/rl` and selected with `VARIANT` in the CARC jobs ([experiment-plan-v3.md](experiment-plan-v3.md)):

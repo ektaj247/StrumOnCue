@@ -45,6 +45,12 @@ outputs/rl-eval-*/*
 outputs/rl-strum-eval-*/*
 !outputs/rl-strum-eval-*/summary.json
 !outputs/rl-strum-eval-*/results.csv
+# RL song scores, strumming reports and demo clips (the slides and report quote them)
+!outputs/rl-song-*/
+outputs/rl-song-*/*
+!outputs/rl-song-*/summary.json
+!outputs/rl-strum-report/
+!outputs/demo-rl/
 
 # Local notes
 private/
@@ -84,3 +90,4 @@ slurm/local.env
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+outputs/demo-rl/*.txt

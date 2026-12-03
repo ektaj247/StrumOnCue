@@ -1,0 +1,145 @@
+{
+ "song": "stand-by-me",
+ "bpm": 118,
+ "cycles": 8,
+ "fret": "outputs/rl-checkpoints/v3-assign+timing-s42/model_3998.pt",
+ "strum": "scripted",
+ "fret_variant": "v3-assign+timing",
+ "strum_variant": "strum",
+ "rollouts": 16,
+ "song_f1": 0.7718750000000001,
+ "rhythm_f1": 0.9333333333333333,
+ "chord_at_stroke": 0.453125,
+ "song_f1_min": 0.7,
+ "rhythm_f1_min": 0.9333333333333333,
+ "chord_at_stroke_min": 0.3125,
+ "changes_on_cue": 0.484375,
+ "changes": [
+  {
+   "from": "A",
+   "to": "F#m",
+   "window_ms": 423,
+   "ready_margin_ms_median": 95.0,
+   "on_cue": 0.875
+  },
+  {
+   "from": "F#m",
+   "to": "Dsus2",
+   "window_ms": 423,
+   "ready_margin_ms_median": 225.0,
+   "on_cue": 0.875
+  },
+  {
+   "from": "Dsus2",
+   "to": "E",
+   "window_ms": 423,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  },
+  {
+   "from": "E",
+   "to": "A",
+   "window_ms": 423,
+   "ready_margin_ms_median": 10.0,
+   "on_cue": 0.1875
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.7666666666666667,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.4375,
+   "onset_error_ms": 7.624689191392311
+  },
+  {
+   "song_f1": 0.7,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.3125,
+   "onset_error_ms": 7.666039330311599
+  },
+  {
+   "song_f1": 0.7833333333333333,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.375,
+   "onset_error_ms": 7.937615150998776
+  },
+  {
+   "song_f1": 0.7833333333333333,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.4375,
+   "onset_error_ms": 7.890061869245575
+  },
+  {
+   "song_f1": 0.7666666666666667,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.5,
+   "onset_error_ms": 8.04260879276365
+  },
+  {
+   "song_f1": 0.8166666666666667,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.625,
+   "onset_error_ms": 7.782324922378628
+  },
+  {
+   "song_f1": 0.7666666666666667,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.4375,
+   "onset_error_ms": 7.576203857632339
+  },
+  {
+   "song_f1": 0.7833333333333333,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.4375,
+   "onset_error_ms": 8.1005379020985
+  },
+  {
+   "song_f1": 0.7333333333333333,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.4375,
+   "onset_error_ms": 7.855120766990499
+  },
+  {
+   "song_f1": 0.7333333333333333,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.3125,
+   "onset_error_ms": 7.512375191144319
+  },
+  {
+   "song_f1": 0.8,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.5,
+   "onset_error_ms": 7.848872296925546
+  },
+  {
+   "song_f1": 0.75,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.4375,
+   "onset_error_ms": 7.705833253915328
+  },
+  {
+   "song_f1": 0.8166666666666667,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.5,
+   "onset_error_ms": 7.9793010488686535
+  },
+  {
+   "song_f1": 0.8166666666666667,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.4375,
+   "onset_error_ms": 7.446730975287783
+  },
+  {
+   "song_f1": 0.7333333333333333,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.5,
+   "onset_error_ms": 8.141787722078647
+  },
+  {
+   "song_f1": 0.8,
+   "rhythm_f1": 0.9333333333333333,
+   "chord_at_stroke": 0.5625,
+   "onset_error_ms": 7.997463601896482
+  }
+ ]
+}

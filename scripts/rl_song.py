@@ -14,6 +14,10 @@ Scores, per rollout (copies differ by observation noise):
   * ready margin per chord change: from the moment the new chord sounds right and stays right to the next stroke.
 
     python scripts/rl_song.py riptide --fret <model.pt|scripted> --strum <model.pt|scripted> --output <folder>
+
+--video also writes <folder>/<song>.mp4: the first rollout, replayed on the CPU in the scripted player's video scene
+(upright ukulele, its look and camera) and rendered in real time, with the sound of the notes it detected
+(Karplus-Strong plucks at the pitch each string sounded, as the scripted player).
 """
 import argparse
 import json
@@ -68,6 +72,8 @@ def main():
     a.add_argument('--seed', type=int, default=0)
     a.add_argument('--device', default='cuda:0' if torch.cuda.is_available() else 'cpu')
     a.add_argument('--output', type=Path, required=True)
+    a.add_argument('--video', action='store_true', help='also render the first rollout with sound')
+    a.add_argument('--distance', type=float, default=.8, help='video: camera distance (m); .8 as the scripted player')
     args = a.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     dev = args.device
@@ -110,6 +116,7 @@ def main():
     fret_hist = np.zeros((steps, env.num_envs, 4))
     muted_hist = np.zeros((steps, env.num_envs, 4), dtype=bool)
     fret_a = torch.zeros(env.num_envs, fret_act.action_dim, device=dev)
+    qpos_hist = []
     with torch.inference_mode():
         for k in range(steps):
             fret_act.hold = k % 2 == 1                     # the fretting policy decides every 20 ms
@@ -118,6 +125,8 @@ def main():
             obs, _, _, _, _ = env.step(torch.cat([fret_a, strum_policy(obs['strum'], k)], dim=1))
             fret_hist[k] = strokes.fret_now.cpu().numpy()
             muted_hist[k] = strokes.muted_now.cpu().numpy()
+            if args.video:
+                qpos_hist.append(env.sim.data.qpos[0].cpu().numpy().copy())
 
     table = chord_term.chords.table
     frets = {n: np.array(c['frets']) for n, c in table['chords'].items()}
@@ -125,7 +134,7 @@ def main():
     at = lambda t: min(max(int(round(t / step_dt)) - 1, 0), steps - 1)     # history index at episode time t
     sounds = lambda k, chord: (fret_hist[k] == frets[chord]) & ~muted_hist[k]  # [envs, strings]
 
-    rollouts = []
+    rollouts, rollouts_played = [], []
     for i in range(env.num_envs):
         played = []
         for entry in strokes.log:
@@ -135,6 +144,7 @@ def main():
                     pitch = None if muted[i, s] else OPEN_MIDI[s] + int(fret[i, s])
                     played.append({'string': STRING_NAMES[s], 'pitch': pitch, 'onset_s': float(t[i]),
                                    'direction': 'D' if direction[i] == strum_mdp.DOWN else 'U'})
+        rollouts_played.append(played)
         notes = strumming.score(song.expected, played)
         flat = lambda xs: [x | {'pitch': 0} for x in xs]
         rhythm = strumming.score(flat(song.expected), flat(played))
@@ -167,6 +177,71 @@ def main():
     print(json.dumps({k: v for k, v in summary.items() if k not in ('changes', 'per_rollout')}, indent=1))
     for c in changes:
         print(c)
+    if args.video:
+        played = [n for n in rollouts_played[0] if n['pitch'] is not None]
+        mutes = [t for t, kind, _ in song.strokes if kind == 'M']
+        render(env.sim.mj_model, np.array(qpos_hist), step_dt, played, mutes, args.output / f'{args.song}.mp4',
+               args.distance)
+
+
+def concert_scene():
+    """The scripted song player's video scene (experiments/hand_pose/song_player.py): the same two hands and ukulele,
+    stood upright as a player holds it, with the real ukulele look. Its joints have the RL scene's names, and the
+    hands land identically relative to the ukulele (checked to 0.0 mm on all 51 hand bodies), so a recorded RL
+    rollout replays exactly; only the picture differs."""
+    import look
+    import song_player
+    import swing
+    import upright
+    from strum import bimanual
+    from strum.ukulele import profile
+    song_player.install()
+    swing.install(swing.TILT)
+    upright.install()
+    look.install()
+    run = song_player.RUN
+    m, d, _ = bimanual.compose(run / 'C' / 'scene.xml', ROOT, profile(json.loads((run / 'summary.json').read_text())['profile']))
+    return m, d
+
+
+def render(rl_model, qpos, step_dt, notes, mutes, out, distance, fps=30):
+    """Replay recorded joint positions in the concert scene on the CPU, render them in real time as the scripted
+    player's videos (same camera), and add the detected notes' sound."""
+    import imageio.v2 as imageio
+    import mujoco
+    import sound
+    import upright
+    m, d = concert_scene()
+    names = {m.joint(i).name: i for i in range(m.njnt)}
+    pairs = []                                       # (concert qpos address, RL qpos address) per joint
+    for i in range(rl_model.njnt):
+        name = rl_model.joint(i).name.split('/')[-1]
+        assert name in names, f'{name} has no joint in the concert scene'
+        pairs.append((m.jnt_qposadr[names[name]], rl_model.jnt_qposadr[i]))
+    dst, src = map(np.array, zip(*pairs))
+    m.vis.global_.offwidth, m.vis.global_.offheight = 1280, 720
+    m.site_rgba[:, 3] = 0
+    renderer = mujoco.Renderer(m, 720, 1280)
+    d.qpos[dst] = qpos[0][src]
+    mujoco.mj_forward(m, d)
+    camera = mujoco.MjvCamera()
+    upright.front_camera(camera, m, d, distance=distance)
+    silent = out.with_name('silent.mp4')
+    writer = imageio.get_writer(silent, fps=fps, codec='libx264', quality=8, macro_block_size=8)
+    duration = len(qpos) * step_dt
+    for f in range(int(duration * fps)):
+        d.qpos[dst] = qpos[min(int(f / fps / step_dt), len(qpos) - 1)][src]
+        mujoco.mj_forward(m, d)
+        renderer.update_scene(d, camera)
+        writer.append_data(renderer.render())
+    writer.close()
+    renderer.close()
+    audio = sound.synth(notes, mutes, duration)
+    wav = sound.write_wav(out.with_name('sound.wav'), audio[:int(duration * sound.RATE)])
+    sound.mux(silent, wav, out)
+    silent.unlink()
+    wav.unlink()
+    print('Video with sound:', out, flush=True)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,48 @@
+{
+ "song": "fly-me-to-the-moon",
+ "bpm": 120,
+ "cycles": 4,
+ "fret": "scripted",
+ "strum": "logs/rsl_rl/strum_strum/2026-12-02_20-08-58_strum-s42/model_1999.pt",
+ "fret_variant": "v2",
+ "strum_variant": "strum",
+ "rollouts": 1,
+ "song_f1": 0.0,
+ "rhythm_f1": 0.0,
+ "chord_at_stroke": 0.875,
+ "song_f1_min": 0.0,
+ "rhythm_f1_min": 0.0,
+ "chord_at_stroke_min": 0.875,
+ "changes_on_cue": 0.0,
+ "changes": [
+  {
+   "from": "Am",
+   "to": "Dm7",
+   "window_ms": 191,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  },
+  {
+   "from": "Dm7",
+   "to": "G7",
+   "window_ms": 191,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  },
+  {
+   "from": "G7",
+   "to": "Cmaj7",
+   "window_ms": 191,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.875,
+   "onset_error_ms": null
+  }
+ ]
+}

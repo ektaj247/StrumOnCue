@@ -1,0 +1,41 @@
+{
+ "song": "riptide",
+ "bpm": 160,
+ "cycles": 4,
+ "fret": "outputs/rl-checkpoints/v3-residual-s42/model_2999.pt",
+ "strum": "outputs/rl-checkpoints/strum-residual-s42/model_1999.pt",
+ "fret_variant": "v3-residual",
+ "strum_variant": "strum-residual",
+ "rollouts": 1,
+ "song_f1": 0.9937106918238994,
+ "rhythm_f1": 0.9937106918238994,
+ "chord_at_stroke": 1.0,
+ "song_f1_min": 0.9937106918238994,
+ "rhythm_f1_min": 0.9937106918238994,
+ "chord_at_stroke_min": 1.0,
+ "changes_on_cue": 1.0,
+ "changes": [
+  {
+   "from": "Am",
+   "to": "G",
+   "window_ms": 128,
+   "ready_margin_ms_median": 20.0,
+   "on_cue": 1.0
+  },
+  {
+   "from": "G",
+   "to": "C",
+   "window_ms": 128,
+   "ready_margin_ms_median": 80.0,
+   "on_cue": 1.0
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.9937106918238994,
+   "rhythm_f1": 0.9937106918238994,
+   "chord_at_stroke": 1.0,
+   "onset_error_ms": 3.501519502874152
+  }
+ ]
+}

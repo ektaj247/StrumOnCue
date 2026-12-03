@@ -1,0 +1,173 @@
+{
+ "song": "fly-me-to-the-moon",
+ "bpm": 120,
+ "cycles": 8,
+ "fret": "outputs/rl-checkpoints/v3-residual-s2/model_2999.pt",
+ "strum": "outputs/rl-checkpoints/strum-residual-shift-s2/model_1999.pt",
+ "fret_variant": "v3-residual",
+ "strum_variant": "strum-residual-shift",
+ "rollouts": 16,
+ "song_f1": 0.9686132327714376,
+ "rhythm_f1": 0.9788524092441412,
+ "chord_at_stroke": 0.96875,
+ "song_f1_min": 0.9549071618037135,
+ "rhythm_f1_min": 0.9655172413793104,
+ "chord_at_stroke_min": 0.9375,
+ "changes_on_cue": 0.9921875,
+ "changes": [
+  {
+   "from": "Am",
+   "to": "Dm7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 60.0,
+   "on_cue": 1.0
+  },
+  {
+   "from": "Dm7",
+   "to": "G7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 70.0,
+   "on_cue": 1.0
+  },
+  {
+   "from": "G7",
+   "to": "Cmaj7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 100.0,
+   "on_cue": 1.0
+  },
+  {
+   "from": "Cmaj7",
+   "to": "F",
+   "window_ms": 191,
+   "ready_margin_ms_median": 80.0,
+   "on_cue": 1.0
+  },
+  {
+   "from": "F",
+   "to": "Dm",
+   "window_ms": 191,
+   "ready_margin_ms_median": 50.0,
+   "on_cue": 0.9375
+  },
+  {
+   "from": "Dm",
+   "to": "E7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 70.0,
+   "on_cue": 1.0
+  },
+  {
+   "from": "E7",
+   "to": "Am",
+   "window_ms": 191,
+   "ready_margin_ms_median": 130.0,
+   "on_cue": 1.0
+  },
+  {
+   "from": "Am",
+   "to": "A7",
+   "window_ms": 441,
+   "ready_margin_ms_median": 360.0,
+   "on_cue": 1.0
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.9894736842105263,
+   "rhythm_f1": 0.9894736842105263,
+   "chord_at_stroke": 1.0,
+   "onset_error_ms": 6.37744552971346
+  },
+  {
+   "song_f1": 0.9682539682539683,
+   "rhythm_f1": 0.9788359788359788,
+   "chord_at_stroke": 0.9583333333333334,
+   "onset_error_ms": 5.6275281588765
+  },
+  {
+   "song_f1": 0.9735449735449735,
+   "rhythm_f1": 0.9788359788359788,
+   "chord_at_stroke": 1.0,
+   "onset_error_ms": 5.690025655434383
+  },
+  {
+   "song_f1": 0.9762532981530343,
+   "rhythm_f1": 0.9815303430079155,
+   "chord_at_stroke": 0.9791666666666666,
+   "onset_error_ms": 5.999093039796918
+  },
+  {
+   "song_f1": 0.9708222811671088,
+   "rhythm_f1": 0.9814323607427056,
+   "chord_at_stroke": 0.9791666666666666,
+   "onset_error_ms": 5.773751378145599
+  },
+  {
+   "song_f1": 0.9656992084432717,
+   "rhythm_f1": 0.9709762532981531,
+   "chord_at_stroke": 0.9791666666666666,
+   "onset_error_ms": 4.988185202709933
+  },
+  {
+   "song_f1": 0.9631578947368421,
+   "rhythm_f1": 0.9789473684210527,
+   "chord_at_stroke": 0.9375,
+   "onset_error_ms": 5.735471927451632
+  },
+  {
+   "song_f1": 0.9761273209549072,
+   "rhythm_f1": 0.9814323607427056,
+   "chord_at_stroke": 0.9791666666666666,
+   "onset_error_ms": 5.620725824267154
+  },
+  {
+   "song_f1": 0.9578947368421052,
+   "rhythm_f1": 0.9789473684210527,
+   "chord_at_stroke": 0.9375,
+   "onset_error_ms": 6.097270663336237
+  },
+  {
+   "song_f1": 0.9708222811671088,
+   "rhythm_f1": 0.9761273209549072,
+   "chord_at_stroke": 0.9791666666666666,
+   "onset_error_ms": 5.79558319929305
+  },
+  {
+   "song_f1": 0.968421052631579,
+   "rhythm_f1": 0.9789473684210527,
+   "chord_at_stroke": 0.9791666666666666,
+   "onset_error_ms": 4.884328892526189
+  },
+  {
+   "song_f1": 0.9629629629629629,
+   "rhythm_f1": 0.9788359788359788,
+   "chord_at_stroke": 0.9375,
+   "onset_error_ms": 5.541021710184501
+  },
+  {
+   "song_f1": 0.9576719576719577,
+   "rhythm_f1": 0.9788359788359788,
+   "chord_at_stroke": 0.9583333333333334,
+   "onset_error_ms": 5.751867990826792
+  },
+  {
+   "song_f1": 0.9549071618037135,
+   "rhythm_f1": 0.9655172413793104,
+   "chord_at_stroke": 0.9583333333333334,
+   "onset_error_ms": 5.712299594088889
+  },
+  {
+   "song_f1": 0.9629629629629629,
+   "rhythm_f1": 0.9788359788359788,
+   "chord_at_stroke": 0.9583333333333334,
+   "onset_error_ms": 5.04374088945263
+  },
+  {
+   "song_f1": 0.9788359788359788,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.9791666666666666,
+   "onset_error_ms": 5.664010120982595
+  }
+ ]
+}

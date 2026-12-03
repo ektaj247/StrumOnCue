@@ -54,11 +54,11 @@ A hypothesis holds if its prediction holds on dev and train with intervals exclu
 
 ## Timing stage
 
-`v3-timing`, combined with the condition chosen on dev (e.g. `v3-touch+timing`). Each target change gets a strum deadline; the policy observes the time left until it, and from the deadline on is paid +1 for each step the chord is right and −1 for each step it is not (weight 2). Training deadlines are uniform in 100–450 ms, the span of the demo songs' change windows. It continues from that condition's trained checkpoint (`scripts/rl_add_inputs.py` adds the new input with zero weights, so the policy starts exactly as before; checked: identical actions), 1000 iterations, three seeds. Evaluation tells every change the same deadline (`rl_eval.py --deadline-ms`), once per song window (114, 144, 177, 221, 260, 435 ms), on the dev changes: never-practised changes under a deadline is the composition. The baseline is the same parent policy, which never sees a deadline.
+`v3-assign+timing`: v3-assign is the condition chosen on dev. Each target change gets a strum deadline; the policy observes the time left until it, and from the deadline on is paid +1 for each step the chord is right and −1 for each step it is not (weight 2). Training deadlines are uniform in 100–450 ms, the span of the demo songs' change windows. It continues from that condition's trained checkpoint (`scripts/rl_add_inputs.py` adds the new input with zero weights, so the policy starts exactly as before; checked: identical actions), 1000 iterations, three seeds. Evaluation tells every change the same deadline (`rl_eval.py --deadline-ms`), once per song window (114, 144, 177, 221, 260, 435 ms), on the dev changes: never-practised changes under a deadline is the composition. Baselines: the parent policy, which never sees a deadline, and a control, the parent continued for the same 1000 iterations without the deadline (`v3-assign` resumed): v3-long showed extra training alone adds about 9 points.
 
 | | Prediction |
 |---|---|
-| T1 | Ready within the window, dev: +10 points over the parent at 177, 221 and 260 ms |
+| T1 | Ready within the window, dev: +10 points over the parent and over the control at 177, 221 and 260 ms |
 | T2 | At 114 ms, changes that move the arm stay below 10% for both: the arm needs 210–320 ms |
 | T3 | Sound held, dev: within 5 points of the parent (no loss of chord quality) |
 

@@ -48,6 +48,38 @@ Residual variants replay with zero correction: the same F1 1.000.
 
 A strum gives no partial credit: the sweep (about 55 mm in 50 ms), its timing (±50 ms), its depth (2 mm into the strings) and the release must all line up, and touching the strings at the wrong time costs an extra-note penalty, so keeping away is the easy optimum. The from-scratch runs on CARC test whether 13 times more experience breaks through (prediction S5 in [experiment-plan-v3.md](experiment-plan-v3.md)).
 
+## CARC runs (2026-12-03)
+
+`strum`, whole motion learned from scratch, 2000 iterations, 4096 environments, seeds 42, 1, 2 (V100, 1 h 20 min each including evaluation):
+
+| Split | Note F1 | Notes hit | Mutes |
+|---|---:|---:|---:|
+| Training pairs | 0.003 ± 0.003 | 0.1% | 0% |
+| Dev pairs | 0.002 ± 0.002 | 0.1% | 0% |
+
+S5 (F1 ≥ 0.5 on training pairs) failed: 13 times the local experience does not break through. The policy learns to keep off the strings, as locally. strum-residual and strum-residual-shift (3 seeds each) are the conditions that test levels 4 and 5.
+
+**What the from-scratch policy does** (seed 42 rendered; all three measured against the scripted path on the same training patterns, `outputs/demo-rl/strum-from-scratch-diagnosis.png`): it sweeps the full width of the strings (91–109 mm, script 94) and rests where the path rests between strokes, but crosses late or not at all (timing offsets +25, −100 and −195 ms by seed; whole return-and-stroke moves skipped), never presses a string (0% of the time; script 4%), holds its fingers 1–2.5 mm deeper than string level only beside the strings, and keeps 52–70% of its actions at the clip limit. The path rests most of the time, so the tracking reward is earned by resting in the right place; the short strokes risk the extra-note penalty and are dropped. Not a bug: the inputs and the reward are used as written. Future fixes: reward string contact while a stroke is due, pay the depth term only over the strings, penalize saturated actions.
+
+`strum-residual` and `strum-residual-shift`, 2000 iterations, seeds 42, 1, 2 (V100):
+
+| | Training pairs F1 | Dev pairs F1 | Notes hit | Mutes | Onset error |
+|---|---:|---:|---:|---:|---:|
+| strum (from scratch) | 0.003 | 0.002 | 0.1% | 0% | |
+| strum-residual | 0.998 ± 0.001 | 0.995 ± 0.001 | 99.9% | 100% | 4.4–5.4 ms |
+| strum-residual-shift | 0.999 ± 0.001 | 0.995 ± 0.004 | 99.9% | 100% | 4.4–4.8 ms |
+
+S1 held for both residual variants; their notes land closer to the beat than the scripted strummer's (11.5 ms). Dev ties the two, so held-out runs once for both.
+
+**Held-out, run once for both** (32 rollouts per pair, `rl_strum_report.py heldout`):
+
+| | Held-out pairs | Held-out tempo 102 BPM | Held-out tempo 138 BPM | Mutes |
+|---|---:|---:|---:|---:|
+| strum-residual | 0.998 | 0.998 | 0.997 | 99.8% |
+| strum-residual-shift | 0.999 | 0.998 | 0.996 | 100% |
+
+S2 held (pairs within 5 points of training). S3: 102 BPM within 5 points as predicted; the predicted 5–20 point loss at 138 BPM, beyond every trained tempo, did not happen. With the residual the scripted motion already covers any pattern and tempo, so this shows the learned corrections carry over, not that learning found the tempo by itself; the moved ukulele (S4) is where the corrections must do the work.
+
 ## Scripted strummer under a hidden shift
 
 The scripted strummer replayed through the actions, training pairs:
@@ -61,6 +93,17 @@ The scripted strummer replayed through the actions, training pairs:
 | 1 mm away from the hand | 0.791 (35% missed) | 0/12 |
 
 Measured before the velocity lead moved into the action (replay F1 then 0.998 without shift, now 1.000).
+
+**S4, moved ukulele** (training pairs, 32 rollouts per pair, 3 seeds, `rl_strum_report.py shift`; mean, seed range):
+
+| Hidden shift | Script alone | strum-residual | strum-residual-shift |
+|---|---|---|---|
+| none | 0.998, 12/12 mutes | 0.998, 100% | 0.999, 100% |
+| 2 mm across (each way) | 0.998, 0/12 | 0.992 / 0.995, mutes 5% / 0% | 0.994 / 0.997, mutes 94% / 77% |
+| 1 mm toward the hand | 0.947 | 0.968 (0.964–0.975), 100% | 0.991, 100% |
+| 1 mm away from the hand | 0.791, 0/12 | 0.918 (0.867–0.952), 81% | 0.993, 100% |
+
+S4 half held: trained on a moved ukulele, the residual plays 0.993 with every mute at 1 mm away, where the script drops to 0.791. The other half failed: strum-residual, never trained on a shift, did not fall with the script (0.918, mutes 81%); its corrections already recover most of the loss. Moving across the strings is where shift training is needed: without it, mutes fail as in the script.
 
 ## Finger drift in long episodes
 
