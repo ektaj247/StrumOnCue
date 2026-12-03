@@ -168,6 +168,37 @@ Hidden shift across the strings, dev sound by seed (42, 1, 2), current scoring c
 
 The learned policy is not hurt where the calibrated holds fail, likely because it presses with the whole pad, and a shift can cancel its own placement bias (seed 42 improves). The planned test (v3-shift 20 points above v2 under a 2 mm shift) cannot show an effect. Next: larger shifts in both directions (±4 and ±6 mm across, ±1 mm off the fretboard) for v2, v3-touch, v3-shift and v3-touch+shift, reported as exploratory.
 
+### v3 conditions, three seeds each (2026-12-02)
+
+Seven conditions from [experiment-plan-v3.md](experiment-plan-v3.md), each v2 plus one change, seeds 42, 1 and 2, 3000 iterations on CARC V100s (training jobs 15274699 to 15274719). v3-long continues each v2 run to 6000 iterations; its last checkpoint is `model_5998.pt`, because a resumed run counts on from iteration 2999. All 21 runs passed the self-check on the GPU and finished; no scoring job failed. Scored on dev (256 rollouts per change) and train (64), plus dev under a hidden 1 and 2 mm shift across the strings for touch, shift and touch+shift. Full tables in [rl-results.md](rl-results.md).
+
+| Condition | Dev sound | Dev 95% CI | Train sound | Train 95% CI | Dev, change from v2 | Seeds better than v2 | Dev, arm moves | Dev ready ≤ 0.221 s |
+|---|---:|---|---:|---|---:|---:|---:|---:|
+| v2 | 44.9% ± 12.3 | [35.5, 54.4] | 40.6% ± 8.5 | [37.4, 44.1] | | | 31.2% | 25.2% |
+| v3-residual | 99.6% ± 0.6 | [99.0, 100.0] | 100.0% ± 0.0 | [100.0, 100.0] | +54.7 | 3/3 | 99.4% | 95.7% |
+| v3-assign | 69.2% ± 5.1 | [60.6, 76.7] | 62.2% ± 5.0 | [59.1, 65.5] | +24.3 | 3/3 | 58.1% | 33.1% |
+| v3-posture | 61.4% ± 5.1 | [53.1, 69.2] | 54.4% ± 3.7 | [51.5, 57.6] | +16.5 | 3/3 | 49.6% | 29.9% |
+| v3-long | 53.5% ± 16.6 | [44.6, 62.4] | 47.7% ± 11.7 | [44.6, 51.1] | +8.6 | 3/3 | 41.7% | 29.2% |
+| v3-touch | 51.9% ± 10.3 | [42.3, 60.8] | 44.4% ± 9.6 | [41.2, 47.9] | +7.0 | 2/3 | 39.9% | 30.2% |
+| v3-shift | 45.4% ± 8.0 | [35.9, 54.9] | 40.5% ± 3.9 | [37.4, 43.9] | +0.5 | 2/3 | 33.6% | 25.8% |
+| v3-touch+shift | 42.6% ± 4.1 | [33.3, 51.8] | 37.4% ± 3.9 | [34.4, 40.9] | −2.3 | 1/3 | 30.6% | 23.6% |
+
+Mean over seeds ± the spread between seeds; the change from v2 is over the same three seeds. Dev sound under the hidden shift (none / 1 mm / 2 mm): v2 44.9 / 46.8 / 47.9%, v3-shift 45.4 / 46.5 / 47.0%, v3-touch 51.9 / 54.4 / 57.4%, v3-touch+shift 42.6 / 42.9 / 44.2%.
+
+**Reading.**
+
+1. *The limit is learning, not physics or timing.* v3-residual (calibrated command plus a learned correction) sounds right on 99.6% of dev and 100% of train, every target chord included, and is ready within 0.221 s 95.7% of the time on dev, arm moves included (94.9%). Every chord and fast changes are reachable in this setup; the learned policies fail by not finding the hold.
+2. *Telling the policy where each finger goes is the best learned change.* v3-assign improves every seed, on dev and train, with intervals that exclude v2's, and roughly doubles dev sound on arm-moving changes (58.1% against 31.2%).
+3. *Posture helps less.* v3-posture improves every seed; its train interval excludes v2, its dev interval overlaps v2's by about a point.
+4. *v2 was somewhat undertrained.* Doubling training adds 8.6 points on dev, within the planned control prediction (under 10); v3-assign and v3-posture beat it at half the training.
+5. *Touch and shift do not help.* v3-touch is within the seed spread of v2, and v3-shift and v3-touch+shift match or trail it, with or without a hidden shift. No condition loses sound under a 2 mm shift, so this test cannot show a benefit (see the shift entry above).
+6. *Still no generalization gap.* Every condition scores at least as well on dev as on matched training changes, except v3-residual, which is at the ceiling on both (99.6% and 100%).
+7. *Timing remains the gap for learned policies.* Ready within 0.221 s rises from 25% (v2) to 33% at best (v3-assign), against 96% for v3-residual.
+
+Per-chord verdicts on the two failure kinds (plan predictions for assign, posture and touch) are to be read from the target-chord tables in [rl-results.md](rl-results.md).
+
+**Next** (to decide together): v3-full. Proposed: `v3-assign+posture`, three seeds, with v3-residual reported as the upper bound. Held-out still untouched.
+
 ## v3 conditions (2026-12-02)
 
 Built in `strum/rl` and selected with `VARIANT` in the CARC jobs ([experiment-plan-v3.md](experiment-plan-v3.md)):
