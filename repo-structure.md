@@ -96,7 +96,7 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 |---|---|
 | `README.md` | Index of the documents |
 | `report/report.md` | The final report draft |
-| `final_report.md` | Project notes behind the report: status, method details, results, presentation plan, changelog |
+| `project-notes.md` | Project notes behind the report: status, method details, results, presentation, changelog |
 | `experiment-design.md` | The RL experiment end to end: design, CARC jobs, mjlab, getting results back, evaluation |
 | `benchmark-v2.md` | The strumming benchmark: 8 patterns, demo tempos, the window each gives, three test factors, held-out design |
 | `roadmap.md` | Plan for the last week; how the chord list and songs were chosen; webpage |

@@ -264,4 +264,4 @@ Combinations with `+`, e.g. `v3-touch+posture`. Checked locally (RTX 4060): the 
 
 ## Ideas from published work, not yet in
 
-A two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, look-ahead and tempo variation for songs ([final_report.md](final_report.md), RL). Telling the policy which finger goes where is v3-assign.
+A two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, look-ahead and tempo variation for songs ([project-notes.md](project-notes.md), RL). Telling the policy which finger goes where is v3-assign.

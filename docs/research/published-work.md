@@ -46,8 +46,8 @@ Heijink and Meulenbroek (2002) on how guitarists choose fingerings under hand co
 
 ## Status (2026-11-23)
 
-- **Adopted:** finger-order check of our fingerings (`experiments/hand_pose/fingering_rules.py`, from 1): all 43 fingerings follow the rules. Flatness of barre fingers (from 1): covered by the static check's unevenness rule (`check_hand_pose.UNEVEN_M`, 1 mm), which tests the result (equal press on every string) rather than an angle. Report: related work, contact-rule comparison and the ukulele framing option (`docs/final_report.md`, sections 2.4 and 3). Barre conclusion supported by 6 (ARISTO).
-- **Documented for RL time:** `docs/final_report.md` section 7.7 (finger assignment in the observation, two-stage curriculum, chord weighting, open-string clearance term, look-ahead, tempo variation).
+- **Adopted:** finger-order check of our fingerings (`experiments/hand_pose/fingering_rules.py`, from 1): all 43 fingerings follow the rules. Flatness of barre fingers (from 1): covered by the static check's unevenness rule (`check_hand_pose.UNEVEN_M`, 1 mm), which tests the result (equal press on every string) rather than an angle. Report: related work, contact-rule comparison and the ukulele framing option (`docs/report/report.md`, section 2). Barre conclusion supported by 6 (ARISTO).
+- **Documented for RL time:** `docs/project-notes.md`, RL section (finger assignment in the observation, two-stage curriculum, chord weighting, open-string clearance term, look-ahead, tempo variation).
 - **Later:** automatic fingering (2, 7); soft fingertip pads and a hand with a backward-bending fingertip (5, 6), see the hand-pose log.
 
 ## Summary: what to do with it
