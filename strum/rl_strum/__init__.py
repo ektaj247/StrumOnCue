@@ -9,6 +9,8 @@ Strum-Strum-Shadow-Dev             development pairs
 Strum-Strum-Shadow-Heldout-Pair    held-out pairs: run once, after the setup is frozen
 Strum-Strum-Shadow-Heldout-Tempo   held-out tempos: run once, after the setup is frozen
 Strum-Strum-Shadow-shift           training pairs, ukulele moved by a hidden random amount each episode
+Strum-Strum-Shadow-residual        swing and height = scripted strummer's command + learned correction
+Strum-Strum-Shadow-residual-shift  both
 """
 from mjlab.tasks.registry import register_mjlab_task
 
@@ -26,4 +28,5 @@ for _variant in VARIANTS:
     if _variant != 'strum':
         register_mjlab_task(task_id=f"{TASK}-{_variant.removeprefix('strum-')}",
                             env_cfg=make_strum_env_cfg(variant=_variant),
-                            play_env_cfg=make_strum_env_cfg(play=True, variant=_variant), rl_cfg=strum_ppo_cfg())
+                            play_env_cfg=make_strum_env_cfg(play=True, variant=_variant),
+                            rl_cfg=strum_ppo_cfg(_variant))

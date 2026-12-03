@@ -66,10 +66,10 @@ The fretting policy additionally sees the time until the next strum. The reward 
 | Notes | A finger part pressing a string with ≥ 0.05 N lets go while the hand sweeps (≥ 0.05 m/s); presses of one string within 60 ms are one note. A hit is within ±50 ms of an expected note of the same string and direction. A mute: every string ≥ 0.05 N during its 60 ms hold. Checked every physics step |
 | Reward | Hit +1, timing up to +0.5, extra note −0.5, missed note −1, mute ±2; the strum point following the scripted strummer's path; hand on the neck or body, string pressed above 10 N, action rate |
 | Split | Train: 26 pairs of P1–P8 × 70, 90, 110, 120 BPM. Dev: P5 at 110, P7 at 90. Held-out pairs: P6 at 120, P2 at 90, P4 at 70, P7 at 110 (each pattern and tempo trained in other pairs). Held-out tempos: all patterns at 102 and 138 |
-| Conditions | strum; strum-shift (the hidden ukulele shift of v3-shift, so both hands can be tested on one moved instrument). Three seeds each |
+| Conditions | strum: the policy produces the whole motion. strum-residual: swing and height are the scripted strummer's command plus a learned correction, every action a small correction (zero correction plays F1 1.000). strum-residual-shift: with the hidden ukulele shift of v3-shift, so both hands can be tested on one moved instrument. Three seeds each |
 | Measures | Note F1, hit and extra rates, onset error, mutes landed, soft-to-firm loudness; bootstrap intervals over pairs, seed range |
 
-The path term makes this imitation plus task reward: the policy never sees the path, so held-out pairs and tempos test whether it produces the motion for combinations it did not practise. With the path rewarded only during strokes, a 300-iteration run learned only to keep off the strings (0 notes).
+The path term makes strum imitation plus task reward: the policy never sees the path, so held-out pairs and tempos test whether it produces the motion for combinations it did not practise. Locally it does not yet: with the path rewarded only during strokes, then at all times, then with the swing's velocity lead built into the action, 300-iteration runs learn to be on the right side between strokes but lag 35 mm behind every sweep (0 notes). strum-residual-shift, 100 local iterations under random shifts: F1 0.94, 99% of notes, mutes 5%.
 
 **Scripted baseline** (contact strummer, replayed through the policy's actions; training pairs):
 
@@ -88,7 +88,8 @@ The path term makes this imitation plus task reward: the policy never sees the p
 | S1 | Training pairs: F1 ≥ 0.95, mutes ≥ 90%, onset error ≤ 15 ms (scripted replay: 11.5 ms) |
 | S2 | Held-out pairs: within 5 F1 points of training pairs with the same pattern |
 | S3 | Held-out tempos: within 5 points at 102 BPM (between trained tempos); 5–20 points lost at 138 (beyond them) |
-| S4 | 1 mm away from the hand: strum-shift F1 ≥ 0.90 with mutes ≥ 50%; strum falls with the script |
+| S4 | 1 mm away from the hand: strum-residual-shift F1 ≥ 0.90 with mutes ≥ 50%; strum-residual falls with the script |
+| S5 | strum (whole motion) reaches F1 ≥ 0.5 on training pairs within 2000 iterations |
 
 Riptide is played at 160 BPM, above every training tempo, so in the songs (level 5) it is an extrapolation in tempo as well as a composition.
 

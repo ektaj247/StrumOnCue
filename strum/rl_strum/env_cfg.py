@@ -39,6 +39,8 @@ def _sensors():
 VARIANTS = {
     'strum': {},
     'strum-shift': {'shift': True},       # ukulele moved by a hidden random amount each training episode
+    'strum-residual': {'residual': True},  # swing and height: the scripted strummer's command + learned correction
+    'strum-residual-shift': {'residual': True, 'shift': True},
 }
 
 
@@ -61,7 +63,7 @@ def make_strum_env_cfg(play: bool = False, split: str = 'train', variant: str = 
         scene=SceneCfg(terrain=None, num_envs=1, env_spacing=.8, sensors=_sensors()),
         observations={'actor': ObservationGroupCfg(actor, enable_corruption=not play),
                       'critic': ObservationGroupCfg(critic, enable_corruption=False)},
-        actions={'strum': mdp.StrumActionCfg(entity_name=mdp.HAND)},
+        actions={'strum': mdp.StrumActionCfg(entity_name=mdp.HAND, residual=bool(opt.get('residual')))},
         commands={'strokes': mdp.StrokeCommandCfg(split=split, lead_in_s=(.3, .8) if train else (.5, .5))},
         events={'reset_hand': EventTermCfg(func=mdp.reset_hand, mode='reset', params={'noise': .05 if train else 0.})},
         rewards={
@@ -94,11 +96,13 @@ def make_strum_env_cfg(play: bool = False, split: str = 'train', variant: str = 
     return cfg
 
 
-def strum_ppo_cfg() -> RslRlOnPolicyRunnerCfg:
+def strum_ppo_cfg(variant: str = 'strum') -> RslRlOnPolicyRunnerCfg:
+    """Residual variants start with less exploration noise (0.1), so early training plays close to the script."""
+    init_std = .1 if VARIANTS[variant].get('residual') else .3
     return RslRlOnPolicyRunnerCfg(
         actor=RslRlModelCfg(hidden_dims=(512, 256, 128), obs_normalization=True,
-                            # Lower than fretting's 0.5: at 0.5 the swing alone jitters about ±5 cm every step.
-                            distribution_cfg={'class_name': 'GaussianDistribution', 'init_std': .3, 'std_type': 'log',
+                            # Lower than fretting's 0.5: at 0.5 the swing alone jitters about +/-5 cm every step.
+                            distribution_cfg={'class_name': 'GaussianDistribution', 'init_std': init_std, 'std_type': 'log',
                                               'std_range': [.02, .5]}),
         critic=RslRlModelCfg(hidden_dims=(512, 256, 128), obs_normalization=True),
         algorithm=RslRlPpoAlgorithmCfg(entropy_coef=.001),

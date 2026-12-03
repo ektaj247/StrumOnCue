@@ -1,5 +1,6 @@
 """mjlab entities for strumming RL: the swinging right hand and the ukulele (assets/strum_scene_v1.xml)."""
 import json
+import math
 
 import mujoco
 from mjlab.actuator import XmlActuatorCfg
@@ -54,6 +55,26 @@ def _start_pose():
 # TIP_Z: strum point height above the ukulele origin at the stage's home (0.7 mm above the string tops; the same at
 # every swing angle, and the stage height moves it 1:1).
 START_JOINTS, START_TARGETS, TIP_Z = _start_pose()
+
+
+def _swing_geometry():
+    """The swing as the scripted strummer measures it (experiments/hand_pose/swing.py, SwingStrummer): hinge anchor
+    and strum-point arm in the ukulele frame at the neutral pose, and the hinge angle there. swing_angle() inverts it."""
+    m = mujoco.MjModel.from_xml_path(str(SCENE))
+    d = mujoco.MjData(m)
+    mujoco.mj_resetDataKeyframe(m, d, 0)
+    mujoco.mj_forward(m, d)
+    uke = m.body('ukulele').id
+    rot, origin = d.xmat[uke].reshape(3, 3), d.xpos[uke]
+    local = lambda p: rot.T @ (p - origin)
+    hinge = m.joint('right_swing')
+    anchor = local(d.xanchor[hinge.id])
+    arm = local(d.site('right_strum_tip').xpos) - anchor
+    return {'anchor_y': float(anchor[1]), 'radius': float(math.hypot(arm[0], arm[1])),
+            'base': float(math.atan2(arm[1], arm[0])), 'q0': float(d.qpos[hinge.qposadr[0]])}
+
+
+SWING = _swing_geometry()
 
 
 def strum_hand_cfg():

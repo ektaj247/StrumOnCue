@@ -20,7 +20,7 @@ from mjlab.managers.command_manager import CommandTerm, CommandTermCfg
 
 from ..rl.mdp import instrument_shift, random_instrument_shift, set_instrument_shift  # noqa: F401  (shared)
 from ..strum_patterns import PATTERNS, combos
-from .scene import META, START_TARGETS, TIP_Z
+from .scene import META, START_TARGETS, SWING, TIP_Z
 
 if TYPE_CHECKING:
     from mjlab.envs import ManagerBasedRlEnv
@@ -39,6 +39,8 @@ TIP = 'right_strum_tip'
 HAND = 'right_hand'           # entity name; the fretting hand is 'hand', so both fit in one scene
 # The scripted strummer's motion (experiments/hand_pose/strum_patterns.py), for the reference motion.
 LIFT, LAND, RETURN_MAX = .008, .025, .25
+ADVANCE = .014              # s its commands run ahead of its plan (cancels the swing's lag)
+COMMAND_DELAY = 3           # physics steps from a policy step's start to the middle of the 5 its command holds for
 
 # The policy's joints and how far an action of ±1 moves each target from the scene's neutral pose.
 FINGER_JOINTS = tuple(f'strum_rh_{f}J{j}' for f in ('FF', 'MF', 'RF', 'LF') for j in (4, 3))
@@ -48,10 +50,14 @@ ACTION_TENDONS = tuple(f'strum_rh_{f}J0' for f in ('FF', 'MF', 'RF', 'LF'))
 ACTION_SCALE = {'right_stage_x': .01, 'right_stage_y': .01, 'right_stage_z': .012, 'right_swing': .4,
                 'strum_rh_WRJ1': .3, 'strum_rh_WRJ2': .3, 'J4': .3, 'J3': .4, 'J0': .6}
 HELD = tuple(t for t in START_TARGETS if t not in ACTION_JOINTS + ACTION_TENDONS)   # thumb, LFJ5
+# strum-residual: every action is a small correction (to the scripted swing and height, to the neutral pose for the
+# rest), so an untrained policy already plays like the scripted strummer.
+RESIDUAL_SCALE = {'right_stage_x': .002, 'right_stage_y': .002, 'right_stage_z': .002, 'right_swing': .05,
+                  'strum_rh_WRJ1': .05, 'strum_rh_WRJ2': .05, 'J4': .1, 'J3': .1, 'J0': .1}
 
 
-def _scale(name):
-    return ACTION_SCALE.get(name) or ACTION_SCALE[name[-2:]]
+def _scale(name, table=ACTION_SCALE):
+    return table.get(name) or table[name[-2:]]
 
 
 ##
@@ -64,9 +70,19 @@ class StrumActionCfg(ActionTermCfg):
     """Position targets: stage x, y, z, the swing hinge, wrist, and the four fingers (J4, J3, coupled J0).
 
     An action of 0 holds the scene's neutral pose (stage home, fingers curled) with the swing in the middle of the
-    strings; ±1 moves each target by ACTION_SCALE (the swing: ±0.4 rad, which covers the stroke and the scripted
-    strummer's velocity lead). Thumb and LFJ5 hold their neutral command."""
+    strings; ±1 moves each target by ACTION_SCALE (the swing: ±0.4 rad). Thumb and LFJ5 hold their neutral command.
+
+    The swing servo responds in about kv/kp = 50 ms, as long as a whole stroke, so like the scripted strummer the
+    swing command leads its target by kv/kp times the target's rate of change (velocity feed-forward, part of the
+    low-level controller): the policy says where the swing should be, the controller makes it get there in time.
+    Without it, a policy learned to follow the strokes between them but lagged 35 mm behind every sweep.
+
+    residual (strum-residual): the swing and stage-height targets are the scripted strummer's command for the
+    upcoming strokes (its plan, ADVANCE ahead) plus a correction; every other target is the neutral pose plus a
+    correction. Corrections are at most RESIDUAL_SCALE (swing 0.05 rad, about 12 mm at the strings; stage 2 mm).
+    With zero correction it plays as the scripted strummer."""
     ema_alpha: float = 1.
+    residual: bool = False
 
     def build(self, env: ManagerBasedRlEnv) -> 'StrumAction':
         return StrumAction(self, env)
@@ -88,6 +104,12 @@ class StrumAction(ActionTerm):
         self._held = t([START_TARGETS[n] for n in HELD])
         self._raw = torch.zeros(self.num_envs, self.action_dim, device=self.device)
         self._target = self._offset.repeat(self.num_envs, 1)
+        self._swing = ACTION_JOINTS.index('right_swing')
+        self._z = ACTION_JOINTS.index('right_stage_z')
+        if cfg.residual:
+            self._scale = t([_scale(n, RESIDUAL_SCALE) for n in names])
+        self._kv_kp = META['swing_kv'] / META['swing_kp']
+        self._lead = torch.zeros(self.num_envs, device=self.device)
 
     @property
     def action_dim(self) -> int:
@@ -97,18 +119,33 @@ class StrumAction(ActionTerm):
     def raw_action(self) -> torch.Tensor:
         return self._raw
 
+    def _base(self) -> torch.Tensor:
+        """Targets an action of 0 gives: the neutral pose, or with residual the scripted swing and height command."""
+        base = self._offset.repeat(self.num_envs, 1)
+        if self.cfg.residual:
+            term = self._env.command_manager.get_term('strokes')
+            t = term.episode_time() + COMMAND_DELAY * self._env.physics_dt + ADVANCE
+            y, z = reference(term, t)
+            base[:, self._swing] = swing_angle(y)
+            base[:, self._z] = self._offset[self._z] + z
+        return base
+
     def to_action(self, targets: torch.Tensor) -> torch.Tensor:
         """Inverse of the action map (the scripted replay in the self-check)."""
-        return (targets - self._offset) / self._scale
+        return (targets - self._base()) / self._scale
 
     def process_actions(self, actions: torch.Tensor) -> None:
         self._raw[:] = actions
-        wanted = self._offset + self._scale * actions.clamp(-1., 1.)
+        before = self._target[:, self._swing].clone()
+        wanted = self._base() + self._scale * actions.clamp(-1., 1.)
         self._target[:] = self.cfg.ema_alpha * wanted + (1. - self.cfg.ema_alpha) * self._target
+        self._lead.copy_(self._kv_kp * (self._target[:, self._swing] - before) / self._env.step_dt)
 
     def apply_actions(self) -> None:
         n = len(ACTION_JOINTS)
-        self._entity.set_joint_position_target(self._target[:, :n], joint_ids=self._joint_ids)
+        command = self._target[:, :n].clone()
+        command[:, self._swing] += self._lead
+        self._entity.set_joint_position_target(command, joint_ids=self._joint_ids)
         self._entity.set_tendon_len_target(self._target[:, n:], tendon_ids=self._tendon_ids)
         self._entity.set_joint_position_target(self._held.expand(self.num_envs, -1), joint_ids=self._held_ids)
 
@@ -116,6 +153,7 @@ class StrumAction(ActionTerm):
         if env_ids is None:
             env_ids = slice(None)
         self._raw[env_ids] = 0.
+        self._lead[env_ids] = 0.
         self._target[env_ids] = self._offset
         self._target[env_ids, ACTION_JOINTS.index('right_swing')] = META['hinge_top']
 
@@ -439,6 +477,14 @@ def notes_missed(env: ManagerBasedRlEnv) -> torch.Tensor:
 def mutes(env: ManagerBasedRlEnv) -> torch.Tensor:
     s = _command(env).step
     return s['mutes_ok'] - s['mutes_failed']
+
+
+def swing_angle(y: torch.Tensor) -> torch.Tensor:
+    """Hinge angle that puts the strum point at ukulele-frame y (SwingStrummer.angle_for)."""
+    target = torch.asin(((y - SWING['anchor_y']) / SWING['radius']).clamp(-1., 1.))
+    wrap = lambda a: torch.atan2(torch.sin(a), torch.cos(a))
+    a, b = wrap(target - SWING['base']), wrap(torch.pi - target - SWING['base'])
+    return SWING['q0'] + torch.where(a.abs() <= b.abs(), a, b)
 
 
 def reference(term: 'StrokeCommand', t: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:

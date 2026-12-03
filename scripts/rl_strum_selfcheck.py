@@ -125,7 +125,6 @@ def main():
     if expected_ok != n:
         failures.append('expected notes')
 
-    kv_kp = META['swing_kv'] / META['swing_kp']
     steps = int((env.max_episode_length_s - .25) / env.step_dt)
     sweep_sum = sweep_steps = 0
     for k in range(steps):
@@ -133,12 +132,13 @@ def main():
         targets = action._offset.repeat(n, 1)
         for i, st in enumerate(players):
             y, z = st.plan(t)
-            y2, _ = st.plan(t + 1e-3)
-            q, q2 = st.angle_for(y), st.angle_for(y2)
-            targets[i, swing_col] = q + kv_kp * (q2 - q) / 1e-3
+            targets[i, swing_col] = st.angle_for(y)          # the action adds the velocity lead
             targets[i, z_col] = st.stage_home[2] + z
         with torch.inference_mode():
-            env.step(action.to_action(targets).clamp(-1., 1.))
+            if action.cfg.residual:          # zero correction: the action's own scripted command must play the notes
+                env.step(torch.zeros(n, action.action_dim, device=device))
+            else:
+                env.step(action.to_action(targets).clamp(-1., 1.))
             r = mdp.track(env)
         sweep_sum += r.sum().item()
         sweep_steps += len(r)

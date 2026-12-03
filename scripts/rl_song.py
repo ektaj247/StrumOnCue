@@ -93,15 +93,12 @@ def main():
         _, _, player = replay.scripted(events, [t for t, _, s in song.strokes if s])
         swing_col = strum_mdp.ACTION_JOINTS.index('right_swing')
         z_col = strum_mdp.ACTION_JOINTS.index('right_stage_z')
-        kv_kp = META['swing_kv'] / META['swing_kp']
 
         def strum_policy(o, k):
             t = k * env.step_dt + 3 * env.physics_dt + replay.ADVANCE
             targets = strum_act._offset.repeat(env.num_envs, 1)
             y, z = player.plan(t)
-            y2, _ = player.plan(t + 1e-3)
-            q, q2 = player.angle_for(y), player.angle_for(y2)
-            targets[:, swing_col] = q + kv_kp * (q2 - q) / 1e-3
+            targets[:, swing_col] = player.angle_for(y)       # the action adds the velocity lead
             targets[:, z_col] = player.stage_home[2] + z
             return strum_act.to_action(targets).clamp(-1., 1.)
     else:
