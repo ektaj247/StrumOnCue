@@ -1,0 +1,24 @@
+{
+ "checkpoint": "logs/rsl_rl/strum_strum/2026-12-03_01-32-55_strum-residual-s1/model_1999.pt",
+ "split": "train",
+ "variant": "strum-residual",
+ "shift_mm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "pairs": 26,
+ "rollouts_per_pair": 64,
+ "note_f1": 0.997047924125369,
+ "note_f1_mean_over_pairs": 0.9950292174112948,
+ "note_f1_pairs_95ci": [
+  0.9923476264188666,
+  0.9971346851672992
+ ],
+ "hit_rate": 0.9983647798742138,
+ "extra_rate": 0.004265462300840547,
+ "mute_success": 0.9986979166666666,
+ "onset_error_ms": 5.157420237809025,
+ "soft_to_firm": 0.9751503936716394,
+ "ended_early": 0
+}
