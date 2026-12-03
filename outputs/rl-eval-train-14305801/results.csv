@@ -1,0 +1,11 @@
+source,target,rollouts,terminated,held,clean,chord_ok_time_fraction,reached,median_time_to_chord_s,window_unwanted_fraction,fingers
+Am,C,256,0,1.0,1.0,0.9798133373260498,1.0,0.08,0.0,"{""RF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.53}}"
+Am,F,256,0,1.0,1.0,0.9734689593315125,1.0,0.1,0.0,"{""FF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 1.7}, ""MF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.97}}"
+C,Am,256,0,1.0,0.97265625,0.9788957834243774,1.0,0.08,0.0,"{""MF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.46}}"
+C,F,256,0,1.0,0.9921875,0.9729708433151245,1.0,0.1,0.0,"{""FF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.95}, ""MF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.82}}"
+C,G,256,0,0.0,0.0,0.0,0.0,,0.017,"{""FF"": {""correct_fraction"": 0.0, ""pad_error_mm"": 6.92}, ""MF"": {""correct_fraction"": 0.994, ""pad_error_mm"": 0.98}, ""RF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 2.56}}"
+F,Am,256,0,1.0,1.0,0.9997116327285767,1.0,0.02,0.0,"{""MF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.51}}"
+F,G,256,0,0.0,0.0,0.0,0.0,,0.0,"{""FF"": {""correct_fraction"": 0.0, ""pad_error_mm"": 6.91}, ""MF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.54}, ""RF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.67}}"
+G,Am,256,0,1.0,0.90234375,0.9976142644882202,1.0,0.02,0.0,"{""MF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.49}}"
+G,C,256,0,1.0,0.66015625,0.9806523323059082,1.0,0.08,0.0,"{""RF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.6}}"
+G,F,256,0,1.0,0.51171875,0.9905096292495728,1.0,0.04,0.0,"{""FF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 1.4}, ""MF"": {""correct_fraction"": 1.0, ""pad_error_mm"": 0.84}}"

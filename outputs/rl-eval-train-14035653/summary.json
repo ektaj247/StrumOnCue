@@ -1,0 +1,127 @@
+{
+  "checkpoint": "logs/rsl_rl/strum_fret/2026-11-10_01-57-50_pilot/model_2999.pt",
+  "split": "train",
+  "period_s": 3.0,
+  "rollouts_per_pair": 256,
+  "seed": 0,
+  "fretboard_rule": "assigned fingertip may touch the fretboard within its own fret",
+  "force_threshold_N": 0.01,
+  "required_hold_fraction": 0.95,
+  "hold_window_s": 1.0,
+  "hold_window_steps_judged": 48,
+  "held": 0.798046886920929,
+  "clean": 0.6859375238418579,
+  "terminated": 0,
+  "pairs": [
+    {
+      "source": "Am",
+      "target": "C",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 1.0,
+      "clean": 0.86328125,
+      "chord_ok_time_fraction": 0.9797871112823486,
+      "reached": 1.0,
+      "median_time_to_chord_s": 0.07999999821186066
+    },
+    {
+      "source": "Am",
+      "target": "F",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 1.0,
+      "clean": 0.9921875,
+      "chord_ok_time_fraction": 0.9787384867668152,
+      "reached": 1.0,
+      "median_time_to_chord_s": 0.07999999821186066
+    },
+    {
+      "source": "C",
+      "target": "Am",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 1.0,
+      "clean": 0.86328125,
+      "chord_ok_time_fraction": 0.9793938994407654,
+      "reached": 1.0,
+      "median_time_to_chord_s": 0.07999999821186066
+    },
+    {
+      "source": "C",
+      "target": "F",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 0.98828125,
+      "clean": 0.83984375,
+      "chord_ok_time_fraction": 0.9681732654571533,
+      "reached": 1.0,
+      "median_time_to_chord_s": 0.10000000149011612
+    },
+    {
+      "source": "C",
+      "target": "G",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 0.0,
+      "clean": 0.0,
+      "chord_ok_time_fraction": 0.0,
+      "reached": 0.0,
+      "median_time_to_chord_s": null
+    },
+    {
+      "source": "F",
+      "target": "Am",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 1.0,
+      "clean": 0.98828125,
+      "chord_ok_time_fraction": 0.9991872310638428,
+      "reached": 1.0,
+      "median_time_to_chord_s": 0.019999999552965164
+    },
+    {
+      "source": "F",
+      "target": "G",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 0.0,
+      "clean": 0.0,
+      "chord_ok_time_fraction": 0.0,
+      "reached": 0.0,
+      "median_time_to_chord_s": null
+    },
+    {
+      "source": "G",
+      "target": "Am",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 1.0,
+      "clean": 0.86328125,
+      "chord_ok_time_fraction": 0.9974308013916016,
+      "reached": 1.0,
+      "median_time_to_chord_s": 0.019999999552965164
+    },
+    {
+      "source": "G",
+      "target": "C",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 1.0,
+      "clean": 0.828125,
+      "chord_ok_time_fraction": 0.9761168360710144,
+      "reached": 1.0,
+      "median_time_to_chord_s": 0.07999999821186066
+    },
+    {
+      "source": "G",
+      "target": "F",
+      "rollouts": 256,
+      "terminated": 0,
+      "held": 0.9921875,
+      "clean": 0.62109375,
+      "chord_ok_time_fraction": 0.9809406995773315,
+      "reached": 1.0,
+      "median_time_to_chord_s": 0.05999999865889549
+    }
+  ]
+}
