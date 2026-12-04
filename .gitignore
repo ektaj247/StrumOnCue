@@ -55,8 +55,12 @@ outputs/rl-song-*/*
 # Local notes
 private/
 
-# Report drafts
+# Drafts and planning notes
 docs/report/
+docs/roadmap.md
+docs/handoff-*.md
+docs/project-notes.md
+docs/Final_Project_Proposal.pdf
 
 # Python
 __pycache__/

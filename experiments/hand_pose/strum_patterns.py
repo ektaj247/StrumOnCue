@@ -40,7 +40,7 @@ import strum.bimanual as bimanual  # noqa: E402
 import strum.strumming as strumming  # noqa: E402
 from strum.ukulele import OPEN_MIDI, STRING_NAMES, string_y  # noqa: E402
 
-SONGS = {   # pattern (eighth-note slots, repeated) and tempo; sources in docs/roadmap.md
+SONGS = {   # pattern (eighth-note slots, repeated) and tempo; sources in manifests/songs/
     'viva-la-vida': ('d.d.d.dd.d.dd.d.', 138),
     'stand-by-me': ('D.mD..m.', 118),
     'riptide': ('D.D..UDU', 102),

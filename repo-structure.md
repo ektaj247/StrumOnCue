@@ -96,10 +96,8 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 |---|---|
 | `README.md` | Index of the documents |
 | `index.html`, `style.css`, `app.js`, `chords.js`, `media/`, `.nojekyll` | The project page, served by GitHub Pages from this folder: clips of every chord, strum pattern and song, and the results charts |
-| `project-notes.md` | Project notes behind the report: status, method details, results, presentation, changelog |
 | `experiment-design.md` | The RL experiment end to end: design, CARC jobs, mjlab, getting results back, evaluation |
 | `benchmark-v2.md` | The strumming benchmark: 8 patterns, demo tempos, the window each gives, three test factors, held-out design |
-| `roadmap.md` | Plan for the last week; how the chord list and songs were chosen; webpage |
 | `risks.md` | Risks and trade-offs of the main design choices, with a log |
 | `manipulation.md` | How the project relates to robot manipulation; which choices must stay close to reality |
 | `experiment-plan-v3.md` | The compositional generalization levels, v3 conditions, timing stage and strumming RL, with predictions |
@@ -113,7 +111,7 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 | `research/` | Published work, chord technique, ukulele technique for big hands |
 | `experiments/` | Write-ups of the first setup (holds, two hands, planner coverage, first demo) |
 | `future/` | Ideas after the current goals (bendable strings) |
-| `Final_Project_Proposal.pdf`, `references.md` | The course proposal; the reading list |
+| `references.md` | The reading list |
 
 ## Outputs in Git (the rules are in `.gitignore`)
 

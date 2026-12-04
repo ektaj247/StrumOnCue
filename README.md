@@ -1,6 +1,6 @@
 # StrumOnCue
 
-**Learning to Play Ukulele with Robot Hands.** Final project for CSCI 645 (Fall 2026) by Ekta Jichkar and Jithin Rajan.
+**Learning to Play Ukulele with Robot Hands.** By Ekta Jichkar and Jithin Rajan. Project page: [ektaj247.github.io/StrumOnCue](https://ektaj247.github.io/StrumOnCue/).
 
 Two simulated Shadow Hands play a ukulele in MuJoCo: the left hand frets chords and the right hand strums. Playing a chord is a contact problem with a deadline. Several fingertips must each press one string inside one fret, nothing may touch a string that should ring, and the chord has to be in place before the next strum. Music makes both parts measurable: which string sounds at which fret, and when.
 
