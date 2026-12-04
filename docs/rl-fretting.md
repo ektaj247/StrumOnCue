@@ -219,6 +219,14 @@ Combinations with `+`, e.g. `v3-touch+posture`. Checked locally (RTX 4060): the 
 
 **Pressing force:** every evaluation now reports each rollout's weakest press (`weakest_press_N`).
 
+## v4 and the adaptive chord curriculum (2026-12-04)
+
+`v4` = v3-assign + v3-posture + `v3-adapt`, the full finger command (not residual). `v3-adapt` (training only): each new target is drawn among the allowed training successors with weight 0.1 + (1 − recent success into that chord), success per target chord being an exponential average over finished changes (rate 0.05). v2's seeds either found a chord or never did (G 65.6% ± 56.8), which points at exploration; this samples the chords a policy is failing more often. The split, hold periods and evaluation are unchanged (checked: 150 steps with fast target changes, every change within the training split; W&B `Metrics/chord/adapt_worst_chord` is the lowest per-chord estimate).
+
+Runs (`bash slurm/submit_v4.sh`, 6000 iterations, seeds 42, 1, 2): v4; v4+timing (for songs: the song scene now tells it the time from each chord switch to the next stroke, 128 to 376 ms in Riptide and Viva la Vida, inside the 100 to 450 ms it trains on); v4+chordout (level 2); v3-assign+posture at the same length, the control for the curriculum. Dev evaluation for all, train for v4 and v4+timing, chordout for v4+chordout. Level 5 song excerpts with both learned hands (v4+timing with strum-v2 and with strum-v2-ref, same seed) are queued behind them (`slurm/song_eval.sbatch`).
+
+Checked locally (CPU): self-check 1 to 7 pass for v4+timing; PPO runs two iterations for v4+timing; a two-hand song plays end to end with v4+timing and strum-v2-ref checkpoints.
+
 ## Ideas from published work, not yet in
 
 A two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, look-ahead and tempo variation for songs ([final_report.md](final_report.md), RL). Telling the policy which finger goes where is v3-assign.

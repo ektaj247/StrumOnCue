@@ -65,3 +65,22 @@ Measured before the velocity lead moved into the action (replay F1 then 0.998 wi
 ## Finger drift in long episodes
 
 Each finger's two outer joints (J1, J2) are driven by one tendon that sets only their sum; unlike the fretting hand, the strumming hand has no constraint keeping them equal. Under repeated strokes the split creeps: over 25 s of Viva la Vida, middle finger J1 −0.097 rad and J2 +0.097 rad, index finger ±0.08, ring finger ±0.04. The strum point rises from 0.13 to 1.1 mm above its stroke depth, and soft strokes (1.5 mm deep) stop reaching the G string after about 9 s: 258 of 288 notes with both hands scripted. 100 solver iterations instead of 20 change nothing (260/288, the same drift). Training episodes (6 s) reach about 0.7 mm. Fix for the next scene version: a J1 = J2 equality per finger, as in the fretting hand; it changes the scene, so it needs new strumming runs.
+
+## strum-v2: the whole motion, with shaping (2026-12-04)
+
+From scratch the policy learned to hover beside the strings: a stroke at the wrong time costs four extra notes and four misses, more than not striking at all, and nothing paid for moving through the strings on time. `strum-v2` keeps the full action (not residual) and the same scoring, and changes what training pays for ([strum/rl_strum/mdp.py](../strum/rl_strum/mdp.py), section strum-v2):
+
+| Change | What it does |
+|---|---|
+| `sweep` (weight 1) | During a stroke, the strum point's speed across the strings matches the plan's (about 1 m/s) |
+| `stroke_track` (weight 2) | The path term again, during strokes only (where earlier policies fell 35 mm behind) |
+| `near` (weight 0.5) | A pluck of the right string and direction up to 150 ms from an expected note earns partial credit (still scored as an extra note) |
+| `extra` ramped | The extra-note penalty grows from 20% to full over the first 400 iterations |
+| `off_path` (training only) | The episode ends after 30 ms more than 4 cm across or 1.5 cm above or below the plan; the limits start at 12 cm and 5 cm and tighten over 1000 iterations |
+| Critic input | The plan's strum point now and up to 80 ms ahead |
+
+`strum-v2-ref` also gives the actor that plan preview (a tracking input). The policy still produces every joint target.
+
+**Shaping check** ([scripts/rl_strum_shaping_check.py](../scripts/rl_strum_shaping_check.py), run by `strum_train.sbatch` before training): the scripted strummer, replayed through the actions with the early stop at its final limits, on all 26 training pairs (first 2.5 s, CPU): no episode stopped, note F1 1.000 (392 hits, 0 extras), sweep 0.80 and stroke_track 0.91 during strokes. Random actions (std 0.3) at the starting limits: 7 of 26 episodes stopped within 1 s.
+
+Runs: `bash slurm/submit_v4.sh` (6000 iterations, seeds 42, 1, 2; train and dev scored at the end of each job).

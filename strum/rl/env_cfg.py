@@ -57,6 +57,10 @@ VARIANTS = {
     'v3-chordout': {'chordout': True},    # trained without CHORD_OUT (combine with others in v3-full)
     'v3-shift': {'shift': True},          # ukulele moved by a hidden random amount each training episode
     'v3-timing': {'timing': True},        # level 3: sees the time to the next strum, rewarded for being ready by it
+    'v3-adapt': {'adapt': True},          # training samples target chords the policy fails on more often
+    # v4 (2026-12-04): the best learned conditions (assign, posture) plus the adaptive chord curriculum. Not residual:
+    # the policy outputs the whole finger command. Combine with timing for songs: 'v4+timing'.
+    'v4': {'assign': True, 'posture': True, 'adapt': True},
 }
 
 
@@ -104,7 +108,8 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
         actions={'fingers': mdp.FretActionCfg(entity_name='hand', residual=bool(opt.get('residual')),
                                               arm=bool(opt.get('arm')))},
         commands={'chord': mdp.ChordCommandCfg(resampling_time_range=(2.5, 3.5), split=split,
-                                               hold_probability=.25 if split.startswith('train') and not play else 0.)},
+                                               hold_probability=.25 if split.startswith('train') and not play else 0.,
+                                               adaptive=bool(opt.get('adapt')) and split.startswith('train') and not play)},
         events={'reset_to_chord': EventTermCfg(func=mdp.reset_to_chord, mode='reset',
                                                params={'noise': 0. if play else .02})},
         rewards={

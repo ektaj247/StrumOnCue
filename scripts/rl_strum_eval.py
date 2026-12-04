@@ -55,6 +55,7 @@ def main():
 
     todo = combos(a.split)
     cfg = make_strum_env_cfg(split=a.split, variant=a.variant)
+    cfg.terminations.pop('off_path', None)          # strum-v2 training-only early stop
     cfg.events.pop('instrument_shift', None)      # shifts here come only from --shift-mm
     cfg.commands['strokes'].lead_in_s = (.3, .8)
     cfg.events['reset_hand'].params['noise'] = 0.

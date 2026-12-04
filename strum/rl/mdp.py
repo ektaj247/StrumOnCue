@@ -224,6 +224,13 @@ class ChordCommandCfg(CommandTermCfg):
     periods are not chord changes: they are scored separately and can never
     stand in for a held-out change.
     """
+    adaptive: bool = False
+    """v3-adapt (training only): a new target chord is drawn among the allowed successors with weight
+    adaptive_floor + (1 - recent success into that chord), so chords the policy fails on come up more often. Success
+    per target chord is an exponential average (rate adaptive_rate per batch of finished chord changes). Hold
+    periods and the split are unchanged: only chord changes of the training split are ever drawn."""
+    adaptive_rate: float = .05
+    adaptive_floor: float = .1
 
     def build(self, env: ManagerBasedRlEnv) -> 'ChordCommand':
         return ChordCommand(self, env)
@@ -251,6 +258,10 @@ class ChordCommand(CommandTerm):
         self._holds, self._holds_held = zeros(), zeros()
         for name in ('chord_ok', 'transition_success', 'clean_success', 'hold_success', 'unwanted_force', 'contact_overflow'):
             self.metrics[name] = zeros()
+        # v3-adapt: recent success of changes into each chord (starts at 0.5, unknown).
+        self.target_score = torch.full((len(self.chords.names),), .5, device=self.device)
+        if cfg.adaptive:
+            self.metrics['adapt_worst_chord'] = zeros()       # lowest per-chord success estimate (W&B)
 
     @property
     def command(self) -> torch.Tensor:
@@ -294,6 +305,8 @@ class ChordCommand(CommandTerm):
         self.metrics['transition_success'][:] = self._held / self._periods.clamp(min=1.)
         self.metrics['clean_success'][:] = self._clean / self._periods.clamp(min=1.)
         self.metrics['hold_success'][:] = self._holds_held / self._holds.clamp(min=1.)
+        if self.cfg.adaptive:
+            self.metrics['adapt_worst_chord'][:] = self.target_score.min()
 
     def _resample_command(self, env_ids: torch.Tensor) -> None:
         self.version += 1
@@ -307,12 +320,28 @@ class ChordCommand(CommandTerm):
             self._clean[old] += clean[old] & moved
             self._holds[old] += ~moved
             self._holds_held[old] += held[old] & ~moved
+            if self.cfg.adaptive and moved.any():
+                ids = old[moved]
+                into = self.target[ids]
+                n = len(self.chords.names)
+                done = torch.zeros(n, device=self.device).index_add_(0, into, torch.ones(len(ids), device=self.device))
+                good = torch.zeros(n, device=self.device).index_add_(0, into, held[ids].float())
+                seen = done > 0
+                rate = good[seen] / done[seen]
+                self.target_score[seen] += self.cfg.adaptive_rate * (rate - self.target_score[seen])
             self.source[old] = self.target[old]
         first = self.fresh[env_ids]
         self.fresh[env_ids] = False
         source = self.source[env_ids]
         count = self._count[source]
-        pick = (torch.rand(len(env_ids), device=self.device) * count).long().clamp(max=self._next.shape[1] - 1)
+        if self.cfg.adaptive:
+            width = self._next.shape[1]
+            weight = self.cfg.adaptive_floor + (1. - self.target_score[self._next[source]]).clamp(min=0.)
+            weight = weight * (torch.arange(width, device=self.device)[None] < count[:, None])
+            weight[:, 0] += (count == 0).float()            # no successor: any column, the target stays below
+            pick = torch.multinomial(weight, 1)[:, 0]
+        else:
+            pick = (torch.rand(len(env_ids), device=self.device) * count).long().clamp(max=self._next.shape[1] - 1)
         chosen = self._next[source, pick]
         # A chord with no allowed successor in this split keeps its target.
         stay = torch.rand(len(env_ids), device=self.device) < self.cfg.hold_probability
