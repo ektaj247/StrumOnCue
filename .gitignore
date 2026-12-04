@@ -55,6 +55,9 @@ outputs/rl-song-*/*
 # Local notes
 private/
 
+# Report drafts
+docs/report/
+
 # Python
 __pycache__/
 *.py[cod]

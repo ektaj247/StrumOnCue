@@ -12,7 +12,6 @@ We ask which chords and songs a dexterous hand can play under real contact, what
 | Tempo | The time available to reach it |
 | Strum pattern | A deadline set by the other hand |
 
-The report draft is in [docs/report/report.md](docs/report/report.md).
 
 ## Results so far
 

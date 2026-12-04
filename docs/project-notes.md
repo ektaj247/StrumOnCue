@@ -1,6 +1,6 @@
 # Project notes
 
-Details behind the report ([report/report.md](report/report.md)). Experiments and predictions: [experiment-plan-v3.md](experiment-plan-v3.md); results by level: [rl-levels.md](rl-levels.md). CSCI 645, Fall 2026, Ekta Jichkar and Jithin Rajan. Report due December 6 (six pages plus references and appendices).
+Details behind the report. Experiments and predictions: [experiment-plan-v3.md](experiment-plan-v3.md); results by level: [rl-levels.md](rl-levels.md). CSCI 645, Fall 2026, Ekta Jichkar and Jithin Rajan. Report due December 6 (six pages plus references and appendices).
 
 ## Status
 

@@ -5,7 +5,7 @@ Results: [project-notes.md](project-notes.md). Experiments: [experiment-plan-v3.
 ## This week
 
 - **Presentation, December 3** (in class, 4:00 to 7:20 pm). At most 4 min 30 s per team, strictly timed, then 30 s to switch laptops, no questions. It should cover the problem and motivation, the approach, progress and results, challenges and remaining work, with figures and short videos rather than text-heavy slides.
-- **Report, December 6**, 11:59 pm Pacific, PDF on Brightspace: six pages of written content, plus references and appendices. Draft: [report/report.md](report/report.md).
+- **Report, December 6**, 11:59 pm Pacific, PDF on Brightspace: six pages of written content, plus references and appendices.
 - **Title:** *Learning to Play Ukulele with Robot Hands*.
 
 Experiments done: RL v3 and the timing stage, strumming RL, held-out evaluation and the two-hand songs ([rl-levels.md](rl-levels.md)). Left: the report.
