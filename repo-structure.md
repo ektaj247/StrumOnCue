@@ -95,6 +95,7 @@ Its [README](experiments/hand_pose/README.md) is the step-by-step log (steps 1â€
 | Path | Purpose |
 |---|---|
 | `README.md` | Index of the documents |
+| `index.html`, `style.css`, `app.js`, `chords.js`, `media/`, `.nojekyll` | The project page, served by GitHub Pages from this folder: clips of every chord, strum pattern and song, and the results charts |
 | `project-notes.md` | Project notes behind the report: status, method details, results, presentation, changelog |
 | `experiment-design.md` | The RL experiment end to end: design, CARC jobs, mjlab, getting results back, evaluation |
 | `benchmark-v2.md` | The strumming benchmark: 8 patterns, demo tempos, the window each gives, three test factors, held-out design |

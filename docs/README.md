@@ -2,6 +2,7 @@
 
 | Document | Contents |
 |---|---|
+| [index.html](index.html) | The project page (GitHub Pages): song, chord and strum-pattern clips, results |
 | [experiment-plan-v3.md](experiment-plan-v3.md) | The compositional generalization levels, the v3 fretting conditions, the timing stage and strumming RL, with predictions |
 | [rl-levels.md](rl-levels.md) | Results by level, each prediction marked held or failed (made by `scripts/rl_morning.py`) |
 | [project-notes.md](project-notes.md) | Project notes: status, scripted-player results, presentation, changelog |
