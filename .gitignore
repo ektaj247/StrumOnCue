@@ -84,3 +84,7 @@ slurm/local.env
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+# Two-hand song scores (level 5)
+!outputs/rl-song-*/
+outputs/rl-song-*/*
+!outputs/rl-song-*/summary.json

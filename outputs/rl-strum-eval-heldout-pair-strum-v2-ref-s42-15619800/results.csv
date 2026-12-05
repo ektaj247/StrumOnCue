@@ -1,0 +1,5 @@
+pattern,bpm,note_f1,rollout_f1_min,hit_rate,extra_rate,mutes,onset_error_ms,soft_to_firm,ended_early
+P6,120,1.0,1.0,1.0,0.0,0/0,4.8,,0
+P2,90,0.9998,0.9921,0.9995,0.0,0/0,4.3,,0
+P4,70,1.0,1.0,1.0,0.0,0/0,4.5,,0
+P7,110,0.9993,0.9921,0.9985,0.0,0/0,4.4,1.019,0

@@ -1,0 +1,124 @@
+{
+ "song": "stand-by-me",
+ "bpm": 118,
+ "cycles": 3,
+ "fret": "logs/rsl_rl/strum_fret/2026-12-04_15-03-12_v4+timing-s2/model_5999.pt",
+ "strum": "logs/rsl_rl/strum_strum/2026-12-04_15-04-22_strum-v2-s2/model_5999.pt",
+ "fret_variant": "v4+timing",
+ "strum_variant": "strum-v2",
+ "rollouts": 16,
+ "song_f1": 0.0,
+ "rhythm_f1": 0.0,
+ "chord_at_stroke": 0.0,
+ "song_f1_min": 0.0,
+ "rhythm_f1_min": 0.0,
+ "chord_at_stroke_min": 0.0,
+ "changes_on_cue": 0.0,
+ "changes": [
+  {
+   "from": "A",
+   "to": "F#m",
+   "window_ms": 423,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  },
+  {
+   "song_f1": 0.0,
+   "rhythm_f1": 0.0,
+   "chord_at_stroke": 0.0,
+   "onset_error_ms": null
+  }
+ ]
+}
