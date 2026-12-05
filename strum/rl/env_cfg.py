@@ -67,6 +67,9 @@ VARIANTS = {
     'v3-fast': {'fast': True},            # training chord changes every 1.2-3.5 s (songs change about every 1.5 s)
                                           # and, with timing or cue, the on-cue reward doubled
     'v5': {'assign': True, 'posture': True, 'adapt': True, 'timing': True, 'fast': True},
+    # Round 6 (2026-12-05). No early termination, so on_cue (weight 2) is +4 x chord_ok after the deadline plus a
+    # term the policy cannot change. This is that +4 from the switch on, with no deadline: is the deadline needed?
+    'v3-outcome': {'outcome': True},      # chord_ok weight 7 instead of 3
 }
 
 
@@ -141,6 +144,8 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
     )
     if opt.get('posture'):
         cfg.rewards['posture'] = RewardTermCfg(func=mdp.posture, weight=1., params={'std': .3})
+    if opt.get('outcome'):
+        cfg.rewards['chord_ok'] = RewardTermCfg(func=mdp.chord_ok, weight=7.)
     if opt.get('timing') or opt.get('cue'):
         # Deadlines span the demo songs' change windows (114-435 ms, strum/sound_rule.py WINDOWS_S). With 'cue' and
         # without 'timing' the reward is the same but the policy does not observe the time to the strum.
