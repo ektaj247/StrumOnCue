@@ -45,9 +45,22 @@ outputs/rl-eval-*/*
 outputs/rl-strum-eval-*/*
 !outputs/rl-strum-eval-*/summary.json
 !outputs/rl-strum-eval-*/results.csv
+# RL song scores, strumming reports and demo clips (the slides and report quote them)
+!outputs/rl-song-*/
+outputs/rl-song-*/*
+!outputs/rl-song-*/summary.json
+!outputs/rl-strum-report/
+!outputs/demo-rl/
 
 # Local notes
 private/
+
+# Drafts and planning notes
+docs/report/
+docs/roadmap.md
+docs/handoff-*.md
+docs/project-notes.md
+docs/Final_Project_Proposal.pdf
 
 # Python
 __pycache__/
@@ -84,8 +97,4 @@ slurm/local.env
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
-# Two-hand song scores (level 5)
-!outputs/rl-song-*/
-outputs/rl-song-*/*
-!outputs/rl-song-*/summary.json
 outputs/demo-rl/*.txt
