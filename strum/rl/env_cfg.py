@@ -57,6 +57,16 @@ VARIANTS = {
     'v3-chordout': {'chordout': True},    # trained without CHORD_OUT (combine with others in v3-full)
     'v3-shift': {'shift': True},          # ukulele moved by a hidden random amount each training episode
     'v3-timing': {'timing': True},        # level 3: sees the time to the next strum, rewarded for being ready by it
+    'v3-adapt': {'adapt': True},          # training samples target chords the policy fails on more often
+    # v4 (2026-12-04): the best learned conditions (assign, posture) plus the adaptive chord curriculum. Not residual:
+    # the policy outputs the whole finger command. Combine with timing for songs: 'v4+timing'.
+    'v4': {'assign': True, 'posture': True, 'adapt': True},
+    # Round 5 (2026-12-05).
+    'v3-cue': {'cue': True},              # deadlines and the on-cue reward of v3-timing, but the policy is not told
+                                          # the time (separates knowing the deadline from the reward)
+    'v3-fast': {'fast': True},            # training chord changes every 1.2-3.5 s (songs change about every 1.5 s)
+                                          # and, with timing or cue, the on-cue reward doubled
+    'v5': {'assign': True, 'posture': True, 'adapt': True, 'timing': True, 'fast': True},
 }
 
 
@@ -104,7 +114,8 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
         actions={'fingers': mdp.FretActionCfg(entity_name='hand', residual=bool(opt.get('residual')),
                                               arm=bool(opt.get('arm')))},
         commands={'chord': mdp.ChordCommandCfg(resampling_time_range=(2.5, 3.5), split=split,
-                                               hold_probability=.25 if split.startswith('train') and not play else 0.)},
+                                               hold_probability=.25 if split.startswith('train') and not play else 0.,
+                                               adaptive=bool(opt.get('adapt')) and split.startswith('train') and not play)},
         events={'reset_to_chord': EventTermCfg(func=mdp.reset_to_chord, mode='reset',
                                                params={'noise': 0. if play else .02})},
         rewards={
@@ -130,10 +141,14 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
     )
     if opt.get('posture'):
         cfg.rewards['posture'] = RewardTermCfg(func=mdp.posture, weight=1., params={'std': .3})
-    if opt.get('timing'):
-        # Deadlines span the demo songs' change windows (114-435 ms, strum/sound_rule.py WINDOWS_S).
+    if opt.get('timing') or opt.get('cue'):
+        # Deadlines span the demo songs' change windows (114-435 ms, strum/sound_rule.py WINDOWS_S). With 'cue' and
+        # without 'timing' the reward is the same but the policy does not observe the time to the strum.
         cfg.commands['chord'].deadline_range = (.10, .45)
-        cfg.rewards['on_cue'] = RewardTermCfg(func=mdp.on_cue, weight=2.)
+        cfg.rewards['on_cue'] = RewardTermCfg(func=mdp.on_cue, weight=4. if opt.get('fast') else 2.)
+    if opt.get('fast') and split.startswith('train') and not play:
+        # Training only; evaluation fixes the period (rl_eval.py --period) and songs set their own switches.
+        cfg.commands['chord'].resampling_time_range = (1.2, 3.5)
     if opt.get('shift') and not play:
         # Training only; evaluation sets shifts explicitly (rl_eval.py --shift-mm) and removes this event.
         cfg.events['instrument_shift'] = EventTermCfg(func=mdp.random_instrument_shift, mode='reset',

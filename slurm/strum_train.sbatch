@@ -17,6 +17,7 @@
 #   sbatch --export=ALL,RUN_NAME=strum-s42,SEED=42 slurm/strum_train.sbatch
 #   VARIANT picks the condition (strum/rl_strum/env_cfg.py, VARIANTS); default strum:
 #   sbatch --export=ALL,VARIANT=strum-shift,RUN_NAME=strum-shift-s42,SEED=42 slurm/strum_train.sbatch
+#   strum-v2 / strum-v2-ref (whole motion, new shaping): see slurm/submit_v4.sh
 
 set -euo pipefail
 
@@ -42,6 +43,8 @@ TASK="Strum-Strum-Shadow"
 [ "$VARIANT" != "strum" ] && TASK="Strum-Strum-Shadow-${VARIANT#strum-}"
 echo "variant: $VARIANT   task: $TASK"
 "$PY" scripts/rl_strum_selfcheck.py --variant "$VARIANT"
+# strum-v2 variants: the scripted replay must not trip the training-only early stop (scripts/rl_strum_shaping_check.py).
+case "$VARIANT" in strum-v2*|strum-v3*) "$PY" scripts/rl_strum_shaping_check.py --variant "$VARIANT" ;; esac
 
 RUN_NAME="${RUN_NAME:-strum-pilot}"
 ITERATIONS="${ITERATIONS:-2000}"

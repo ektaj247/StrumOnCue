@@ -34,8 +34,14 @@ export PYTHONUNBUFFERED=1
 export WANDB_MODE=disabled
 
 cd "$PROJECT_DIR"
-echo "host: $(hostname)   commit: $(git rev-parse --short HEAD)   checkpoint: ${CHECKPOINT:?Set CHECKPOINT}"
+# Or RUN_NAME (+ ITERATIONS, default 3000): the last checkpoint of the newest run folder with that name, so an eval can
+# be queued behind its training job (slurm/submit_v4.sh).
+if [ -z "${CHECKPOINT:-}" ] && [ -n "${RUN_NAME:-}" ]; then
+  RUN_DIR=$(ls -d logs/rsl_rl/strum_fret/*_"$RUN_NAME" | tail -1)
+  CHECKPOINT="$RUN_DIR/model_$(( ${ITERATIONS:-3000} - 1 )).pt"
+fi
+echo "host: $(hostname)   commit: $(git rev-parse --short HEAD)   checkpoint: ${CHECKPOINT:?Set CHECKPOINT or RUN_NAME}"
 
 "$PY" scripts/rl_eval.py --checkpoint "$CHECKPOINT" --split "$SPLIT" --rollouts "${ROLLOUTS:-256}" \
   --variant "${VARIANT:-v2}" --shift-mm ${SHIFT_MM:-0 0 0} ${PHYSICS_DT:+--physics-dt "$PHYSICS_DT"} ${DEADLINE_MS:+--deadline-ms "$DEADLINE_MS"} \
-  --output "outputs/rl-eval-$SPLIT-$SLURM_JOB_ID"
+  --output "outputs/rl-eval-$SPLIT-${RUN_NAME:+$RUN_NAME-}$SLURM_JOB_ID"

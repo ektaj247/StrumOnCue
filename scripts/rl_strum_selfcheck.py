@@ -87,6 +87,7 @@ def main():
     args = a.parse_args()
     device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
     cfg = make_strum_env_cfg(split=args.split, variant=args.variant)
+    cfg.terminations.pop('off_path', None)          # strum-v2 training-only early stop
     cfg.events.pop('instrument_shift', None)        # the replay runs on the ukulele where it belongs (or --shift-mm)
     cfg.commands['strokes'].lead_in_s = (.5, .5)
     cfg.events['reset_hand'].params['noise'] = 0.

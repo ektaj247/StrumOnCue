@@ -1,0 +1,24 @@
+{
+ "checkpoint": "logs/rsl_rl/strum_strum/2026-12-04_15-03-44_strum-v2-ref-s2/model_5999.pt",
+ "split": "heldout-tempo",
+ "variant": "strum-v2-ref",
+ "shift_mm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "pairs": 16,
+ "rollouts_per_pair": 64,
+ "note_f1": 0.9931656506599886,
+ "note_f1_mean_over_pairs": 0.9880131656751612,
+ "note_f1_pairs_95ci": [
+  0.9715477721111078,
+  0.9990978244837012
+ ],
+ "hit_rate": 0.9973549214491825,
+ "extra_rate": 0.010988574267262793,
+ "mute_success": 0.0,
+ "onset_error_ms": 3.7602687738509477,
+ "soft_to_firm": 0.7760258255034944,
+ "ended_early": 0
+}

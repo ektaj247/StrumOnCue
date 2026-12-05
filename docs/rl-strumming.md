@@ -108,3 +108,28 @@ S4 half held: trained on a moved ukulele, the residual plays 0.993 with every mu
 ## Finger drift in long episodes
 
 Each finger's two outer joints (J1, J2) are driven by one tendon that sets only their sum; unlike the fretting hand, the strumming hand has no constraint keeping them equal. Under repeated strokes the split creeps: over 25 s of Viva la Vida, middle finger J1 −0.097 rad and J2 +0.097 rad, index finger ±0.08, ring finger ±0.04. The strum point rises from 0.13 to 1.1 mm above its stroke depth, and soft strokes (1.5 mm deep) stop reaching the G string after about 9 s: 258 of 288 notes with both hands scripted. 100 solver iterations instead of 20 change nothing (260/288, the same drift). Training episodes (6 s) reach about 0.7 mm. Fix for the next scene version: a J1 = J2 equality per finger, as in the fretting hand; it changes the scene, so it needs new strumming runs.
+
+## strum-v2: the whole motion, with shaping (2026-12-04)
+
+From scratch the policy learned to hover beside the strings: a stroke at the wrong time costs four extra notes and four misses, more than not striking at all, and nothing paid for moving through the strings on time. `strum-v2` keeps the full action (not residual) and the same scoring, and changes what training pays for ([strum/rl_strum/mdp.py](../strum/rl_strum/mdp.py), section strum-v2):
+
+| Change | What it does |
+|---|---|
+| `sweep` (weight 1) | During a stroke, the strum point's speed across the strings matches the plan's (about 1 m/s) |
+| `stroke_track` (weight 2) | The path term again, during strokes only (where earlier policies fell 35 mm behind) |
+| `near` (weight 0.5) | A pluck of the right string and direction up to 150 ms from an expected note earns partial credit (still scored as an extra note) |
+| `extra` ramped | The extra-note penalty grows from 20% to full over the first 400 iterations |
+| `off_path` (training only) | The episode ends after 30 ms more than 4 cm across or 1.5 cm above or below the plan; the limits start at 12 cm and 5 cm and tighten over 1000 iterations |
+| Critic input | The plan's strum point now and up to 80 ms ahead |
+
+`strum-v2-ref` also gives the actor that plan preview (a tracking input). The policy still produces every joint target.
+
+**Shaping check** ([scripts/rl_strum_shaping_check.py](../scripts/rl_strum_shaping_check.py), run by `strum_train.sbatch` before training): the scripted strummer, replayed through the actions with the early stop at its final limits, on all 26 training pairs (first 2.5 s, CPU): no episode stopped, note F1 1.000 (392 hits, 0 extras), sweep 0.80 and stroke_track 0.91 during strokes. Random actions (std 0.3) at the starting limits: 7 of 26 episodes stopped within 1 s.
+
+Runs: `bash slurm/submit_v4.sh` (6000 iterations, seeds 42, 1, 2; train and dev scored at the end of each job).
+
+## Round 4 results and strum-v3-ref (2026-12-05)
+
+Round 4, three seeds, 6000 iterations, note F1: strum-v2 0.997 train, 0.984 dev, 0.999 held-out pairs, 0.996 held-out tempos (102 and 138 BPM); strum-v2-ref 0.995, 0.978, 0.999, 0.995. Onset error 4 to 5 ms. No mute landed in any run (0 of 12 on the training pairs). In songs with the learned fretting hand, strum-v2-ref plays (rhythm F1 0.87 to 0.95) and strum-v2 does not (0 to 0.66), although both pass the held-out tempos; the cause is open (round 5 diagnostic: both with the scripted fretting hand).
+
+`strum-v3-ref` = strum-v2-ref + `mute_press` (weight 1): from 20 ms before a mute to the end of its hold, the mean over the four strings of force / ON_N, capped at 1. A mute counts only when every string reaches ON_N during the hold, so the mute reward alone gave no signal for getting partway. Shaping check, scripted replay (26 pairs, first 2.2 s): no early stop, note F1 1.000, mute_press 0.36 during mutes (the scripted press is brief), 4 mutes landed.

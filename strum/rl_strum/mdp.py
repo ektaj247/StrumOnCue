@@ -33,6 +33,7 @@ SWEEP, MUTE_HOLD = META['sweep_s'], META['mute_hold_s']
 LATERAL = .05               # m/s: a release slower than this is a lift-off (end of a mute), not a pluck
 TOLERANCE = .05             # s, as strum.strumming.score
 SLOTS = 32                  # slots kept per episode (6 s at 138 BPM is 28)
+NEAR_WINDOW, NEAR_STD = .15, .06   # s; strum-v2 shaping: partial credit for a pluck this close to an expected note
 NONE, DOWN, UP, MUTE = 0, 1, 2, 3
 SHARES = torch.tensor(META['shares'])
 TIP = 'right_strum_tip'
@@ -215,7 +216,8 @@ class StrokeCommand(CommandTerm):
         self.restart_step = torch.full((n,), -1, dtype=torch.long, device=self.device)
         self.counts = {name: z() for name in ('hits', 'extras', 'misses', 'expected', 'mutes_ok', 'mutes',
                                               'onset_err', 'firm_N', 'firm', 'soft_N', 'soft')}
-        self.step = {name: z() for name in ('hits', 'extras', 'misses', 'mutes_ok', 'mutes_failed', 'timing')}
+        self.step = {name: z() for name in ('hits', 'extras', 'misses', 'mutes_ok', 'mutes_failed', 'timing', 'near')}
+        self.tip_vy = z()                             # strum point speed across the strings, last substep (m/s)
         self.string_force = z(4)
         self.log = None                               # set to a list to record every note (evaluation)
         for name in ('note_f1', 'hit_rate', 'extra_rate', 'mute_success', 'onset_error_ms', 'soft_to_firm'):
@@ -259,7 +261,7 @@ class StrokeCommand(CommandTerm):
         self.onset[env_ids] = torch.where(stroke[..., None], times[..., None] + SWEEP * share, float('inf'))
         for buf in (self.matched, self.judged, self.mute_done, self.pressing, self.tip_known):
             buf[env_ids] = False
-        for buf in (self.note_peak, self.mute_max, self.peak, self.string_force, *self.counts.values()):
+        for buf in (self.note_peak, self.mute_max, self.peak, self.string_force, self.tip_vy, *self.counts.values()):
             buf[env_ids] = 0.
         self.last_note[env_ids] = -1.
         self.counts['expected'][env_ids] = 4. * stroke.sum(dim=1)
@@ -299,6 +301,7 @@ class StrokeCommand(CommandTerm):
         dy = torch.where(self.tip_known, tip[:, 1] - self.tip_prev, 0.)
         self.tip_prev.copy_(tip[:, 1])
         self.tip_known.fill_(True)
+        self.tip_vy.copy_(dy / env.physics_dt)
         sweeping = dy.abs() / env.physics_dt >= LATERAL
         direction = torch.where(dy > 0, DOWN, UP)
 
@@ -324,6 +327,12 @@ class StrokeCommand(CommandTerm):
         soft = (mark & self.soft[..., None]).sum(dim=(1, 2)).float()
         hits = hit.sum(dim=1).float()
         extras = (new & ~hit).sum(dim=1).float()
+        # strum-v2 shaping: a pluck that is not a hit still earns partial credit if an unmatched expected note of the
+        # same string and direction is within NEAR_WINDOW (scoring is unchanged: it is still an extra note).
+        dt = t[:, None, None] - self.onset
+        near_ok = (self.kind == direction[:, None])[..., None] & ~self.matched & (dt.abs() <= NEAR_WINDOW)
+        near = torch.where(near_ok, torch.exp(-(dt.clamp(-1., 1.) / NEAR_STD) ** 2), 0.).amax(dim=1)
+        self.step['near'] += (near * (new & ~hit)).sum(dim=1)
         self.step['hits'] += hits
         self.step['extras'] += extras
         self.step['timing'] += torch.where(mark, torch.exp(-((t[:, None, None] - self.onset) / .02) ** 2), 0.).sum(dim=(1, 2))
@@ -589,3 +598,98 @@ def body_contact(env: ManagerBasedRlEnv) -> torch.Tensor:
 def string_overpress(env: ManagerBasedRlEnv, limit: float = 10.) -> torch.Tensor:
     """Pressing a string far harder than the scripted strokes do (N above the limit; they peak at 2 to 7 N)."""
     return (_command(env).string_force - limit).clamp(min=0.).sum(dim=1)
+
+
+##
+# strum-v2 (2026-12-04): shaping so that a policy producing the whole motion learns to sweep instead of hovering.
+# Scoring (hits, extras, misses, mutes) is unchanged; these terms only add reward and, in training, an early stop.
+##
+
+
+def stroke_window(term: 'StrokeCommand', t: torch.Tensor) -> torch.Tensor:
+    """True while a down or up stroke's planned move is under way: the span reference() sweeps it, from the lead
+    before the first string to the lead past the last."""
+    lead = abs(META['y0'] - META['top']) / (abs(META['y1'] - META['y0']) / SWEEP)
+    stroke = (term.kind == DOWN) | (term.kind == UP)
+    t1 = t[:, None]
+    return (stroke & (term.time - lead <= t1) & (t1 <= term.time + SWEEP + lead)).any(dim=1)
+
+
+def notes_near(env: ManagerBasedRlEnv) -> torch.Tensor:
+    """Partial credit for plucks of the right string in the right direction that miss the ±50 ms window, up to
+    NEAR_WINDOW off (StrokeCommand.substep)."""
+    return _command(env).step['near']
+
+
+def notes_extra_ramped(env: ManagerBasedRlEnv, start: float = .2, ramp_steps: int = 24 * 400) -> torch.Tensor:
+    """Extra notes, with a penalty that grows from start to full over the first ramp_steps env steps (400 PPO
+    iterations at 24 steps each): early on, striking at the wrong time must not look worse than not striking."""
+    progress = min(1., env.common_step_counter / ramp_steps)
+    return _command(env).step['extras'] * (start + (1. - start) * progress)
+
+
+def sweep(env: ManagerBasedRlEnv, std: float = .4, h: float = .004) -> torch.Tensor:
+    """During a stroke: the strum point's speed across the strings matches the plan's (about 1 m/s). Pays for
+    moving through the strings on time, which hovering beside them never does. 0 to 1."""
+    term = _command(env)
+    t = term.episode_time()
+    y_now, _ = reference(term, t)
+    y_before, _ = reference(term, t - h)
+    v_ref = (y_now - y_before) / h
+    return stroke_window(term, t) * torch.exp(-((term.tip_vy - v_ref) / std) ** 2)
+
+
+def stroke_track(env: ManagerBasedRlEnv) -> torch.Tensor:
+    """track() counted again during strokes only, where the earlier policies fell 35 mm behind."""
+    term = _command(env)
+    return stroke_window(term, term.episode_time()) * track(env)
+
+
+def reference_preview(env: ManagerBasedRlEnv, horizons: tuple = (0., .02, .04, .08), scale: float = 20.) -> torch.Tensor:
+    """strum-v2-ref (actor) and every strum-v2 critic: where the scripted plan puts the strum point now and a little
+    ahead, relative to the strum point (y, z per horizon). In the frame the policy believes in."""
+    term = _command(env)
+    t = term.episode_time()
+    tip = tip_position(env, observed=True)
+    out = []
+    for h in horizons:
+        y, z = reference(term, t + h)
+        out += [(y - tip[:, 1]) * scale, (TIP_Z + z - tip[:, 2]) * scale]
+    return torch.stack(out, dim=1)
+
+
+def off_path(env: ManagerBasedRlEnv, max_y: float = .04, max_z: float = .015, start_y: float = .12,
+             start_z: float = .05, ramp_steps: int = 24 * 1000, steps: int = 3) -> torch.Tensor:
+    """Training only (strum-v2): end the episode once the strum point has been more than max_y across or max_z
+    above/below the plan for `steps` policy steps in a row (30 ms). A policy that lags behind a sweep or hovers
+    away from the strings loses the rest of the episode's reward, as in DeepMimic's early termination. The limits
+    start loose (start_y, start_z) and tighten linearly to max_y, max_z over ramp_steps env steps (1000 PPO
+    iterations), so an untrained policy is not stopped at once."""
+    term = _command(env)
+    y_ref, z_ref = reference(term, term.episode_time())
+    tip = tip_position(env)
+    progress = min(1., env.common_step_counter / ramp_steps) if ramp_steps > 0 else 1.
+    lim_y = start_y + (max_y - start_y) * progress
+    lim_z = start_z + (max_z - start_z) * progress
+    off = ((tip[:, 1] - y_ref).abs() > lim_y) | ((tip[:, 2] - (TIP_Z + z_ref)).abs() > lim_z)
+    if not hasattr(env, '_strum_off_steps'):
+        env._strum_off_steps = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
+    count = env._strum_off_steps
+    count.copy_(torch.where(env.episode_length_buf <= 1, torch.zeros_like(count), count))
+    count.copy_(torch.where(off, count + 1, torch.zeros_like(count)))
+    return count >= steps
+
+
+def mute_window(term: 'StrokeCommand', t: torch.Tensor, lead: float = .02) -> torch.Tensor:
+    """True from `lead` before a mute's slot to the end of its hold (MUTE_HOLD), when the strings must be pressed."""
+    t1 = t[:, None]
+    return ((term.kind == MUTE) & (term.time - lead <= t1) & (t1 <= term.time + MUTE_HOLD)).any(dim=1)
+
+
+def mute_press(env: ManagerBasedRlEnv) -> torch.Tensor:
+    """strum-v3-ref: during a mute, how well the strings are pressed: mean over the four strings of force / ON_N,
+    capped at 1. A mute only counts when every string reaches ON_N for its whole hold, so the sparse mute reward
+    gave no signal for getting partway there. 0 to 1."""
+    term = _command(env)
+    pressed = (term.string_force / ON_N).clamp(0., 1.).mean(dim=1)
+    return mute_window(term, term.episode_time()) * pressed

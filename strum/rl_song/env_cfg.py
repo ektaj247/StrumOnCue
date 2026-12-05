@@ -56,8 +56,7 @@ class SongChordCfg(fret_mdp.ChordCommandCfg):
 
 
 class SongChord(fret_mdp.ChordCommand):
-    """The fretting target follows the song: each chord from its switch time (song.switches). Each switch also sets
-    the strum deadline to the song's next stroke, which a v3-timing policy observes (other policies ignore it)."""
+    """The fretting target follows the song: each chord from its switch time (song.switches)."""
 
     def __init__(self, cfg: SongChordCfg, env):
         super().__init__(cfg, env)
@@ -65,11 +64,15 @@ class SongChord(fret_mdp.ChordCommand):
         self.switch_t = torch.tensor([t for t, _ in cfg.song.switches], device=self.device)
         self.switch_c = torch.tensor([names.index(c) for _, c in cfg.song.switches], device=self.device)
         self.next_switch = torch.zeros(self.num_envs, dtype=torch.long, device=self.device)
-        self.stroke_t = torch.tensor(sorted(t for t, _, _ in cfg.song.strokes) + [1e3], device=self.device)
-
-    def _tell_deadline(self, env_ids: torch.Tensor, t: torch.Tensor) -> None:
-        """v3-timing: the strum deadline of the chord that starts now is the song's next stroke (time left from now)."""
-        self.deadline[env_ids] = self.stroke_t[torch.searchsorted(self.stroke_t, t - 1e-6)] - t
+        # Fretting policies trained with the timing input (v3-timing, v4+timing) are told the time to the next strum.
+        # Each chord's deadline: from its switch to the first stroke at or after it (1000 s if none, as in training
+        # without a deadline).
+        strokes = sorted(t for t, kind, _ in cfg.song.strokes if kind in ('D', 'U'))
+        deadlines = []
+        for t, _ in cfg.song.switches:
+            later = [x for x in strokes if x >= t - 1e-9]
+            deadlines.append(later[0] - t if later else 1e3)
+        self.switch_deadline = torch.tensor(deadlines, device=self.device)
 
     def _resample_command(self, env_ids: torch.Tensor) -> None:
         self.version += 1
@@ -78,8 +81,8 @@ class SongChord(fret_mdp.ChordCommand):
         self.target[env_ids] = self.switch_c[0]
         self.next_switch[env_ids] = 1
         self.fresh[env_ids] = False
+        self.deadline[env_ids] = self.switch_deadline[0]
         self._clear(env_ids)
-        self._tell_deadline(env_ids, torch.zeros(len(env_ids), device=self.device))
 
     def _clear(self, env_ids):
         self.since_switch[env_ids] = 0.
@@ -97,9 +100,9 @@ class SongChord(fret_mdp.ChordCommand):
             fret_mdp._forget_substeps(self._env, ids)
             self.source[ids] = self.target[ids]
             self.target[ids] = self.switch_c[self.next_switch[ids]]
+            self.deadline[ids] = self.switch_deadline[self.next_switch[ids]]
             self.next_switch[ids] += 1
             self._clear(ids)
-            self._tell_deadline(ids, t[ids])
 
 
 @dataclass(kw_only=True)

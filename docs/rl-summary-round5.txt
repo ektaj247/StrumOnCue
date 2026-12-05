@@ -1,0 +1,51 @@
+== fretting dev / train (sound rule)
+v4+cue     dev   n=3  sound 0.941 [0.881-0.987]
+v4+cue     train n=3  sound 0.921 [0.856-0.980]
+v4+timing  dev   n=3  sound 0.919 [0.859-0.977]
+v4+timing  train n=3  sound 0.896 [0.829-0.977]
+v5         dev   n=5  sound 0.824 [0.761-0.876]
+v5         train n=5  sound 0.820 [0.761-0.880]
+
+== strumming (ref variants)
+rl-strum-eval-dev-15542182         strum-v2-ref  F1 0.976  mutes 0.0  extras 0.046
+rl-strum-eval-dev-15542197         strum-v2-ref  F1 0.987  mutes 0.0  extras 0.021
+rl-strum-eval-dev-15542212         strum-v2-ref  F1 0.970  mutes 0.0  extras 0.053
+rl-strum-eval-dev-15620237         strum-v3-ref  F1 0.966  mutes 0.0  extras 0.058
+rl-strum-eval-dev-15620238         strum-v3-ref  F1 0.974  mutes 0.0  extras 0.051
+rl-strum-eval-dev-15620239         strum-v3-ref  F1 0.967  mutes 0.0  extras 0.063
+rl-strum-eval-train-15542182       strum-v2-ref  F1 0.995  mutes 0.0  extras 0.009
+rl-strum-eval-train-15542197       strum-v2-ref  F1 0.997  mutes 0.0  extras 0.005
+rl-strum-eval-train-15542212       strum-v2-ref  F1 0.994  mutes 0.0  extras 0.011
+rl-strum-eval-train-15620237       strum-v3-ref  F1 0.993  mutes 0.0  extras 0.011
+rl-strum-eval-train-15620238       strum-v3-ref  F1 0.994  mutes 0.0  extras 0.011
+rl-strum-eval-train-15620239       strum-v3-ref  F1 0.993  mutes 0.0  extras 0.012
+
+== songs: mean over runs, per pairing and song
+DIAG scripted fret x strum-v2    fly-me-to-the-moon  n= 1  song 0.034  rhythm 0.034  chord@stroke 0.889
+DIAG scripted fret x strum-v2    riptide             n= 2  song 0.034 [0.034-0.034]  rhythm 0.034  chord@stroke 0.950
+DIAG scripted fret x strum-v2    stand-by-me         n= 2  song 0.000 [0.000-0.000]  rhythm 0.000  chord@stroke 1.000
+DIAG scripted fret x strum-v2    viva-la-vida        n= 1  song 0.000  rhythm 0.000  chord@stroke 0.667
+DIAG scripted fret x strum-v2-ref fly-me-to-the-moon  n= 1  song 0.827  rhythm 0.867  chord@stroke 0.889
+DIAG scripted fret x strum-v2-ref riptide             n= 2  song 0.819 [0.814-0.824]  rhythm 0.856  chord@stroke 0.950
+DIAG scripted fret x strum-v2-ref stand-by-me         n= 2  song 0.871 [0.870-0.871]  rhythm 0.871  chord@stroke 1.000
+DIAG scripted fret x strum-v2-ref viva-la-vida        n= 1  song 0.862  rhythm 0.944  chord@stroke 0.667
+v4+cue x strum-v2-ref            fly-me-to-the-moon  n= 9  song 0.608 [0.457-0.701]  rhythm 0.930  chord@stroke 0.331
+v4+cue x strum-v2-ref            riptide             n= 9  song 0.771 [0.600-0.903]  rhythm 0.916  chord@stroke 0.595
+v4+cue x strum-v2-ref            stand-by-me         n= 9  song 0.317 [0.145-0.488]  rhythm 0.869  chord@stroke 0.066
+v4+cue x strum-v2-ref            viva-la-vida        n= 9  song 0.696 [0.592-0.766]  rhythm 0.945  chord@stroke 0.452
+v4+cue x strum-v3-ref            fly-me-to-the-moon  n= 3  song 0.651 [0.530-0.715]  rhythm 0.984  chord@stroke 0.333
+v4+cue x strum-v3-ref            riptide             n= 3  song 0.836 [0.747-0.887]  rhythm 0.993  chord@stroke 0.574
+v4+cue x strum-v3-ref            stand-by-me         n= 3  song 0.266 [0.146-0.384]  rhythm 0.787  chord@stroke 0.052
+v4+cue x strum-v3-ref            viva-la-vida        n= 3  song 0.708 [0.621-0.768]  rhythm 0.975  chord@stroke 0.461
+v4+timing x strum-v2-ref (r4)    fly-me-to-the-moon  n= 3  song 0.548 [0.508-0.622]  rhythm 0.930  chord@stroke 0.332
+v4+timing x strum-v2-ref (r4)    riptide             n= 3  song 0.669 [0.583-0.726]  rhythm 0.915  chord@stroke 0.505
+v4+timing x strum-v2-ref (r4)    stand-by-me         n= 3  song 0.411 [0.282-0.487]  rhythm 0.869  chord@stroke 0.021
+v4+timing x strum-v2-ref (r4)    viva-la-vida        n= 3  song 0.675 [0.541-0.744]  rhythm 0.944  chord@stroke 0.396
+v5 x strum-v2-ref                fly-me-to-the-moon  n=15  song 0.735 [0.618-0.899]  rhythm 0.927  chord@stroke 0.463
+v5 x strum-v2-ref                riptide             n=15  song 0.823 [0.670-0.964]  rhythm 0.918  chord@stroke 0.696
+v5 x strum-v2-ref                stand-by-me         n=15  song 0.611 [0.499-0.742]  rhythm 0.869  chord@stroke 0.235
+v5 x strum-v2-ref                viva-la-vida        n=15  song 0.836 [0.743-0.959]  rhythm 0.944  chord@stroke 0.674
+v5 x strum-v3-ref                fly-me-to-the-moon  n= 3  song 0.814 [0.753-0.908]  rhythm 0.984  chord@stroke 0.616
+v5 x strum-v3-ref                riptide             n= 3  song 0.895 [0.822-0.970]  rhythm 0.992  chord@stroke 0.735
+v5 x strum-v3-ref                stand-by-me         n= 3  song 0.536 [0.473-0.604]  rhythm 0.787  chord@stroke 0.240
+v5 x strum-v3-ref                viva-la-vida        n= 3  song 0.855 [0.812-0.910]  rhythm 0.974  chord@stroke 0.677
