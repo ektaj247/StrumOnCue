@@ -61,6 +61,12 @@ VARIANTS = {
     # v4 (2026-12-04): the best learned conditions (assign, posture) plus the adaptive chord curriculum. Not residual:
     # the policy outputs the whole finger command. Combine with timing for songs: 'v4+timing'.
     'v4': {'assign': True, 'posture': True, 'adapt': True},
+    # Round 5 (2026-12-05).
+    'v3-cue': {'cue': True},              # deadlines and the on-cue reward of v3-timing, but the policy is not told
+                                          # the time (separates knowing the deadline from the reward)
+    'v3-fast': {'fast': True},            # training chord changes every 1.2-3.5 s (songs change about every 1.5 s)
+                                          # and, with timing or cue, the on-cue reward doubled
+    'v5': {'assign': True, 'posture': True, 'adapt': True, 'timing': True, 'fast': True},
 }
 
 
@@ -135,10 +141,14 @@ def make_fret_env_cfg(play: bool = False, split: str = 'train', sound: bool = Fa
     )
     if opt.get('posture'):
         cfg.rewards['posture'] = RewardTermCfg(func=mdp.posture, weight=1., params={'std': .3})
-    if opt.get('timing'):
-        # Deadlines span the demo songs' change windows (114-435 ms, strum/sound_rule.py WINDOWS_S).
+    if opt.get('timing') or opt.get('cue'):
+        # Deadlines span the demo songs' change windows (114-435 ms, strum/sound_rule.py WINDOWS_S). With 'cue' and
+        # without 'timing' the reward is the same but the policy does not observe the time to the strum.
         cfg.commands['chord'].deadline_range = (.10, .45)
-        cfg.rewards['on_cue'] = RewardTermCfg(func=mdp.on_cue, weight=2.)
+        cfg.rewards['on_cue'] = RewardTermCfg(func=mdp.on_cue, weight=4. if opt.get('fast') else 2.)
+    if opt.get('fast') and split.startswith('train') and not play:
+        # Training only; evaluation fixes the period (rl_eval.py --period) and songs set their own switches.
+        cfg.commands['chord'].resampling_time_range = (1.2, 3.5)
     if opt.get('shift') and not play:
         # Training only; evaluation sets shifts explicitly (rl_eval.py --shift-mm) and removes this event.
         cfg.events['instrument_shift'] = EventTermCfg(func=mdp.random_instrument_shift, mode='reset',

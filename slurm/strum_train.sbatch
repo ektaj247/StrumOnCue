@@ -44,7 +44,7 @@ TASK="Strum-Strum-Shadow"
 echo "variant: $VARIANT   task: $TASK"
 "$PY" scripts/rl_strum_selfcheck.py --variant "$VARIANT"
 # strum-v2 variants: the scripted replay must not trip the training-only early stop (scripts/rl_strum_shaping_check.py).
-case "$VARIANT" in strum-v2*) "$PY" scripts/rl_strum_shaping_check.py --variant "$VARIANT" ;; esac
+case "$VARIANT" in strum-v2*|strum-v3*) "$PY" scripts/rl_strum_shaping_check.py --variant "$VARIANT" ;; esac
 
 RUN_NAME="${RUN_NAME:-strum-pilot}"
 ITERATIONS="${ITERATIONS:-2000}"

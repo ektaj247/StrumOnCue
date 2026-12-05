@@ -678,3 +678,18 @@ def off_path(env: ManagerBasedRlEnv, max_y: float = .04, max_z: float = .015, st
     count.copy_(torch.where(env.episode_length_buf <= 1, torch.zeros_like(count), count))
     count.copy_(torch.where(off, count + 1, torch.zeros_like(count)))
     return count >= steps
+
+
+def mute_window(term: 'StrokeCommand', t: torch.Tensor, lead: float = .02) -> torch.Tensor:
+    """True from `lead` before a mute's slot to the end of its hold (MUTE_HOLD), when the strings must be pressed."""
+    t1 = t[:, None]
+    return ((term.kind == MUTE) & (term.time - lead <= t1) & (t1 <= term.time + MUTE_HOLD)).any(dim=1)
+
+
+def mute_press(env: ManagerBasedRlEnv) -> torch.Tensor:
+    """strum-v3-ref: during a mute, how well the strings are pressed: mean over the four strings of force / ON_N,
+    capped at 1. A mute only counts when every string reaches ON_N for its whole hold, so the sparse mute reward
+    gave no signal for getting partway there. 0 to 1."""
+    term = _command(env)
+    pressed = (term.string_force / ON_N).clamp(0., 1.).mean(dim=1)
+    return mute_window(term, term.episode_time()) * pressed

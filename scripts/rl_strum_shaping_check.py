@@ -64,6 +64,7 @@ def main():
     ended = torch.zeros(n, dtype=torch.bool, device=device)
     sweep_sum = track_sum = window_steps = 0.
     near_sum = 0.
+    mute_sum = mute_steps = 0.
     for k in range(steps):
         t = k * env.step_dt + 3 * env.physics_dt + ADVANCE
         targets = action._offset.repeat(n, 1)
@@ -79,6 +80,9 @@ def main():
             track_sum += (mdp.stroke_track(env) * window).sum().item()
             near_sum += mdp.notes_near(env).sum().item()
             window_steps += window.sum().item()
+            mwin = mdp.mute_window(term, term.episode_time()).float()
+            mute_sum += (mdp.mute_press(env) * mwin).sum().item()
+            mute_steps += mwin.sum().item()
     print(f'1. replay, {n} pairs, {seconds:.1f} s: episodes ended early by off_path: {int(ended.sum())}/{n}')
     if ended.any():
         failures.append('replay tripped the early stop')
@@ -87,6 +91,12 @@ def main():
           f'near-miss credit {near_sum:.2f} in total')
     if sw < .5 or tr < .5:
         failures.append('replay scores low on the shaping terms')
+    if mute_steps:
+        mp = mute_sum / mute_steps
+        print(f'   replay during mutes ({int(mute_steps)} env-steps): mute_press {mp:.3f}, mutes landed '
+              f'{int(term.counts["mutes_ok"].sum())}')
+        if VARIANTS[args.variant].get('mute_press') and mp < .25:   # scripted replay: about 0.36
+            failures.append('replay scores low on mute_press')
     c = {k: v.cpu().numpy() for k, v in term.counts.items()}
     judged = c['hits'] + c['misses']
     f1 = 2 * c['hits'].sum() / max(judged.sum() + c['hits'].sum() + c['extras'].sum(), 1)

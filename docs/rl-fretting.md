@@ -227,6 +227,18 @@ Runs (`bash slurm/submit_v4.sh`, 6000 iterations, seeds 42, 1, 2): v4; v4+timing
 
 Checked locally (CPU): self-check 1 to 7 pass for v4+timing; PPO runs two iterations for v4+timing; a two-hand song plays end to end with v4+timing and strum-v2-ref checkpoints.
 
+## Round 5: v5 and v4+cue (2026-12-05)
+
+Round 4 (v4 runs, three seeds, 6000 iterations, dev sound rule): control v3-assign+posture 81.9%, v4 84.0%, v4+timing 91.9% (matched training changes 90.3%); the adaptive curriculum adds about 2 points, within the seed spread. In the songs (level 5) v4+timing is the limit: A, F#m, C#m and Em are learned by some seeds only, and Am within Riptide's 128 ms in 42% of rollouts.
+
+| Variant | Change | Question |
+|---|---|---|
+| `v3-fast` | Training chord changes every 1.2 to 3.5 s (songs change about every 1.5 s); with timing or cue, the on-cue reward weight 4 instead of 2 | Faster changes in songs |
+| `v5` | v4+timing+fast, seeds 42, 1, 2, 3, 4 | Level 5 with both hands learned |
+| `v3-cue` | Deadlines and the on-cue reward of v3-timing, but the policy is not told the time | Level 3 control: is v4+timing's gain the reward or knowing the deadline? (v4+cue against v4+timing) |
+
+Runs: `bash slurm/submit_v5.sh`. Checked locally (CPU): self-check passes for v5 (1 to 7) and v4+cue (1 to 6; 7 applies only with the time input); PPO runs for v5.
+
 ## Ideas from published work, not yet in
 
 A two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, look-ahead and tempo variation for songs ([final_report.md](final_report.md), RL). Telling the policy which finger goes where is v3-assign.

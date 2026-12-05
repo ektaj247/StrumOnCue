@@ -84,3 +84,9 @@ From scratch the policy learned to hover beside the strings: a stroke at the wro
 **Shaping check** ([scripts/rl_strum_shaping_check.py](../scripts/rl_strum_shaping_check.py), run by `strum_train.sbatch` before training): the scripted strummer, replayed through the actions with the early stop at its final limits, on all 26 training pairs (first 2.5 s, CPU): no episode stopped, note F1 1.000 (392 hits, 0 extras), sweep 0.80 and stroke_track 0.91 during strokes. Random actions (std 0.3) at the starting limits: 7 of 26 episodes stopped within 1 s.
 
 Runs: `bash slurm/submit_v4.sh` (6000 iterations, seeds 42, 1, 2; train and dev scored at the end of each job).
+
+## Round 4 results and strum-v3-ref (2026-12-05)
+
+Round 4, three seeds, 6000 iterations, note F1: strum-v2 0.997 train, 0.984 dev, 0.999 held-out pairs, 0.996 held-out tempos (102 and 138 BPM); strum-v2-ref 0.995, 0.978, 0.999, 0.995. Onset error 4 to 5 ms. No mute landed in any run (0 of 12 on the training pairs). In songs with the learned fretting hand, strum-v2-ref plays (rhythm F1 0.87 to 0.95) and strum-v2 does not (0 to 0.66), although both pass the held-out tempos; the cause is open (round 5 diagnostic: both with the scripted fretting hand).
+
+`strum-v3-ref` = strum-v2-ref + `mute_press` (weight 1): from 20 ms before a mute to the end of its hold, the mean over the four strings of force / ON_N, capped at 1. A mute counts only when every string reaches ON_N during the hold, so the mute reward alone gave no signal for getting partway. Shaping check, scripted replay (26 pairs, first 2.2 s): no early stop, note F1 1.000, mute_press 0.36 during mutes (the scripted press is brief), 4 mutes landed.

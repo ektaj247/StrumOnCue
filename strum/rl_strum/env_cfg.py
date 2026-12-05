@@ -47,6 +47,9 @@ VARIANTS = {
     'strum-v2': {'shaping': True},
     # + the actor sees where the plan puts the strum point now and up to 80 ms ahead (a tracking input).
     'strum-v2-ref': {'shaping': True, 'ref': True},
+    # Round 5 (2026-12-05): strum-v2-ref + a dense reward for pressing the strings during a mute (v2 policies
+    # skipped every mute).
+    'strum-v3-ref': {'shaping': True, 'ref': True, 'mute_press': True},
 }
 
 
@@ -103,6 +106,8 @@ def make_strum_env_cfg(play: bool = False, split: str = 'train', variant: str = 
         cfg.rewards['near'] = RewardTermCfg(func=mdp.notes_near, weight=.5)
         cfg.rewards['sweep'] = RewardTermCfg(func=mdp.sweep, weight=1.)
         cfg.rewards['stroke_track'] = RewardTermCfg(func=mdp.stroke_track, weight=2.)
+        if opt.get('mute_press'):
+            cfg.rewards['mute_press'] = RewardTermCfg(func=mdp.mute_press, weight=1.)
         if train:
             # Evaluation, the self-check and songs run whole episodes (their scripts also remove it).
             cfg.terminations['off_path'] = TerminationTermCfg(func=mdp.off_path)
