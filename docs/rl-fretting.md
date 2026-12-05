@@ -2,7 +2,7 @@
 
 A PPO policy moves the fretting fingers from one chord to the next. CARC jobs and scoring: [experiment-design.md](experiment-design.md). Tables: [rl-results.md](rl-results.md). Next runs: [experiment-plan-v3.md](experiment-plan-v3.md).
 
-**Status (2026-12-01).** v2, three seeds: dev sound 44.7%, matched training changes 41.4% (no generalization gap); 12 of 26 chords never learned. Details in the run log.
+**Status (2026-12-03).** Held-out sound, run once, three seeds: v2 40.9%, v3-assign 63.7%, v3-full (assign + posture) 73.8%, v3-residual 100%. No condition scores worse on held-out changes than on training changes. Chords never practised: two-finger Em7 and Csus4 compose (85%, 83%), three-finger G and Dm do not (11%, 16%). A told strum deadline adds nothing over training longer. Results by level: [rl-levels.md](rl-levels.md); details in the run log.
 
 The fretting hand is a modified Shadow Hand: the upstream left hand with each finger's two outer joints (J1 and J2) coupled. Results are for that model.
 
@@ -191,13 +191,85 @@ Mean over seeds ± the spread between seeds; the change from v2 is over the same
 2. *Telling the policy where each finger goes is the best learned change.* v3-assign improves every seed, on dev and train, with intervals that exclude v2's, and roughly doubles dev sound on arm-moving changes (58.1% against 31.2%).
 3. *Posture helps less.* v3-posture improves every seed; its train interval excludes v2, its dev interval overlaps v2's by about a point.
 4. *v2 was somewhat undertrained.* Doubling training adds 8.6 points on dev, within the planned control prediction (under 10); v3-assign and v3-posture beat it at half the training.
-5. *Touch and shift do not help.* v3-touch is within the seed spread of v2, and v3-shift and v3-touch+shift match or trail it, with or without a hidden shift. No condition loses sound under a 2 mm shift, so this test cannot show a benefit (see the shift entry above).
+5. *Touch and shift do not help.* v3-touch is within the seed spread of v2, and v3-shift and v3-touch+shift match or trail it, with or without a hidden shift. No condition loses sound under a 2 mm shift, so this test cannot show a benefit (see the shift entry above). Larger shifts do: see the hidden-shift sweep below.
 6. *Still no generalization gap.* Every condition scores at least as well on dev as on matched training changes, except v3-residual, which is at the ceiling on both (99.6% and 100%).
 7. *Timing remains the gap for learned policies.* Ready within 0.221 s rises from 25% (v2) to 33% at best (v3-assign), against 96% for v3-residual.
 
 Per-chord verdicts on the two failure kinds (plan predictions for assign, posture and touch) are to be read from the target-chord tables in [rl-results.md](rl-results.md).
 
 **Next** (to decide together): v3-full. Proposed: `v3-assign+posture`, three seeds, with v3-residual reported as the upper bound. Held-out still untouched.
+
+### Held-out, run once (2026-12-03)
+
+v3-assign is the best learned condition on dev; v2 is the baseline, v3-residual the upper bound. Held-out split (66 changes, never used for any choice), 256 rollouts per change, three seeds, on the laptop (`rl_eval.py`, same code as CARC):
+
+| | Train | Dev | Held-out | Held-out vs v2, paired [95% interval] | Held-out, arm moves | Held-out ready ≤ 221 ms |
+|---|---:|---:|---:|---|---:|---:|
+| v2 | 40.6% | 44.9% | 40.9% ± 10.1 | | 34.8% | 23.1% |
+| v3-assign | 62.2% | 69.2% | 63.7% ± 4.8 | +22.8 [+18.4, +27.2] | 57.8% | 30.7% |
+| v3-residual | 100.0% | 99.6% | 100.0% ± 0.0 | +59.1 [+49.6, +67.9] | 100.0% | 97.7% |
+
+The dev gain of v3-assign holds on held-out (+24.3 on dev, +22.8 on held-out), and held-out is within the train-to-dev range: still no generalization gap. Timing is unchanged by assign (ready ≤ 221 ms 23% → 31%).
+
+**Launched** (Jithin's account, V100, 2026-12-03 ~01:25): v3-full = `v3-assign+posture` and level 2 = `v3-assign+posture+chordout` (3000 iterations, three seeds each); level 3 = `v3-assign+timing` and its control `v3-assign` continued without the deadline (1000 iterations from v3-assign, three seeds each). Smoke-tested locally first: two training iterations of the level 2 variant, and widening plus resuming for level 3.
+
+### v3-full and level 2: unseen chords (2026-12-03)
+
+v3-full = `v3-assign+posture`; level 2 = the same trained without every change into or out of Em7, Csus4, G and Dm (`+chordout`). 3000 iterations, three seeds each, V100. Dev: v3-full 77.3% (+32.4 [+26.6, +38.0] over v2), above v3-assign (69.2%) and the v3-assign control continued to 4000 iterations (72.6%), so v3-full is the policy chosen on dev. Held-out, run once: 73.8% ± 3.3 (+33.0 [+27.5, +38.6] over v2), the dev gain kept as for v3-assign. Level 2, the chordout split (every change into or out of the four chords, 64 rollouts per change):
+
+| Changes into | Contacts | v3-full (trained on them) | Never saw them, seeds 42 / 1 / 2 | Difference |
+|---|---:|---:|---|---:|
+| Em7 | 2 | 100% | 85% (98 / 100 / 57) | −15 |
+| Csus4 | 2 | 100% | 83% (88 / 85 / 78) | −16 |
+| G | 3 | 100% | 11% (29 / 4 / 0) | −89 |
+| Dm | 3 | 50% | 16% (1 / 12 / 36) | −33 |
+| Out of any of the four | | 72–75% | 64–68% | −5 to −9 |
+
+The prediction (each chord within 15 points of v3-full) failed. The two-finger chords mostly compose from contacts seen in other chords; the three-finger chords fail in every seed, although G is Em7 plus the ring finger on E3. Leaving an unseen chord is nearly free. This is the project's first composition penalty: sequencing known contact sets costs nothing (level 1, songs), but a new set of three simultaneous contacts does not compose from its parts.
+
+### Level 3: told the strum deadline (2026-12-03)
+
+`v3-assign+timing` (sees the time to the next strum, paid for holding the chord from then on) and the control, `v3-assign` continued for the same 1000 iterations without the deadline; both from v3-assign's checkpoints, three seeds, V100. Dev, 128 rollouts per change; each timing evaluation tells every change one deadline. Ready within the deadline (sound rule):
+
+| Told deadline | Parent v3-assign | Control (+1000 it.) | v3-assign+timing | Timing − control [95%] |
+|---|---:|---:|---:|---|
+| 114 ms | 24.7% | 29.4% | 26.1% | −3.4 [−6.5, −0.5] |
+| 144 ms | 30.0% | 33.5% | 32.1% | −1.4 [−4.1, +1.0] |
+| 177 ms | 31.5% | 34.6% | 33.6% | −1.0 [−3.4, +1.2] |
+| 221 ms | 33.1% | 35.9% | 35.3% | −0.6 [−2.8, +1.4] |
+| 260 ms | 33.6% | 36.6% | 35.6% | −0.9 [−2.9, +0.9] |
+| 435 ms | 35.0% | 38.1% | 36.8% | −1.3 [−3.1, +0.4] |
+
+T1 (+10 points over parent and control at 177–260 ms) failed: the timing policy gains about 2 points over its parent, and the control gains about 3 without any deadline, so the gain is extra training. Knowing when the strum comes does not make the hand ready sooner; reaching and settling the chord is the limit (v3-residual, which starts from the calibrated pose, is ready within 221 ms 96% of the time). T2 (arm-moving changes below 10% at 114 ms) failed the other way: 13%. T3 (sound within 5 points of the parent) held: +3.6. Without the control, the +2 would have read as a timing effect.
+
+### Hidden-shift sweep, exploratory (2026-12-03)
+
+The ukulele moved without telling the policy, one direction at a time: across the strings −6, −4, −2, −1, +4 and +6 mm, off the fretboard ±1 mm. v2, v3-touch, v3-shift (trained under random shifts of ±2 mm across) and v3-touch+shift, three seeds, dev, 64 rollouts per change (`outputs/rl-eval-dev-local-shift-*`, 96 evaluations, laptop).
+
+| Shift | v2 | v3-touch | v3-shift | v3-touch+shift |
+|---|---:|---:|---:|---:|
+| none | 44.9% | 51.9% | 45.4% | 42.6% |
+| −1 mm across | 44.5% | 47.5% | 44.4% | 41.8% |
+| −2 mm across | 40.8% | 38.9% | 43.1% | 42.0% |
+| −4 mm across | 24.3% | 20.5% | 35.7% | 36.5% |
+| −6 mm across | 15.6% | 9.4% | 23.7% | 21.2% |
+| +4 mm across | 47.3% | 56.8% | 47.9% | 44.9% |
+| +6 mm across | 41.1% | 53.0% | 47.0% | 44.6% |
+| ±1 mm off the fretboard | 44.4–45.4% | 50.9–52.7% | 45.0–46.5% | 42.2–42.3% |
+
+Paired over the same changes [95% bootstrap]:
+
+| Comparison | −4 mm | −6 mm |
+|---|---|---|
+| v3-shift − v2 | +11.5 [+7.9, +15.3] | +8.1 [+4.4, +11.8] |
+| v3-touch − v2 | −3.8 [−7.2, −0.3] | −6.2 [−10.9, −2.0] |
+| v3-touch+shift − v3-shift | +0.7 [−3.9, +5.6] | −2.5 [−7.0, +2.2] |
+
+1. *Only one direction hurts.* Every policy loses sound when the ukulele moves 4–6 mm one way across the strings (v2: −20.6 points at 4 mm); the other way and off the fretboard cost little or nothing.
+2. *Practice under shifts helps where the hand breaks, beyond the range practised.* v3-shift was trained on ±2 mm and keeps 11.5 points more than v2 at 4 mm and 8.1 at 6 mm; its loss at 4 mm is −9.7 points against v2's −20.6.
+3. *Touch does not help the hand correct.* v3-touch loses more than v2 on the harmful side, and adding touch to shift training changes nothing. Its gain on the harmless side (+9.4 at +4 mm) matches its gain without a shift.
+
+Exploratory: shifts and directions were not chosen before the runs, and the harmful direction has not been traced to a geometric cause.
 
 ## v3 conditions (2026-12-02)
 
@@ -241,4 +313,4 @@ Runs: `bash slurm/submit_v5.sh`. Checked locally (CPU): self-check passes for v5
 
 ## Ideas from published work, not yet in
 
-A two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, look-ahead and tempo variation for songs ([final_report.md](final_report.md), RL). Telling the policy which finger goes where is v3-assign.
+A two-stage curriculum with a finger-speed limit, extra weight for multi-finger chords, a reward for keeping open strings clear, look-ahead and tempo variation for songs ([research/published-work.md](research/published-work.md)). Telling the policy which finger goes where is v3-assign.

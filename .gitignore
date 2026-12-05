@@ -88,3 +88,4 @@ Thumbs.db
 !outputs/rl-song-*/
 outputs/rl-song-*/*
 !outputs/rl-song-*/summary.json
+outputs/demo-rl/*.txt

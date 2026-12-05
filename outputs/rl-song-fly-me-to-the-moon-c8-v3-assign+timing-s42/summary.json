@@ -1,0 +1,173 @@
+{
+ "song": "fly-me-to-the-moon",
+ "bpm": 120,
+ "cycles": 8,
+ "fret": "outputs/rl-checkpoints/v3-assign+timing-s42/model_3998.pt",
+ "strum": "scripted",
+ "fret_variant": "v3-assign+timing",
+ "strum_variant": "strum",
+ "rollouts": 16,
+ "song_f1": 0.8969445020030391,
+ "rhythm_f1": 0.9917944467467883,
+ "chord_at_stroke": 0.6588541666666667,
+ "song_f1_min": 0.8713910761154856,
+ "rhythm_f1_min": 0.9894736842105263,
+ "chord_at_stroke_min": 0.5625,
+ "changes_on_cue": 0.59375,
+ "changes": [
+  {
+   "from": "Am",
+   "to": "Dm7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 30.0,
+   "on_cue": 0.1875
+  },
+  {
+   "from": "Dm7",
+   "to": "G7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 90.0,
+   "on_cue": 0.75
+  },
+  {
+   "from": "G7",
+   "to": "Cmaj7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 110.0,
+   "on_cue": 1.0
+  },
+  {
+   "from": "Cmaj7",
+   "to": "F",
+   "window_ms": 191,
+   "ready_margin_ms_median": 50.0,
+   "on_cue": 0.375
+  },
+  {
+   "from": "F",
+   "to": "Dm",
+   "window_ms": 191,
+   "ready_margin_ms_median": 10.0,
+   "on_cue": 0.875
+  },
+  {
+   "from": "Dm",
+   "to": "E7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 35.0,
+   "on_cue": 0.375
+  },
+  {
+   "from": "E7",
+   "to": "Am",
+   "window_ms": 191,
+   "ready_margin_ms_median": 0.0,
+   "on_cue": 0.1875
+  },
+  {
+   "from": "Am",
+   "to": "A7",
+   "window_ms": 441,
+   "ready_margin_ms_median": 360.0,
+   "on_cue": 1.0
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.8713910761154856,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.6041666666666666,
+   "onset_error_ms": 16.270279573808942
+  },
+  {
+   "song_f1": 0.9081364829396326,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.7708333333333334,
+   "onset_error_ms": 16.07081368794217
+  },
+  {
+   "song_f1": 0.8894736842105263,
+   "rhythm_f1": 0.9894736842105263,
+   "chord_at_stroke": 0.6458333333333334,
+   "onset_error_ms": 16.14938280674872
+  },
+  {
+   "song_f1": 0.8871391076115486,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.6458333333333334,
+   "onset_error_ms": 16.10501711893325
+  },
+  {
+   "song_f1": 0.9291338582677166,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.6875,
+   "onset_error_ms": 16.15114327817128
+  },
+  {
+   "song_f1": 0.8923884514435696,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.6666666666666666,
+   "onset_error_ms": 16.546317623433357
+  },
+  {
+   "song_f1": 0.8766404199475065,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.5625,
+   "onset_error_ms": 16.270921234249776
+  },
+  {
+   "song_f1": 0.8976377952755905,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.7083333333333334,
+   "onset_error_ms": 16.144692117694987
+  },
+  {
+   "song_f1": 0.8923884514435696,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.7083333333333334,
+   "onset_error_ms": 16.477188558373197
+  },
+  {
+   "song_f1": 0.8923884514435696,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.625,
+   "onset_error_ms": 16.343374547658023
+  },
+  {
+   "song_f1": 0.9081364829396326,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.6458333333333334,
+   "onset_error_ms": 16.1762757161966
+  },
+  {
+   "song_f1": 0.8871391076115486,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.625,
+   "onset_error_ms": 16.281016647968915
+  },
+  {
+   "song_f1": 0.9133858267716536,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.7083333333333334,
+   "onset_error_ms": 15.951865543878025
+  },
+  {
+   "song_f1": 0.8842105263157894,
+   "rhythm_f1": 0.9894736842105263,
+   "chord_at_stroke": 0.625,
+   "onset_error_ms": 16.299798079229586
+  },
+  {
+   "song_f1": 0.9186351706036745,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.6875,
+   "onset_error_ms": 16.002827922122826
+  },
+  {
+   "song_f1": 0.9028871391076115,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.625,
+   "onset_error_ms": 16.21003126541197
+  }
+ ]
+}

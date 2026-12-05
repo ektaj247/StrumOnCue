@@ -1,0 +1,24 @@
+{
+ "checkpoint": "outputs\\rl-checkpoints\\strum-residual-s2\\model_1999.pt",
+ "split": "heldout-tempo",
+ "variant": "strum-residual",
+ "shift_mm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "pairs": 16,
+ "rollouts_per_pair": 32,
+ "note_f1": 0.9983578981095803,
+ "note_f1_mean_over_pairs": 0.9986371896559395,
+ "note_f1_pairs_95ci": [
+  0.9978928712371561,
+  0.9992731631611089
+ ],
+ "hit_rate": 0.999318473380372,
+ "extra_rate": 0.002600832266325224,
+ "mute_success": 1.0,
+ "onset_error_ms": 5.277427911767988,
+ "soft_to_firm": 0.9060451752067726,
+ "ended_early": 0
+}

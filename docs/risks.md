@@ -162,7 +162,7 @@ So the rule is stricter than reality on contacts that do not change the sound, a
 **Risks**
 
 - **Training budget.** Directed chord changes grow with the square of the chord count: 4 chords give 12, 23 give 506, 27 give 702. Per change, RL gets 40–60 times less practice for the same compute.
-- **Harder chords.** RL Run 1 failed exactly on G, the only chord with two fingers on one fret. Many new chords share a fret; expect more RL failures until the G problem is solved (Run 2 results are still TODO).
+- **Harder chords.** RL Run 1 failed exactly on G, the only chord with two fingers on one fret. Many new chords share a fret; expect more RL failures until the G problem is solved. On the human-like setup, v3-full learns G (99.8% into G), but a policy that never practised G fails it (11%).
 - **Selection bias.** Only chords the scripted planner can do enter the list. The benchmark then cannot show RL doing something the planner cannot. An optional "stretch set" of planner-failed chords (D, E, Fm, Eb) given to RL would test exactly that.
 - **Held-out design gets better:** many structurally matched changes become possible, fixing the two-change weakness.
 

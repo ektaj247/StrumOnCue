@@ -1,0 +1,173 @@
+{
+ "song": "fly-me-to-the-moon",
+ "bpm": 120,
+ "cycles": 8,
+ "fret": "outputs/rl-checkpoints/v2-s42/model_2999.pt",
+ "strum": "scripted",
+ "fret_variant": "v2",
+ "strum_variant": "strum",
+ "rollouts": 16,
+ "song_f1": 0.654204910670428,
+ "rhythm_f1": 0.9829480863963622,
+ "chord_at_stroke": 0.2734375,
+ "song_f1_min": 0.6243386243386243,
+ "rhythm_f1_min": 0.9814323607427056,
+ "chord_at_stroke_min": 0.20833333333333334,
+ "changes_on_cue": 0.203125,
+ "changes": [
+  {
+   "from": "Am",
+   "to": "Dm7",
+   "window_ms": 191,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  },
+  {
+   "from": "Dm7",
+   "to": "G7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 70.0,
+   "on_cue": 0.125
+  },
+  {
+   "from": "G7",
+   "to": "Cmaj7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 50.0,
+   "on_cue": 0.5625
+  },
+  {
+   "from": "Cmaj7",
+   "to": "F",
+   "window_ms": 191,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  },
+  {
+   "from": "F",
+   "to": "Dm",
+   "window_ms": 191,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  },
+  {
+   "from": "Dm",
+   "to": "E7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 34.99999999999999,
+   "on_cue": 0.125
+  },
+  {
+   "from": "E7",
+   "to": "Am",
+   "window_ms": 191,
+   "ready_margin_ms_median": 5.0,
+   "on_cue": 0.25
+  },
+  {
+   "from": "Am",
+   "to": "A7",
+   "window_ms": 441,
+   "ready_margin_ms_median": 140.0,
+   "on_cue": 0.5625
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.6578249336870027,
+   "rhythm_f1": 0.9814323607427056,
+   "chord_at_stroke": 0.2916666666666667,
+   "onset_error_ms": 16.770790562155728
+  },
+  {
+   "song_f1": 0.6243386243386243,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.22916666666666666,
+   "onset_error_ms": 16.89046178035626
+  },
+  {
+   "song_f1": 0.6525198938992043,
+   "rhythm_f1": 0.9814323607427056,
+   "chord_at_stroke": 0.25,
+   "onset_error_ms": 17.145945023225348
+  },
+  {
+   "song_f1": 0.6737400530503979,
+   "rhythm_f1": 0.9814323607427056,
+   "chord_at_stroke": 0.2708333333333333,
+   "onset_error_ms": 17.24382923594438
+  },
+  {
+   "song_f1": 0.6296296296296297,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.22916666666666666,
+   "onset_error_ms": 17.001767856550817
+  },
+  {
+   "song_f1": 0.6772486772486772,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.2708333333333333,
+   "onset_error_ms": 17.014336965930873
+  },
+  {
+   "song_f1": 0.6507936507936508,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.3125,
+   "onset_error_ms": 17.27201151564983
+  },
+  {
+   "song_f1": 0.6843501326259946,
+   "rhythm_f1": 0.9814323607427056,
+   "chord_at_stroke": 0.3125,
+   "onset_error_ms": 16.714831013896482
+  },
+  {
+   "song_f1": 0.6878306878306878,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.3125,
+   "onset_error_ms": 17.09883443678584
+  },
+  {
+   "song_f1": 0.6312997347480106,
+   "rhythm_f1": 0.9814323607427056,
+   "chord_at_stroke": 0.2916666666666667,
+   "onset_error_ms": 17.11509419506592
+  },
+  {
+   "song_f1": 0.656084656084656,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.3125,
+   "onset_error_ms": 17.06118779292281
+  },
+  {
+   "song_f1": 0.6243386243386243,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.20833333333333334,
+   "onset_error_ms": 17.00915382282016
+  },
+  {
+   "song_f1": 0.656084656084656,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.22916666666666666,
+   "onset_error_ms": 16.786925731769504
+  },
+  {
+   "song_f1": 0.6578249336870027,
+   "rhythm_f1": 0.9814323607427056,
+   "chord_at_stroke": 0.3125,
+   "onset_error_ms": 17.00065326417252
+  },
+  {
+   "song_f1": 0.6737400530503979,
+   "rhythm_f1": 0.9814323607427056,
+   "chord_at_stroke": 0.2916666666666667,
+   "onset_error_ms": 16.9938279942967
+  },
+  {
+   "song_f1": 0.6296296296296297,
+   "rhythm_f1": 0.9841269841269841,
+   "chord_at_stroke": 0.25,
+   "onset_error_ms": 17.207592558690834
+  }
+ ]
+}

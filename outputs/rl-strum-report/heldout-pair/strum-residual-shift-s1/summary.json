@@ -1,0 +1,24 @@
+{
+ "checkpoint": "outputs\\rl-checkpoints\\strum-residual-shift-s1\\model_1999.pt",
+ "split": "heldout-pair",
+ "variant": "strum-residual-shift",
+ "shift_mm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "pairs": 4,
+ "rollouts_per_pair": 32,
+ "note_f1": 0.9991421664197145,
+ "note_f1_mean_over_pairs": 0.9992418682572284,
+ "note_f1_pairs_95ci": [
+  0.9985682645183693,
+  0.9998121712997746
+ ],
+ "hit_rate": 0.9990642545227698,
+ "extra_rate": 0.0007799095304944627,
+ "mute_success": null,
+ "onset_error_ms": 4.603915612026933,
+ "soft_to_firm": 0.9407313054191085,
+ "ended_early": 0
+}

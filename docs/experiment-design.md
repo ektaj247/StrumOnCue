@@ -1,6 +1,6 @@
 # RL experiment: design, running on CARC, and evaluation
 
-How the RL experiment is defined, how it runs on CARC, how results come back and how they are scored. Task details are in [rl-fretting.md](rl-fretting.md).
+How the RL experiment is defined, how it runs on CARC, how results come back and how they are scored. Task details are in [rl-fretting.md](rl-fretting.md); the strumming hand trains the same way with `slurm/strum_train.sbatch` ([rl-strumming.md](rl-strumming.md)).
 
 ## 1. The experiment
 
@@ -53,7 +53,7 @@ Settings come in as environment variables (`NUM_ENVS`, `ITERATIONS`, `SEED`, `RU
 |---|---|---|
 | Training curves | W&B | browser, live |
 | Job output and errors | `logs/fret-train-<jobid>.out` and `.err` on CARC | `scp`, or read there |
-| Checkpoints | `logs/rsl_rl/strum_fret/<run>/model_N.pt` | stay on CARC; copy one down only for videos |
+| Checkpoints | `logs/rsl_rl/strum_fret/<run>/model_N.pt` | the final one of each run is copied to `outputs/rl-checkpoints/<run>/` and committed, for local scoring, songs and videos |
 | Evaluation | `outputs/rl-eval-<split>-<jobid>/summary.json` and `results.csv` | committed to Git (small); numbers go into the run log and the report |
 
 Curves to watch: `Metrics/chord/transition_success`, `Metrics/chord/clean_success`, `Metrics/chord/hold_success`, `Episode_Reward/chord_ok`, `Episode_Reward/unwanted` and `Episode_Metrics/substep_unwanted`. Training metrics come from the exploring policy, so they sit below what `rl_eval.py` reports for the same checkpoint.
@@ -79,6 +79,6 @@ Not in this round:
 
 - **Confirming final numbers in native MuJoCo**, which sees every contact (RL runs in MuJoCo Warp at 4 ms, calibration in native MuJoCo at 2 ms).
 - **A timing stage**, where the policy is given the deadline from the strum. Comparing goal formats (a timeline of upcoming notes against chord labels) and songs played by the learned hand both depend on it.
-- **Ideas from published work** ([final_report.md](final_report.md), RL).
+- **Ideas from published work** ([research/published-work.md](research/published-work.md)).
 
 The demo songs are played by the scripted player.

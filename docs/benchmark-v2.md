@@ -1,6 +1,8 @@
-# Benchmark v2 (draft, 2026-11-29)
+# Benchmark v2
 
-The first benchmark (`manifests/benchmark_v1.json`) has 4 chords, 3 patterns and 3 tempos. Since then the chord table was frozen at 28 chords and the demo songs brought five more patterns and five more tempos. On 2026-11-29 we decided to cover all strum patterns and tempos used in the demo, where feasible, plus patterns that add value, and three extra test factors: whether the arm placement moves in a change, look-ahead, and instrument shift. This is the proposal; the held-out chord changes are chosen separately, before any new change is run ([roadmap.md](roadmap.md), section 2). Nothing here is in the RL task yet: patterns and tempo enter it with the timing stage ([experiment-design.md](experiment-design.md), section 7).
+Drafted 2026-11-29; its patterns, tempos and split are what strumming RL trains and tests on ([strum/strum_patterns.py](../strum/strum_patterns.py), [rl-strumming.md](rl-strumming.md)).
+
+The first benchmark (`manifests/benchmark_v1.json`) has 4 chords, 3 patterns and 3 tempos. Since then the chord table was frozen at 28 chords and the demo songs brought five more patterns and five more tempos. On 2026-11-29 we decided to cover all strum patterns and tempos used in the demo, where feasible, plus patterns that add value, and three extra test factors: whether the arm placement moves in a change, look-ahead, and instrument shift. This is the proposal; the held-out chord changes are chosen separately, before any new change is run ([rl-fretting.md](rl-fretting.md)). Nothing here is in the RL task yet: patterns and tempo enter it with the timing stage ([experiment-design.md](experiment-design.md), section 7).
 
 ## What the fretting hand actually faces: the window
 

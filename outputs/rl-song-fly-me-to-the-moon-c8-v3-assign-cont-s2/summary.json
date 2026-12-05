@@ -1,0 +1,173 @@
+{
+ "song": "fly-me-to-the-moon",
+ "bpm": 120,
+ "cycles": 8,
+ "fret": "outputs/rl-checkpoints/v3-assign-cont-s2/model_3998.pt",
+ "strum": "scripted",
+ "fret_variant": "v3-assign",
+ "strum_variant": "strum",
+ "rollouts": 16,
+ "song_f1": 0.8384661210111894,
+ "rhythm_f1": 0.991462909241608,
+ "chord_at_stroke": 0.55859375,
+ "song_f1_min": 0.8136482939632546,
+ "rhythm_f1_min": 0.9894736842105263,
+ "chord_at_stroke_min": 0.4791666666666667,
+ "changes_on_cue": 0.515625,
+ "changes": [
+  {
+   "from": "Am",
+   "to": "Dm7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 30.0,
+   "on_cue": 0.125
+  },
+  {
+   "from": "Dm7",
+   "to": "G7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 84.99999999999999,
+   "on_cue": 0.625
+  },
+  {
+   "from": "G7",
+   "to": "Cmaj7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 80.0,
+   "on_cue": 1.0
+  },
+  {
+   "from": "Cmaj7",
+   "to": "F",
+   "window_ms": 191,
+   "ready_margin_ms_median": 20.0,
+   "on_cue": 0.5625
+  },
+  {
+   "from": "F",
+   "to": "Dm",
+   "window_ms": 191,
+   "ready_margin_ms_median": 40.0,
+   "on_cue": 0.5
+  },
+  {
+   "from": "Dm",
+   "to": "E7",
+   "window_ms": 191,
+   "ready_margin_ms_median": 40.0,
+   "on_cue": 0.5625
+  },
+  {
+   "from": "E7",
+   "to": "Am",
+   "window_ms": 191,
+   "ready_margin_ms_median": 20.0,
+   "on_cue": 0.0625
+  },
+  {
+   "from": "Am",
+   "to": "A7",
+   "window_ms": 441,
+   "ready_margin_ms_median": 260.0,
+   "on_cue": 0.6875
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.8398950131233596,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.625,
+   "onset_error_ms": 16.725746922082777
+  },
+  {
+   "song_f1": 0.8398950131233596,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.5208333333333334,
+   "onset_error_ms": 15.958580115522363
+  },
+  {
+   "song_f1": 0.8263157894736842,
+   "rhythm_f1": 0.9894736842105263,
+   "chord_at_stroke": 0.5,
+   "onset_error_ms": 16.17989638539086
+  },
+  {
+   "song_f1": 0.8210526315789474,
+   "rhythm_f1": 0.9894736842105263,
+   "chord_at_stroke": 0.5,
+   "onset_error_ms": 16.324496723427497
+  },
+  {
+   "song_f1": 0.8398950131233596,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.5625,
+   "onset_error_ms": 16.569536983152666
+  },
+  {
+   "song_f1": 0.8136482939632546,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.5416666666666666,
+   "onset_error_ms": 17.188664479757726
+  },
+  {
+   "song_f1": 0.8346456692913385,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.5625,
+   "onset_error_ms": 16.33799106964068
+  },
+  {
+   "song_f1": 0.8556430446194225,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.6041666666666666,
+   "onset_error_ms": 16.39104014666086
+  },
+  {
+   "song_f1": 0.8818897637795275,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.6666666666666666,
+   "onset_error_ms": 16.235886559199812
+  },
+  {
+   "song_f1": 0.8157894736842105,
+   "rhythm_f1": 0.9894736842105263,
+   "chord_at_stroke": 0.5416666666666666,
+   "onset_error_ms": 16.169320073014518
+  },
+  {
+   "song_f1": 0.8346456692913385,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.5625,
+   "onset_error_ms": 16.567575628991978
+  },
+  {
+   "song_f1": 0.8713910761154856,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.5625,
+   "onset_error_ms": 16.1754422007607
+  },
+  {
+   "song_f1": 0.8451443569553806,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.5416666666666666,
+   "onset_error_ms": 16.32454279384878
+  },
+  {
+   "song_f1": 0.8346456692913385,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.5625,
+   "onset_error_ms": 16.32072187383844
+  },
+  {
+   "song_f1": 0.8263157894736842,
+   "rhythm_f1": 0.9894736842105263,
+   "chord_at_stroke": 0.4791666666666667,
+   "onset_error_ms": 16.337541982769462
+  },
+  {
+   "song_f1": 0.8346456692913385,
+   "rhythm_f1": 0.9921259842519685,
+   "chord_at_stroke": 0.6041666666666666,
+   "onset_error_ms": 16.311352415529313
+  }
+ ]
+}

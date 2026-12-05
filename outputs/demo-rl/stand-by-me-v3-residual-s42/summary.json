@@ -1,0 +1,34 @@
+{
+ "song": "stand-by-me",
+ "bpm": 118,
+ "cycles": 4,
+ "fret": "outputs/rl-checkpoints/v3-residual-s42/model_2999.pt",
+ "strum": "scripted",
+ "fret_variant": "v3-residual",
+ "strum_variant": "strum",
+ "rollouts": 1,
+ "song_f1": 1.0,
+ "rhythm_f1": 1.0,
+ "chord_at_stroke": 1.0,
+ "song_f1_min": 1.0,
+ "rhythm_f1_min": 1.0,
+ "chord_at_stroke_min": 1.0,
+ "changes_on_cue": 1.0,
+ "changes": [
+  {
+   "from": "A",
+   "to": "F#m",
+   "window_ms": 423,
+   "ready_margin_ms_median": 310.0,
+   "on_cue": 1.0
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 1.0,
+   "rhythm_f1": 1.0,
+   "chord_at_stroke": 1.0,
+   "onset_error_ms": 10.381663699326332
+  }
+ ]
+}

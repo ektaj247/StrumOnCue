@@ -1,10 +1,10 @@
 # StrumOnCue
 
-**Learning to Play Ukulele with Robot Hands.** Final project for CSCI 645 (Fall 2026) by Ekta Jichkar and Jithin Rajan.
+**Learning to Play Ukulele with Robot Hands.** By Ekta Jichkar and Jithin Rajan. Project page: [ektaj247.github.io/StrumOnCue](https://ektaj247.github.io/StrumOnCue/).
 
 Two simulated Shadow Hands play a ukulele in MuJoCo: the left hand frets chords and the right hand strums. Playing a chord is a contact problem with a deadline. Several fingertips must each press one string inside one fret, nothing may touch a string that should ring, and the chord has to be in place before the next strum. Music makes both parts measurable: which string sounds at which fret, and when.
 
-We ask which chords and songs a dexterous hand can play under real contact, what limits the rest, and whether a learned fretting policy can handle chord changes it never practised.
+We ask which chords and songs a dexterous hand can play under real contact, what limits the rest, and whether skills learned in parts carry over to new combinations: chord changes, chords, strum patterns and tempos never practised, and whole songs played by two hands trained apart.
 
 | In the task | What it stands for in manipulation |
 |---|---|
@@ -12,14 +12,15 @@ We ask which chords and songs a dexterous hand can play under real contact, what
 | Tempo | The time available to reach it |
 | Strum pattern | A deadline set by the other hand |
 
-The report draft is in [docs/report/report.md](docs/report/report.md).
 
 ## Results so far
 
 - **28 chords** hold for 60 s in a human-like grip (palm under the neck, real gravity, soft fingertip pads): 27 of 29 open chords plus barre Dsus2. See [docs/chords/chord-table.md](docs/chords/chord-table.md).
 - **Barre chords** mostly fail because the Shadow Hand's fingertip joint cannot bend backward. Allowing only that one movement in a controlled test takes barre chords from 1 to 6 of 14.
 - **Five songs** play with both hands and synthesized sound: Riptide (160 BPM), Stand By Me and Can't Help Falling in Love play every note with every chord change on time. Every change that keeps the arm still is on time (75 of 75). Changes that move the arm are the hard ones.
-- **RL** for the fretting fingers: 26 chords, 650 chord changes split into 518 training, 66 development and 66 held-out, three seeds trained. Scores pending. See [docs/rl-fretting.md](docs/rl-fretting.md).
+- **Learned fretting** (26 chords, 650 chord changes split 518 / 66 / 66): held-out changes sound right in 74% of rollouts when the policy is told which finger goes where and rewarded for approaching the calibrated finger posture (v2: 41%), with no gap to training changes. Two-finger chords never practised compose (Em7 85%, Csus4 83%); three-finger ones do not (G 11%, Dm 16%). Learning a correction on top of each chord's calibrated pose reaches 100%. See [docs/rl-fretting.md](docs/rl-fretting.md).
+- **Learned strumming**: from scratch the policy plays no notes; a correction on top of the scripted stroke plays held-out patterns and tempos at note F1 0.995 to 0.999, and keeps playing on a moved ukulele where the script fails. See [docs/rl-strumming.md](docs/rl-strumming.md).
+- **Both learned hands together**, trained apart, play the first 8 bars of four songs at song F1 0.90 to 0.99 (scripted player 0.95 to 1.00). See [docs/rl-songs.md](docs/rl-songs.md). Every level with its predictions: [docs/rl-levels.md](docs/rl-levels.md).
 
 The human-like grip and everything built on it lives in [experiments/hand_pose/](experiments/hand_pose/README.md), with a step-by-step log.
 
@@ -72,13 +73,13 @@ RL runs on the USC CARC cluster: [docs/experiment-design.md](docs/experiment-des
 
 ## Earlier benchmark
 
-The first benchmark used four chords (C, G, Am, F), three strum patterns and three tempos: 108 tasks, 81 for training and 27 held out ([manifests/benchmark_v1.json](manifests/benchmark_v1.json)). It is kept for the first RL run. The next version, with every demo pattern and tempo, is drafted in [docs/benchmark-v2.md](docs/benchmark-v2.md).
+The first benchmark used four chords (C, G, Am, F), three strum patterns and three tempos: 108 tasks, 81 for training and 27 held out ([manifests/benchmark_v1.json](manifests/benchmark_v1.json)). It is kept for the first RL run. The next version, with every demo pattern and tempo, is [docs/benchmark-v2.md](docs/benchmark-v2.md); strumming RL uses it.
 
 ## Limitations
 
 - Strings are rigid. Presses that pass here are much lighter than a real nylon string needs, and buzzing is not modelled.
 - The ukulele and the base of the fretting forearm are fixed in space; the forearm slides and the wrist tilts per chord on short motorized rails.
-- The strumming hand does not collide with the strings; its notes come from geometric crossings.
+- In the scripted player the strumming hand does not collide with the strings; its notes come from geometric crossings. The learned strumming hand plays by contact.
 - The fretting hand is the Shadow Hand with each finger's two outer joints coupled, which we added to stop drift.
-- RL trains in MuJoCo Warp (4 ms step) and the scripted player runs in native MuJoCo (2 ms step).
+- The fretting policy trains in MuJoCo Warp at a 4 ms step; the strumming policy, the two-hand song scene and the scripted player run at 2 ms (fretting at 2 ms: within 1.2 points of 4 ms).
 - All results are from simulation, without noise or disturbances.

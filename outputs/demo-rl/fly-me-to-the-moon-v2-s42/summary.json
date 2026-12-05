@@ -1,0 +1,48 @@
+{
+ "song": "fly-me-to-the-moon",
+ "bpm": 120,
+ "cycles": 4,
+ "fret": "outputs/rl-checkpoints/v2-s42/model_2999.pt",
+ "strum": "scripted",
+ "fret_variant": "v2",
+ "strum_variant": "strum",
+ "rollouts": 1,
+ "song_f1": 0.6666666666666666,
+ "rhythm_f1": 1.0,
+ "chord_at_stroke": 0.3333333333333333,
+ "song_f1_min": 0.6666666666666666,
+ "rhythm_f1_min": 1.0,
+ "chord_at_stroke_min": 0.3333333333333333,
+ "changes_on_cue": 0.0,
+ "changes": [
+  {
+   "from": "Am",
+   "to": "Dm7",
+   "window_ms": 191,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  },
+  {
+   "from": "Dm7",
+   "to": "G7",
+   "window_ms": 191,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  },
+  {
+   "from": "G7",
+   "to": "Cmaj7",
+   "window_ms": 191,
+   "ready_margin_ms_median": null,
+   "on_cue": 0.0
+  }
+ ],
+ "per_rollout": [
+  {
+   "song_f1": 0.6666666666666666,
+   "rhythm_f1": 1.0,
+   "chord_at_stroke": 0.3333333333333333,
+   "onset_error_ms": 13.043667909557188
+  }
+ ]
+}

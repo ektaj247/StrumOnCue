@@ -1,0 +1,24 @@
+{
+ "checkpoint": "outputs\\rl-checkpoints\\strum-residual-shift-s42\\model_1999.pt",
+ "split": "train",
+ "variant": "strum-residual-shift",
+ "shift_mm": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "pairs": 26,
+ "rollouts_per_pair": 32,
+ "note_f1": 0.9943865025878379,
+ "note_f1_mean_over_pairs": 0.9930179585796044,
+ "note_f1_pairs_95ci": [
+  0.9906938629098438,
+  0.9951160683728214
+ ],
+ "hit_rate": 0.9996541750503019,
+ "extra_rate": 0.0108259449370042,
+ "mute_success": 1.0,
+ "onset_error_ms": 6.795869322135343,
+ "soft_to_firm": 0.8570624357333438,
+ "ended_early": 0
+}
