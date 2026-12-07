@@ -6,11 +6,11 @@ assets/*.xml
 !assets/strum_scene_v1.xml
 logs/
 
-# Run outputs stay local, except what the demo, webpage and report need (2026-11-29):
+# Run outputs stay local, except what the docs and project page need (2026-11-29):
 # - the frozen chord table and the stiff-arm Viva la Vida and Fly Me to the Moon calibrations: scenes, summary, sound scores
 #   (traces, geometry and per-chord summaries can be rebuilt and stay local)
 # - one mp4 with sound per demo song, and the slow-motion strumming clips
-# - the summary.json of every song run and of the strumming benchmarks (the report's numbers)
+# - the summary.json of every song run and of the strumming benchmarks (the numbers in docs/)
 outputs/*
 !outputs/holds-final/
 !outputs/holds-pad-arm10/
@@ -45,7 +45,7 @@ outputs/rl-eval-*/*
 outputs/rl-strum-eval-*/*
 !outputs/rl-strum-eval-*/summary.json
 !outputs/rl-strum-eval-*/results.csv
-# RL song scores, strumming reports and demo clips (the slides and report quote them)
+# RL song scores, strumming reports and demo clips (the docs quote them)
 !outputs/rl-song-*/
 outputs/rl-song-*/*
 !outputs/rl-song-*/summary.json
@@ -56,11 +56,9 @@ outputs/rl-song-*/*
 private/
 
 # Drafts and planning notes
-docs/report/
 docs/roadmap.md
 docs/handoff-*.md
 docs/project-notes.md
-docs/Final_Project_Proposal.pdf
 
 # Python
 __pycache__/

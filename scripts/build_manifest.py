@@ -1,4 +1,4 @@
-"""Generate the fixed benchmark defined in the project proposal."""
+"""Generate the first fixed benchmark (v1: 4 chords, 3 patterns, 3 tempos)."""
 
 import json
 from collections import Counter

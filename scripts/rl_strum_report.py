@@ -1,6 +1,6 @@
-"""Strumming results after the CARC runs: the tables for the slides and the report, from the trained models.
+"""Strumming results after the cluster runs: the result tables, from the trained models.
 
-Expects the final models copied from CARC as <models>/<run name>/model_<N>.pt, run names as in the jobs
+Expects the final models copied from the cluster as <models>/<run name>/model_<N>.pt, run names as in the jobs
 (strum-s42, strum-residual-s1, strum-residual-shift-s2, ...), and the fretting checkpoints in
 outputs/rl-checkpoints/v2-s<seed>/.
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Round 5 (2026-12-05), from the project root on CARC:  bash slurm/submit_v5.sh
+# Round 5 (2026-12-05), from the project root on the cluster (account from SBATCH_ACCOUNT):  bash slurm/submit_v5.sh
 #   fretting  v5        v4+timing + chord changes every 1.2-3.5 s in training + on-cue reward doubled  seeds 42 1 2 3 4
 #             v4+cue    v4 + deadlines and the on-cue reward, NOT told the time (control for level 3)  seeds 42 1 2
 #   strumming strum-v3-ref  strum-v2-ref + dense reward for pressing the strings during mutes          seeds 42 1 2

@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH --job-name=song-eval
-#SBATCH --account=seita_1951
 #SBATCH --partition=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -11,6 +10,7 @@
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err
 
+# Set your Slurm allocation once per shell: export SBATCH_ACCOUNT=<account>
 # Level 5: both hands in one scene play the four song excerpts (scripts/rl_song.py; bars as in
 # scripts/rl_strum_report.py EXCERPTS, each about 7 s). Submit from the project root. Each hand is a checkpoint,
 # a run name (the newest run folder with that name, its last checkpoint), or 'scripted':

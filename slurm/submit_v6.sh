@@ -1,5 +1,5 @@
 #!/bin/bash
-# Round 6 (2026-12-05), from the project root on CARC:  bash slurm/submit_v6.sh
+# Round 6 (2026-12-05), from the project root on the cluster (account from SBATCH_ACCOUNT):  bash slurm/submit_v6.sh
 #   tier 1  dev at 2 ms physics (the two-hand scene's step) for every policy with song results:
 #             v4+cue, v4+timing (42 1 2), v5 (42 1 2 3 4). Same changes, 3 s evaluation vs songs disagree;
 #             is it the physics step?

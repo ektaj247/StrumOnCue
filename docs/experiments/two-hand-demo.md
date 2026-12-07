@@ -18,7 +18,7 @@ The strum spans 0.30 s; expected per-string timestamps use that sweep. Returning
 
 ## Verified locally
 
-MuJoCo 3.1.4, 10 cycles / 80 simulated seconds: TP 160, FP 0, FN 0, mean absolute matched onset error 2.839 ms. Every cycle had clean-release fraction 1.0, hold fraction 1.0, and unwanted-contact fraction 0.0. No simulator warnings or self-contact force recorded. Reproduce on CARC 3.8.1; this development result is not a robustness estimate. The accompanying local summary predates a label clarification from forearm_fixed to fretting_mount_fixed; the right stage moves physically.
+MuJoCo 3.1.4, 10 cycles / 80 simulated seconds: TP 160, FP 0, FN 0, mean absolute matched onset error 2.839 ms. Every cycle had clean-release fraction 1.0, hold fraction 1.0, and unwanted-contact fraction 0.0. No simulator warnings or self-contact force recorded. Reproduce on the cluster (MuJoCo 3.8.1); this development result is not a robustness estimate. The accompanying local summary predates a label clarification from forearm_fixed to fretting_mount_fixed; the right stage moves physically.
 
 Numeric compilation and rollout were checked. Native visual appearance and video encoding still require inspection in a graphics-enabled session. Native viewer: mjpython scripts/run_two_hand_demo.py --cycles 2 --view --output outputs/two-hand-view-01.
 
