@@ -93,7 +93,7 @@
     </div>
     <div class="facts">
       <div><p class="num">28</p><p>chords hold under real contact</p></div>
-      <div><p class="num">1 → 6</p><p>of 14 barre chords, when we let the fingertip bend backward: the limit is the hand's design</p></div>
+      <div><p class="num">1 → 6</p><p>of 14 barre chords hold in a press test when we let the fingertip bend backward: the limit is the hand's design</p></div>
       <div><p class="num">75 / 75</p><p>chord changes on time when the arm stays still; 23 of 112 when it must move</p></div>
     </div>
   </div>
@@ -119,7 +119,7 @@
       <div class="text">
         <p class="lvl">Level 2 · Chords never seen</p>
         <h3>Placing the fingers composes; keeping the other strings clear does not</h3>
-        <p>Every finger position in these chords appears in chords the hand practised. Two-finger chords mostly work (about <b>85%</b>). G fails (<b>11%</b>), although it is just Em7 plus one practised finger position. A later version fails the same way (21%); there we measured why: the fingers still reach their places, but the hand touches a string that should ring. Dm (<b>16%</b>) is weak even when practised (50%), for the reason below. G is our one clean test of a new three-finger combination, so this rests on a single chord. The fix described below does not reach unseen chords either: retrained without them, it plays Dm in no training.</p>
+        <p>Every finger position in these chords appears in chords the hand practised. Two-finger chords mostly work (about <b>85%</b>). G fails (<b>11%</b>), although it is just Gsus2 plus the one finger of Cmaj7, both practised. A later version fails the same way (21%); there we measured why: the fingers still reach their places, but the hand touches a string that should ring. Dm (<b>16%</b>) is weak even when practised (50%), for the reason below. G is our one clean test of a new three-finger combination, so this rests on a single chord. The fix described below does not reach unseen chords either: retrained without them, it plays Dm in no training.</p>
       </div>
       <img src="media/figs/level2.png" alt="Changes into each unseen chord. Trained on them: Em7 100, Csus4 100, G 100, Dm 50 percent. Never saw them: Em7 85, Csus4 83, G 11, Dm 16. A chord chart under each chord shows where each finger presses; G adds the ring finger to Em7." loading="lazy">
     </article>
@@ -156,7 +156,7 @@
       <div class="text">
         <p class="lvl">Level 4 · Strum patterns and tempos never practised</p>
         <h3>Once it plays at all, no gap</h3>
-        <p>Our first strumming hand learned from scratch never played a note (F1 <b>0.003</b>): the reward paid for following a guide path, which mostly rests, so it skipped the risky strokes. Rewarding the sweep across the strings, and ending practice when the hand strays from the stroke, fixed it: learned from scratch, it now plays new patterns and tempos at <b>0.996</b> to <b>0.999</b>. The planned stroke plus small learned corrections does as well (<b>0.997</b> at 138 beats per minute, faster than anything it trained on) and is the only version that learns to mute the strings.</p>
+        <p>Our first strumming hand learned from scratch never played a note (F1 <b>0.003</b>): the reward paid for following a guide path, which mostly rests, so it skipped the risky strokes. Rewarding the sweep across the strings, and ending practice when the hand strays from the stroke, fixed it: learned from scratch, it now plays new patterns and tempos at <b>0.995</b> to <b>0.999</b>. The planned stroke plus small learned corrections does as well (<b>0.997</b> at 138 beats per minute, faster than anything it trained on) and is the only version that learns to mute the strings.</p>
       </div>
       <img src="media/figs/strumming.png" alt="Note F1 on practised and unseen strum patterns and tempos. First reward, learned from scratch: 0. Residual and residual trained on a moved ukulele: 0.995 to 0.999 everywhere, including unseen tempos 102 and 138 BPM." loading="lazy">
     </article>
@@ -174,7 +174,7 @@
       <div class="text">
         <p class="lvl">Level 5 · Single changes against songs</p>
         <h3>Ready on single changes is not ready in songs</h3>
-        <p>Each point is one trained fretting hand, on the same 8 chord changes. Across 11 hands, being ready in time on single changes does not predict being on cue in songs; if anything, the order reverses. In a song, each change starts from wherever the hand left off rather than from a clean pose, and chords change more often. The finer physics step used in songs does not explain it on its own.</p>
+        <p>Each point is one trained fretting hand, on the same 8 chord changes. Across 11 hands, being ready in time on single changes does not predict being on cue in songs. In a song, each change starts from wherever the hand left off rather than from a clean pose, and chords change more often. The finer physics step used in songs does not explain it on its own.</p>
       </div>
       <img src="media/figs/level5.png" alt="Eleven trained fretting hands: ready in time on single chord changes against on cue in songs. The hands most often ready on single changes, v4 + cue and v4 + timing, fall well below the diagonal; some v5 hands lie above it." loading="lazy">
     </article>
@@ -200,7 +200,7 @@
   <div class="wrap narrow">
     <p class="eyebrow">Limits and next steps</p>
     <h2>What comes next</h2>
-    <p>Everything here is in simulation, with rigid strings and one hand model. The arm is placed by a planner, and it is the slow part of most chord changes. Next we want to find out why a hand that is ready on single changes is late in songs, whether keeping the other strings clear can be learned without practising every chord, and ask a bigger question: can the hand choose its own finger positions and pick melodies it never practised, on a guitar with a capo or with real, bendable strings?</p>
+    <p>Everything here is in simulation, with rigid strings and one hand model. The arm is placed by a planner, and it is the slow part of most chord changes. Next we want to find out why paying for the chord after a deadline works better than paying as much throughout, why a hand that is ready on single changes is late in songs, whether keeping the other strings clear can be learned without practising every chord, and ask a bigger question: can the hand choose its own finger positions and pick melodies it never practised, on a guitar with a capo or with real, bendable strings?</p>
   </div>
 </section>
 
