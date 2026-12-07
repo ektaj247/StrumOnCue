@@ -4,7 +4,7 @@
 >
 > The hand is the upstream Shadow Hand modified with a J1 = J2 coupling per finger, not the unchanged upstream model.
 
-Local validation: 2026-11-09, native MuJoCo 3.1.4 (Linux arm64 CPU). The same commands were re-run unchanged on MuJoCo 4.0.0 with identical pass/fail outcomes. Not yet run on CARC or under mujoco_warp.
+Local validation: 2026-11-09, native MuJoCo 3.1.4 (Linux arm64 CPU). The same commands were re-run unchanged on MuJoCo 4.0.0 with identical pass/fail outcomes. Not yet run on the cluster or under mujoco_warp.
 
 These are development results for a scripted controller on a fixed mount. They are not benchmark scores, not a robustness estimate, and no learning is involved. The two held-out transitions (Am→G, F→C) were not executed.
 

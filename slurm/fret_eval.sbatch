@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH --job-name=fret-eval
-#SBATCH --account=seita_1951
 #SBATCH --partition=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -11,6 +10,7 @@
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err
 
+# Set your Slurm allocation once per shell: export SBATCH_ACCOUNT=<account>
 # Score a checkpoint on one split. Submit from the project root:
 #   sbatch --export=ALL,CHECKPOINT=logs/rsl_rl/strum_fret/<run>/model_2999.pt,SPLIT=dev slurm/fret_eval.sbatch
 #   ROLLOUTS sets rollouts per change (default 256); for SPLIT=train, ROLLOUTS=64 keeps it short.

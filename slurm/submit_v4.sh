@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit the v4 round (2026-12-04) from the project root on CARC:  bash slurm/submit_v4.sh
+# Submit the v4 round (2026-12-04) from the project root on the cluster (account from SBATCH_ACCOUNT):  bash slurm/submit_v4.sh
 # Everything is learned with the whole action (no residual):
 #   fretting  v4            assign + posture + adaptive chord curriculum           6000 iterations, seeds 42 1 2
 #             v4+timing     the same + time to the next strum (for songs)          6000

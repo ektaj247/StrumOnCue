@@ -34,7 +34,7 @@ Success requires all assigned finger/string contacts within their intended fret 
 - Approximate pad marker and equal initial distal angles; actual dynamics determines contact-screen acceptance.
 - Joint drift reaches roughly 30.6 degrees over 60 seconds. Contact-screen success does not establish mechanical equilibrium or a stable posture indefinitely.
 - Playback continues beyond the measured duration until closed; that extra duration is not validated by these results.
-- No CARC reproduction, random perturbations, audio, or held-out tests have been completed here.
+- No cluster reproduction, random perturbations, audio, or held-out tests have been completed here.
 - The existing two-hand demo still uses its original geometry. Do not feed these scenes into its legacy scoring code.
 
 ## Active workflow

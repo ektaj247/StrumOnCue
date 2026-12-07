@@ -61,7 +61,29 @@ Level 3 in the songs (each policy told the song's next stroke, scripted strummin
 | v3-assign+timing | 0.88 | 0.91 | 0.87 | 0.83 |
 | v3-assign-cont (control) | 0.91 | 0.90 | 0.86 | 0.79 |
 
-Differences are within 4 points either way, inside the seed spread (up to 0.15 on Stand By Me): knowing the deadline does not help in songs either.
+Differences are within 4 points either way, inside the seed spread (up to 0.15 on Stand By Me): on these songs the told deadline made no measurable difference.
+
+## Both hands learned as full commands (rounds 4 and 5, 2026-12-05)
+
+Fretting v4+timing, v4+cue and v5 (no calibrated pose underneath) with strum-v2-ref or strum-v3-ref; every pairing of fretting and strumming seeds, 16 rollouts each. Shorter excerpts than above (`slurm/song_eval.sbatch`): Riptide 4 cycles, Viva la Vida 2, Fly Me to the Moon 3, Stand By Me 3, about 7 s and 1 to 3 chord changes each, 8 changes in all. Not comparable with the 8-bar tables above.
+
+| Fretting + strumming | Runs per song | Riptide | Viva la Vida | Fly Me to the Moon | Stand By Me | Rhythm F1 | Chord at stroke | Changes on cue |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| v5 + strum-v2-ref | 15 | 0.82 | 0.84 | 0.74 | 0.61 | 0.91 | 0.52 | 0.54 |
+| v5 + strum-v3-ref | 3 | 0.90 | 0.85 | 0.81 | 0.54 | 0.93 | 0.57 | 0.58 |
+| v4+cue + strum-v2-ref | 9 | 0.77 | 0.70 | 0.61 | 0.32 | 0.91 | 0.36 | 0.34 |
+| v4+cue + strum-v3-ref | 3 | 0.84 | 0.71 | 0.65 | 0.27 | 0.93 | 0.36 | 0.34 |
+| v4+timing + strum-v2-ref | 3 | 0.67 | 0.68 | 0.55 | 0.41 | 0.91 | 0.31 | 0.23 |
+| v4+timing + strum-v2 | 3 | 0.21 | 0.15 | 0.13 | 0.05 | 0.24 | 0.33 | 0.22 |
+| scripted stand-in + strum-v2-ref | 1–2 | 0.82 | 0.86 | 0.83 | 0.87 | 0.88 | 0.88 | 0.33 |
+| scripted stand-in + strum-v2 | 1–2 | 0.03 | 0.00 | 0.03 | 0.00 | 0.02 | 0.88 | 0.33 |
+
+Song F1 per song; the last three columns are means over the four songs. The strumming hand keeps the rhythm; the fretting hand is the weak part. Song F1 runs above chord at stroke because a chord wrong on one string still sounds three right notes.
+
+- **The fretting ranking does not carry over.** v4+timing and v4+cue, the two strongest learned policies on isolated dev changes (91.9% and 89.4%), have the chord right at 31% and 36% of strokes; v5 (82.4% on dev) at 52%.
+- **Readiness on isolated changes does not predict readiness in songs.** Same policy seed, same 8 changes, each counted once: the share ready and staying ready within the song's window in evaluation (`rl_eval.py`, 4 ms, calibrated start; the nearest evaluation window at or below the song's) against the share on cue in songs (right by the next stroke, a laxer criterion; 2 ms; mean over strum-v2-ref seeds, three per fretting seed, one for v4+timing). Spearman −0.77 across the 11 policy seeds; 0.00 across the 88 pairs of seed and change. The seeds come from three versions, so this is no transfer rather than a reliable negative relation. v4+cue seed 42 goes from 69% to 19%, v5 seed 2 from 72% to 44%, v5 seed 1 from 26% to 67%. Songs differ from evaluation in the physics step (2 ms against 4 ms, which does not explain this on its own: 10 of 11 seeds score within 1.4 points on dev at 2 ms), in starting each change from the policy's own grip instead of the calibrated pose, in the change rate and, for policies told the time, in the deadline they are told.
+- **strum-v2 fails in songs** even with the scripted fretting hand, while strum-v2-ref, which also sees the plan preview, plays; both pass held-out tempos in isolation. The cause is open.
+- **strum-v3-ref** (the mute-press reward) keeps the rhythm slightly better than strum-v2-ref on three songs and worse on Stand By Me; it lands no mutes in evaluation.
 
 Videos (`rl_song.py --video`, replayed in the scripted player's scene): `outputs/demo-rl/`.
 

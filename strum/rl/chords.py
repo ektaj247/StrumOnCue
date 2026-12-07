@@ -18,8 +18,8 @@ ACTION_JOINTS = tuple(f'lh_{f}{j}' for j in ('J4', 'J3') for f in FINGERS)
 ACTION_TENDONS = tuple(f'lh_{f}J0' for f in FINGERS)
 MAX_FRET = 4          # highest fret any RL chord uses; goal is one-hot over 0..4 per string
 SPLITS = ('train', 'dev', 'heldout')
-# Chords never seen in v3-chordout training (compositional level 2). Each of their string-fret contacts and
-# finger assignments appears in at least two other chords.
+# Chords never seen in v3-chordout training (compositional level 2). Each of their finger-string-fret contacts
+# appears in at least one training chord (the index finger on C2 in only one).
 CHORD_OUT = ('Em7', 'Csus4', 'G', 'Dm')
 
 

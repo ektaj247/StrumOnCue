@@ -4,10 +4,11 @@
 |---|---|
 | [index.html](index.html) | The project page (GitHub Pages): song, chord and strum-pattern clips, results |
 | [experiment-plan-v3.md](experiment-plan-v3.md) | The compositional generalization levels, the v3 fretting conditions, the timing stage and strumming RL, with predictions |
-| [rl-levels.md](rl-levels.md) | Results by level, each prediction marked held or failed (made by `scripts/rl_morning.py`) |
-| [rl-results.md](rl-results.md) | RL results tables (made by `scripts/rl_results.py`) |
+| [rl-levels.md](rl-levels.md) | Results by level for v2 and v3, each prediction marked held or failed (made by `scripts/rl_morning.py`) |
+| [rl-results.md](rl-results.md) | RL results tables for v2 and v3 (made by `scripts/rl_results.py`) |
+| [rl-results-round4.md](rl-results-round4.md), [rl-results-round5.md](rl-results-round5.md) | The same tables for rounds 4 and 5 (v4, v4+timing, v4+cue, v5) |
 | [manipulation.md](manipulation.md) | How each part of the project relates to robot manipulation |
-| [experiment-design.md](experiment-design.md) | The RL experiment end to end: what runs on CARC, how results come back and how they are scored |
+| [experiment-design.md](experiment-design.md) | The RL experiment end to end: what runs on the cluster, how results come back and how they are scored |
 | [rl-fretting.md](rl-fretting.md) | The RL task for the fretting hand: observations, reward, checks and run log |
 | [rl-strumming.md](rl-strumming.md) | The RL task for the strumming hand: notes from contact, variants, checks and run log |
 | [rl-songs.md](rl-songs.md) | Both hands in one scene: songs scored by rhythm, chord and pitch |

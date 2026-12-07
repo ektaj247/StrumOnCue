@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH --job-name=strum-train
-#SBATCH --account=seita_1951
 #SBATCH --partition=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -11,6 +10,7 @@
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err
 
+# Set your Slurm allocation once per shell: export SBATCH_ACCOUNT=<account>
 # Train the strumming policy on the training (pattern, tempo) pairs, then score the last checkpoint on the training
 # and development pairs. Submit from the project root. Optional overrides:
 #   sbatch --export=ALL,ITERATIONS=20,NUM_ENVS=1024,RUN_NAME=smoke slurm/strum_train.sbatch

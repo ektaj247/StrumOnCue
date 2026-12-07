@@ -1,6 +1,6 @@
 # RL for the strumming hand
 
-**Status (2026-12-03).** Nine runs on CARC (strum, strum-residual and strum-residual-shift, seeds 42, 1 and 2, 2000 iterations), all scored. From scratch the policy never plays a note: the path-tracking reward is earned by resting where the path rests, and the short strokes risk the extra-note penalty, so it skips them. The residual policy plays held-out patterns and tempos at F1 0.995 to 0.999, closer to the beat than the script (4–5 ms against 11.5 ms); trained on a moved ukulele, it keeps playing (0.99, every mute) where the script drops to 0.79.
+**Summary.** From scratch, the first reward (`strum`) never plays a note: the path-tracking reward is earned by resting where the path rests, and the short strokes risk the extra-note penalty, so it skips them. `strum-v2`, also from scratch, with dense rewards for the stroke and an early end when the hand strays, plays held-out patterns and tempos at note F1 0.996 to 0.999 but never mutes. The residual policy plays them at 0.995 to 0.999, closer to the beat than the script (4–5 ms against 11.5 ms), and mutes; trained on a moved ukulele, it keeps playing (0.99, every mute) where an earlier version of the script drops to 0.79. In songs, `strum-v2` fails (song F1 0 to 0.03 with the scripted fretting hand) while `strum-v2-ref`, which also sees the plan preview, plays (0.82 to 0.87); the cause is open.
 
 ## The task
 
@@ -46,9 +46,9 @@ Residual variants replay with zero correction: the same F1 1.000.
 | Residual on swing and height only, under hidden shifts | 100 | F1 0.04–0.16 | worse than the script: the 16 full-range actions (wrist, fingers, stage) wreck every stroke |
 | Residual on every action, exploration 0.1, under hidden shifts | 100 | F1 0.94 at iteration 80, 99% of notes, mutes 5% | plays and adapts to the moved ukulele; mutes not yet |
 
-A strum gives no partial credit: the sweep (about 55 mm in 50 ms), its timing (±50 ms), its depth (2 mm into the strings) and the release must all line up, and touching the strings at the wrong time costs an extra-note penalty, so keeping away is the easy optimum. The from-scratch runs on CARC test whether 13 times more experience breaks through (prediction S5 in [experiment-plan-v3.md](experiment-plan-v3.md)).
+A strum gives no partial credit: the sweep (about 55 mm in 50 ms), its timing (±50 ms), its depth (2 mm into the strings) and the release must all line up, and touching the strings at the wrong time costs an extra-note penalty, so keeping away is the easy optimum. The from-scratch runs on the cluster test whether 13 times more experience breaks through (prediction S5 in [experiment-plan-v3.md](experiment-plan-v3.md)).
 
-## CARC runs (2026-12-03)
+## Cluster runs (2026-12-03)
 
 `strum`, whole motion learned from scratch, 2000 iterations, 4096 environments, seeds 42, 1, 2 (V100, 1 h 20 min each including evaluation):
 
@@ -102,6 +102,8 @@ Measured before the velocity lead moved into the action (replay F1 then 0.998 wi
 | 2 mm across (each way) | 0.998, 0/12 | 0.992 / 0.995, mutes 5% / 0% | 0.994 / 0.997, mutes 94% / 77% |
 | 1 mm toward the hand | 0.947 | 0.968 (0.964–0.975), 100% | 0.991, 100% |
 | 1 mm away from the hand | 0.791, 0/12 | 0.918 (0.867–0.952), 81% | 0.993, 100% |
+
+Script alone: measured before the velocity lead moved into the action, as above; not re-measured under shift.
 
 S4 half held: trained on a moved ukulele, the residual plays 0.993 with every mute at 1 mm away, where the script drops to 0.791. The other half failed: strum-residual, never trained on a shift, did not fall with the script (0.918, mutes 81%); its corrections already recover most of the loss. Moving across the strings is where shift training is needed: without it, mutes fail as in the script.
 

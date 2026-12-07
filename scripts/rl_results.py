@@ -1,4 +1,4 @@
-"""Turn rl_eval.py outputs into the tables for the slides, the report and the run log.
+"""Turn rl_eval.py outputs into the result tables for the run log.
 
     python scripts/rl_results.py outputs/rl-eval-*            # prints Markdown
     python scripts/rl_results.py outputs/rl-eval-* --markdown docs/rl-results.md --json outputs/rl-results.json

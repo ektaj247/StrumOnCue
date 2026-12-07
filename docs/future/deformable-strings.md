@@ -9,7 +9,7 @@ Status: researched 2026-11-21. Not part of the main project. Planned as the firs
 - **Native MuJoCo** can model a bendable string. MuJoCo Warp, the GPU simulator that mjlab trains with, cannot yet let a mesh fingertip touch a deformable ("flex") object, and the Shadow Hand's fingertips are meshes.
 - The most promising route keeps the current tools: build each string from short rigid pieces joined by springs, which MuJoCo Warp handles as ordinary bodies. Strong alternatives, all free, are Newton (rigid robot coupled to a cable solver) and Isaac Lab (cables, experimental).
 
-## Ranked for the long term (for the presentation's "next steps")
+## Ranked for the long term
 
 From most to least recommended. Only options worth building are listed.
 
@@ -67,7 +67,7 @@ Today's presses are 0.06–0.46 N per string (`experiments/hand_pose/README.md`,
 
 ## Options
 
-Every option below is free. Compute available: CARC A40 GPUs (used for run 1) and a local Windows machine.
+Every option below is free. Compute available: cluster A40 GPUs (used for run 1) and a local Windows machine.
 
 | | Option | Runs with mjlab (GPU RL)? | Effort | Strength | Main risks |
 |---|---|---|---|---|---|

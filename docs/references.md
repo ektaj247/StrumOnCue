@@ -39,7 +39,7 @@
 
 - [16] S. Kantarelis et al., "CHORDONOMICON: A dataset of 666,000 songs and their chord progressions," 2024. https://arxiv.org/abs/2410.22046
 
-## Added since the proposal (2026-11-21 to 2026-11-28)
+## Added 2026-11-21 to 2026-11-28
 
 Used for the human-like grip, barre chords, soft fingertips, the success rules, the RL ideas and the songs. What each gave the project, and whether it was read in full or from the abstract, is in [research/published-work.md](research/published-work.md), [research/chord-technique.md](research/chord-technique.md) and [research/ukulele-technique.md](research/ukulele-technique.md). Entries give only the details recorded there; where authors were not recorded, the identifier is given instead.
 

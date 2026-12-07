@@ -1,6 +1,6 @@
-"""Charts for the report, written as SVG (render to PNG with any browser).
+"""Result charts, written as SVG (render to PNG with any browser).
 
-    python scripts/report_figures.py [--rl outputs/rl-results.json] [--out docs/report/figures]
+    python scripts/report_figures.py [--rl outputs/rl-results.json] [--out outputs/figures]
 
 fig_arm_move.svg   chord changes that succeed, without and with an arm move: scripted player (songs, on cue)
                    and the learned policy (development changes, held), with 95% intervals for the policy
@@ -110,7 +110,7 @@ def chords_figure():
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--rl', type=Path, help='rl_results.py --json output')
-    a.add_argument('--out', type=Path, default=ROOT / 'docs/report/figures')
+    a.add_argument('--out', type=Path, default=ROOT / 'outputs/figures')
     a = a.parse_args()
     rl = RL_FALLBACK
     if a.rl:

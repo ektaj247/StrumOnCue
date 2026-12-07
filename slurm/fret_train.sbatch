@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH --job-name=fret-train
-#SBATCH --account=seita_1951
 #SBATCH --partition=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -11,6 +10,7 @@
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err
 
+# Set your Slurm allocation once per shell: export SBATCH_ACCOUNT=<account>
 # Train the chord-fretting policy on the training chord changes. Submit from the project root. Optional overrides:
 #   sbatch --export=ALL,ITERATIONS=20,NUM_ENVS=1024,RUN_NAME=smoke slurm/fret_train.sbatch
 #   VARIANT picks the experiment condition (strum/rl/env_cfg.py, VARIANTS; '+' combines); default v2:

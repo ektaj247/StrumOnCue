@@ -1,8 +1,8 @@
 # Benchmark v2
 
-Drafted 2026-11-29; its patterns, tempos and split are what strumming RL trains and tests on ([strum/strum_patterns.py](../strum/strum_patterns.py), [rl-strumming.md](rl-strumming.md)).
+Its patterns, tempos and split are what strumming RL trains and tests on ([strum/strum_patterns.py](../strum/strum_patterns.py), [rl-strumming.md](rl-strumming.md)).
 
-The first benchmark (`manifests/benchmark_v1.json`) has 4 chords, 3 patterns and 3 tempos. Since then the chord table was frozen at 28 chords and the demo songs brought five more patterns and five more tempos. On 2026-11-29 we decided to cover all strum patterns and tempos used in the demo, where feasible, plus patterns that add value, and three extra test factors: whether the arm placement moves in a change, look-ahead, and instrument shift. This is the proposal; the held-out chord changes are chosen separately, before any new change is run ([rl-fretting.md](rl-fretting.md)). Nothing here is in the RL task yet: patterns and tempo enter it with the timing stage ([experiment-design.md](experiment-design.md), section 7).
+The first benchmark (`manifests/benchmark_v1.json`) has 4 chords, 3 patterns and 3 tempos. Since then the chord table was frozen at 28 chords and the demo songs brought five more patterns and five more tempos. On 2026-11-29 we decided to cover all strum patterns and tempos used in the demo, where feasible, plus patterns that add value, and three extra test factors: whether the arm placement moves in a change, look-ahead, and instrument shift. This is the proposed design; the held-out chord changes are chosen separately, before any new change is run ([rl-fretting.md](rl-fretting.md)). Nothing here is in the RL task yet: patterns and tempo enter it with the timing stage ([experiment-design.md](experiment-design.md), section 7).
 
 ## What the fretting hand actually faces: the window
 
@@ -48,7 +48,7 @@ Scripted player on Riptide (8 bars): look-ahead 250 and 150 ms both 5 of 5 chang
 
 The five demo songs (hand-pose log, step 69) confirm the arm factor: every change without an arm move was on cue (75 of 75); of those with one, 23 of 112 at default settings.
 
-## Held-out design (proposal)
+## Held-out design (proposed)
 
 1. **Unseen chord changes** (chosen by structure, matched to training changes of the same kind; now also matched on arm move yes/no).
 2. **Unseen pattern × change combinations**, as v1's P3-into-F.
