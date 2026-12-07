@@ -88,7 +88,7 @@
     <h2>Plan, learn each hand alone, then combine</h2>
     <div class="cards three">
       <div class="card"><h3>1 · Plan</h3><p>A planner finds a working pose for every chord, checked in the physics simulation (MuJoCo) with real gravity and soft fingertips. The hand holds 28 chords for a full minute.</p></div>
-      <div class="card"><h3>2 · Learn each hand alone</h3><p>Each hand learns by reinforcement learning (PPO), with thousands of copies practising at once; each training is repeated three times. 66 chord changes are kept aside and tested only once, at the end.</p></div>
+      <div class="card"><h3>2 · Learn each hand alone</h3><p>Each hand learns by reinforcement learning (PPO), with thousands of copies practising at once; each training is repeated with three to five random seeds. 66 chord changes are kept aside and tested only once, at the end.</p></div>
       <div class="card"><h3>3 · Combine</h3><p>The two learned hands, which never trained together, play songs they never trained on.</p></div>
     </div>
     <div class="facts">
@@ -109,7 +109,7 @@
       <div class="text">
         <p class="lvl">Level 1 · Chord changes never practised</p>
         <h3>New orders are free</h3>
-        <p>Practised changes, new changes and the changes kept aside score the same in every version. The best fully learned hand gets <b>74%</b> of the kept-aside changes right, 33 points more than our first version. Starting from the planned pose and learning only small corrections (residual) gets 100%.</p>
+        <p>Practised changes, new changes and the changes kept aside score the same: a change succeeds or fails by the chord it ends on. In all 14 versions we tested, a new change scores within <b>0.6</b> points of what its final chord scores in practice. On the kept-aside changes, the versions shown here get 41% to <b>74%</b> right; later versions, also paid for the whole chord after a deadline, get <b>90%</b>. Starting from the planned pose and learning only small corrections (residual) gets 100%.</p>
         <p class="key"><b>v2</b> learned from scratch · <b>v3-assign</b> + each finger's target · <b>v3-full</b> + correct finger shape · <b>v3-residual</b> planned pose + small corrections</p>
       </div>
       <img src="media/figs/level1.png" alt="Chord changes that sound right for practised, new and kept-aside changes. v2: 41, 45, 41 percent. v3-assign: 62, 69, 64. v3-full: 73, 77, 74. v3-residual: 100, 100, 100." loading="lazy">
@@ -118,8 +118,8 @@
     <article class="result">
       <div class="text">
         <p class="lvl">Level 2 · Chords never seen</p>
-        <h3>Two new contacts compose, three do not</h3>
-        <p>Every finger position in these chords appears in chords the hand practised. Two-finger chords work (about <b>85%</b>). Three-finger chords fail: G <b>11%</b>, Dm <b>16%</b>. Yet G is just Em7 plus one finger. The hand fails when it must put three fingers down together in an arrangement it never practised.</p>
+        <h3>Placing the fingers composes; keeping the other strings clear does not</h3>
+        <p>Every finger position in these chords appears in chords the hand practised. Two-finger chords mostly work (about <b>85%</b>). G fails (<b>11%</b>), although it is just Em7 plus one practised finger position. A later version fails the same way (21%); there we measured why: the fingers still reach their places, but the hand touches a string that should ring. Dm (<b>16%</b>) is weak even when practised (50%), for the reason below. G is our one clean test of a new three-finger combination, so this rests on a single chord. The fix described below does not reach unseen chords either: retrained without them, it plays Dm in no training.</p>
       </div>
       <img src="media/figs/level2.png" alt="Changes into each unseen chord. Trained on them: Em7 100, Csus4 100, G 100, Dm 50 percent. Never saw them: Em7 85, Csus4 83, G 11, Dm 16. A chord chart under each chord shows where each finger presses; G adds the ring finger to Em7." loading="lazy">
     </article>
@@ -127,7 +127,7 @@
     <article class="result">
       <div class="text">
         <p class="lvl">What fixes the contact skill</p>
-        <h3>Telling helps; touch does not</h3>
+        <h3>Telling helps; touch adds little</h3>
         <p>One change at a time. Telling the hand which finger goes where helped most (<b>+24</b> points). A sense of touch added little, less than training twice as long. We had predicted touch would fix chords with poor contact; it did not. Starting from the planned pose reached 100%: every chord can be played, the hand just struggles to find the contact on its own.</p>
       </div>
       <img src="media/figs/conditions.png" alt="Unseen changes right per condition: residual 100 percent, v3-full 77, assign 69, posture 61, long 53, touch 52, shift 45, v2 45, touch plus shift 43." loading="lazy">
@@ -135,9 +135,19 @@
 
     <article class="result">
       <div class="text">
+        <p class="lvl">The main failure</p>
+        <h3>A near-miss that pays</h3>
+        <p>Rewards for reaching and touching let the hand settle just short of the string farthest from the palm whenever the middle finger must press it: A minor is learned in only 1 of 35 trainings. Paying for the whole chord once a deadline after each switch has passed lifts changes into these chords from <b>56%</b> to <b>81%</b> and teaches A minor in 4 of 5 trainings. Not told the time, the hand loses a different chord, E minor, in 3 of 5 trainings; told the time, in none of 3. Paying the same amount from the switch on, without a deadline, helps far less (<b>61%</b>), and we do not yet know why.</p>
+      </div>
+      <img src="media/figs/trap.png" alt="Chord changes that sound right, by version, with one dot per training. Middle finger on the G string: v4 56, v4 + outcome 61, v4 + timing 77, v4 + cue 81 percent. All other chords: 96, 95, 98, 92." loading="lazy">
+    </article>
+
+    <article class="result">
+      <div class="text">
         <p class="lvl">Level 3 · A change with a known deadline</p>
-        <h3>Knowing when does not make it faster</h3>
+        <h3>Rewarding the deadline helps; knowing it does not</h3>
         <p>We told the hand how long until the next strum. A second copy trained for the same extra time, without the deadline, did just as well. Without that control, extra training would have looked like a timing benefit.</p>
+        <p>What helps is the reward: paying for the whole chord once a deadline after each switch has passed makes changes faster. Within 144 ms, <b>23</b> points more changes are ready than without it. A copy given the same reward but not told the time does about as well. Being ready in time is still much harder than being right eventually: <b>62%</b> of changes are ready within 144 ms, against 92% that are right after 3 s.</p>
       </div>
       <img src="media/figs/timing.png" alt="Chords ready before the strum by the time available, 114 to 435 ms. The policy told the deadline and the control trained as long without it are within a point of each other; the residual is ready far more often." loading="lazy">
     </article>
@@ -145,19 +155,28 @@
     <article class="result">
       <div class="text">
         <p class="lvl">Level 4 · Strum patterns and tempos never practised</p>
-        <h3>From scratch it fails; with corrections, no gap</h3>
-        <p>Learned from scratch, the strumming hand never plays a note (F1 <b>0.003</b>): the reward paid for following a guide path, which mostly rests, so it skipped the risky strokes. With the planned stroke plus small learned corrections it plays new patterns and tempos almost perfectly: <b>0.997</b> at 138 beats per minute, faster than anything it trained on.</p>
+        <h3>Once it plays at all, no gap</h3>
+        <p>Our first strumming hand learned from scratch never played a note (F1 <b>0.003</b>): the reward paid for following a guide path, which mostly rests, so it skipped the risky strokes. Rewarding the sweep across the strings, and ending practice when the hand strays from the stroke, fixed it: learned from scratch, it now plays new patterns and tempos at <b>0.996</b> to <b>0.999</b>. The planned stroke plus small learned corrections does as well (<b>0.997</b> at 138 beats per minute, faster than anything it trained on) and is the only version that learns to mute the strings.</p>
       </div>
-      <img src="media/figs/strumming.png" alt="Note F1 on practised and unseen strum patterns and tempos. Learned from scratch: 0. Residual and residual trained on a moved ukulele: 0.995 to 0.999 everywhere, including unseen tempos 102 and 138 BPM." loading="lazy">
+      <img src="media/figs/strumming.png" alt="Note F1 on practised and unseen strum patterns and tempos. First reward, learned from scratch: 0. Residual and residual trained on a moved ukulele: 0.995 to 0.999 everywhere, including unseen tempos 102 and 138 BPM." loading="lazy">
     </article>
 
     <article class="result">
       <div class="text">
-        <p class="lvl">Level 5 · Whole songs, both hands</p>
-        <h3>Hands trained apart play together</h3>
-        <p>The two learned hands never trained together or on these songs. Song score (right string, pitch and time; 1 is perfect): <b>0.96</b> on average (0.90 to 0.99), close to the planned player (0.95 to 1.00). With our first fretting hand, 0.56 to 0.88. Hear the difference in the player above.</p>
+        <p class="lvl">Level 5 · Song excerpts, both hands</p>
+        <h3>Hands trained apart play together; fretting is the weak part</h3>
+        <p>The two learned hands never trained together or on these songs. With corrections on the planned motions, the song score (right string, pitch and time; 1 is perfect) is <b>0.96</b> on average (0.90 to 0.99), close to the planned player (0.95 to 1.00). With our first fretting hand, 0.56 to 0.88. Hear the difference in the player above.</p>
+        <p>With both hands learned without a planned motion underneath, the strumming keeps the rhythm, but the chord is right at only 31% to 52% of strokes (score 0.75 at best, on shorter excerpts).</p>
       </div>
       <img src="media/figs/songs.png" alt="Song score for the first 8 bars of four songs. Both hands learned: 0.99, 0.98, 0.98, 0.90. Planned player: 1.00, 0.98, 0.95, 0.95. First fretting version: 0.88, 0.66, 0.65, 0.56." loading="lazy">
+    </article>
+    <article class="result">
+      <div class="text">
+        <p class="lvl">Level 5 · Single changes against songs</p>
+        <h3>Ready on single changes is not ready in songs</h3>
+        <p>Each point is one trained fretting hand, on the same 8 chord changes. Across 11 hands, being ready in time on single changes does not predict being on cue in songs; if anything, the order reverses. In a song, each change starts from wherever the hand left off rather than from a clean pose, and chords change more often. The finer physics step used in songs does not explain it on its own.</p>
+      </div>
+      <img src="media/figs/level5.png" alt="Eleven trained fretting hands: ready in time on single chord changes against on cue in songs. The hands most often ready on single changes, v4 + cue and v4 + timing, fall well below the diagonal; some v5 hands lie above it." loading="lazy">
     </article>
   </div>
 </section>
@@ -167,12 +186,12 @@
     <p class="eyebrow">The answer so far</p>
     <h2>Combining known contacts is free; making new contact is not</h2>
     <ul class="lessons">
-      <li><b>Practise every grasp, not every transition.</b> New sequences of known contacts cost nothing, up to whole songs.</li>
-      <li><b>A new set of contacts needs practice.</b> Three fingers in a new arrangement did not compose from their parts.</li>
+      <li><b>Practise every grasp, not every transition.</b> New sequences of known contacts cost nothing when tested one change at a time.</li>
+      <li><b>A new set of contacts needs practice.</b> In our one clean test, known finger positions in a new combination landed, but the hand did not keep the other strings clear.</li>
       <li><b>Start near a working contact.</b> A planned pose plus learned corrections closed the gap for both hands.</li>
       <li><b>Give the goal, not more sensing.</b> Telling each finger where to go helped; touch did not.</li>
-      <li><b>Reward the contact, not the path.</b> Otherwise the robot may learn to avoid the risky part.</li>
-      <li><b>Train hands separately, combine later.</b> Two hands trained apart played songs together.</li>
+      <li><b>Pay for the whole result, on time.</b> Rewards for getting close let the hand settle for a near-miss, and a reward for following a path let it skip the strokes. Paying for the whole chord after a deadline worked far better than paying as much throughout.</li>
+      <li><b>Train hands separately, combine later, but test them together.</b> Two hands trained apart kept the rhythm in songs; timing on single changes did not predict timing in songs.</li>
     </ul>
   </div>
 </section>
@@ -181,7 +200,7 @@
   <div class="wrap narrow">
     <p class="eyebrow">Limits and next steps</p>
     <h2>What comes next</h2>
-    <p>Everything here is in simulation, with rigid strings and one hand model. The arm is placed by a planner, and it is the slow part of most chord changes. Next we want to find out why new three-finger chords fail, learn to strum without a planned stroke, and ask a bigger question: can the hand choose its own finger positions and pick melodies it never practised, on a guitar with a capo or with real, bendable strings?</p>
+    <p>Everything here is in simulation, with rigid strings and one hand model. The arm is placed by a planner, and it is the slow part of most chord changes. Next we want to find out why a hand that is ready on single changes is late in songs, whether keeping the other strings clear can be learned without practising every chord, and ask a bigger question: can the hand choose its own finger positions and pick melodies it never practised, on a guitar with a capo or with real, bendable strings?</p>
   </div>
 </section>
 
@@ -193,7 +212,7 @@
 cd StrumOnCue
 pip install -r requirements.txt
 python experiments/hand_pose/song_player.py riptide --video</code></pre>
-    <p>Training runs on a GPU cluster; the trained policies are in <code>outputs/rl-checkpoints/</code>. The run logs, results by level and the report draft are in <a href="https://github.com/ektaj247/StrumOnCue/tree/main/docs">docs/</a>.</p>
+    <p>Training runs on a GPU cluster; the trained policies are in <code>outputs/rl-checkpoints/</code>. The run logs and results by level are in <a href="https://github.com/ektaj247/StrumOnCue/tree/main/docs">docs/</a>.</p>
   </div>
 </section>
 

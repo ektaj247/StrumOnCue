@@ -1,8 +1,8 @@
 # RL for the fretting hand
 
-A PPO policy moves the fretting fingers from one chord to the next. CARC jobs and scoring: [experiment-design.md](experiment-design.md). Tables: [rl-results.md](rl-results.md). Next runs: [experiment-plan-v3.md](experiment-plan-v3.md).
+A PPO policy moves the fretting fingers from one chord to the next. cluster jobs and scoring: [experiment-design.md](experiment-design.md). Tables: [rl-results.md](rl-results.md). Next runs: [experiment-plan-v3.md](experiment-plan-v3.md).
 
-**Status (2026-12-03).** Held-out sound, run once, three seeds: v2 40.9%, v3-assign 63.7%, v3-full (assign + posture) 73.8%, v3-residual 100%. No condition scores worse on held-out changes than on training changes. Chords never practised: two-finger Em7 and Csus4 compose (85%, 83%), three-finger G and Dm do not (11%, 16%). A told strum deadline adds nothing over training longer. Results by level: [rl-levels.md](rl-levels.md); details in the run log.
+**Summary.** Held-out sound, run once: v2 40.9%, v3-assign 63.7%, v3-full (assign + posture) 73.8%, v4 80.9%, v4+timing 89.5%, v4+cue 90.0%, v5 83.7%, v3-residual 100% (three seeds; five for v4, v4+cue and v5). A change scores what its destination chord scores in training: all 14 policies within 0.6 points on dev and 0.4 on held-out. The main failure is a reward trap on chords that put the middle finger on the G string. The on-cue reward lifts changes into them from 56% (v4) to 81% (v4+cue, train + dev) and teaches A minor in 4 of 5 seeds; v4+cue loses E minor in 3 of 5 seeds, v4+timing in none of 3. Paying as much without a deadline (v4+outcome) lifts them only to 61%. Knowing the strum deadline adds nothing detectable over the same reward without it. Chords never practised: Em7 and Csus4 mostly compose; G does not (the hand touches a string that should ring), and Dm is weak even when trained on. Results by level for v2 and v3: [rl-levels.md](rl-levels.md); rounds 4 and 5: [rl-results-round4.md](rl-results-round4.md), [rl-results-round5.md](rl-results-round5.md); details in the run log.
 
 The fretting hand is a modified Shadow Hand: the upstream left hand with each finger's two outer joints (J1 and J2) coupled. Results are for that model.
 
@@ -22,7 +22,7 @@ The fretting hand is a modified Shadow Hand: the upstream left hand with each fi
 
 **Chord table** (`assets/rl_chords_v2.json`, made by `python -m strum.rl_table export`). For each chord: the calibrated start pose after settling for 1 s in native MuJoCo (all 26 still held, with no unwanted contact), the full holding command and where each fingertip pad sits.
 
-**Does the frozen scene run in MuJoCo Warp?** We checked before building the task (MuJoCo and MuJoCo Warp 3.8.1, as on CARC). C, G, Em, Dm7, E7 and Fmaj7 held for 2 s from their calibrated pose natively and in Warp, at 2 ms and at the RL's 4 ms step, with the same contacts in all three. Speed on a laptop RTX 4060: about 74,000 physics steps per second with 4096 copies.
+**Does the frozen scene run in MuJoCo Warp?** We checked before building the task (MuJoCo and MuJoCo Warp 3.8.1, as on the cluster). C, G, Em, Dm7, E7 and Fmaj7 held for 2 s from their calibrated pose natively and in Warp, at 2 ms and at the RL's 4 ms step, with the same contacts in all three. Speed on a laptop RTX 4060: about 74,000 physics steps per second with 4096 copies.
 
 ## Success rule
 
@@ -76,7 +76,7 @@ First setup: four chords (C, G, Am, F), frets 0 to 3, hand above the fretboard, 
 
 At the end of training (with exploration noise): chord correct 75.5% of the time, changes held 72.7%, clean 57.9%. The exploration noise rose from 0.50 to 3.10.
 
-Evaluation without noise, 256 rollouts per change (CARC job 14035653):
+Evaluation without noise, 256 rollouts per change (cluster job 14035653):
 
 | Change | Held | Clean | Median time to chord |
 |---|---:|---:|---:|
@@ -104,14 +104,14 @@ These were never run on the palm-down setup; they carry over into the human-like
 
 ### First runs on the human-like setup: seeds 42, 1 and 2 (2026-11-30, commit `c4e1cc9`)
 
-The first runs on the setup above. Run names `v2-s42`, `v2-s1`, `v2-s2` in W&B project `strum-on-cue`; checkpoints `logs/rsl_rl/strum_fret/2026-11-30_11-21-18_v2-s<seed>/model_2999.pt`, copied to the project's CARC storage (`/project2/seita_1951/`).
+The first runs on the setup above. Run names `v2-s42`, `v2-s1`, `v2-s2` in W&B project `strum-on-cue`; checkpoints `logs/rsl_rl/strum_fret/2026-11-30_11-21-18_v2-s<seed>/model_2999.pt`, copied to the cluster's project storage.
 
-**What broke before it ran** (found on CPU before the first CARC job, mjlab 1.4.0, MuJoCo Warp 3.8.1; both fixed in `c4e1cc9`):
+**What broke before it ran** (found on CPU before the first cluster job, mjlab 1.4.0, MuJoCo Warp 3.8.1; both fixed in `c4e1cc9`):
 
 1. *The policy could not reach 24 of the 26 chords.* The action mapped the coupled-distal tendon target onto 0 to 2.0, the range used for the palm-down hand. In the human-like grip 24 chords hold with a tendon command between 2.0 and 2.67, so even the calibrated command was clipped and the fingertips lifted 5 to 24 mm off the strings within 0.5 s. Self-check 1 failed for those 24 chords (Am and Dsus2 passed). Native MuJoCo at the RL's 4 ms step and implicitfast integrator held every chord tested, which ruled out the physics settings. Fix: `FretActionCfg.tendon_range` is now the tendon actuators' full control range, 0 to 3.1415. All 26 chords then held 100% of the time in self-check 1.
 2. *The batched evaluation crashed on its second batch.* A contact buffer was replaced by a new tensor inside `torch.inference_mode`, and the next batch's reset, outside it, could not write to it. Fix: the buffer is updated in place. Checked with a 66-change dev evaluation in four batches, the last one padded.
 
-**Smoke test** (CARC job 15124411, debug A40, 1024 environments, 20 iterations): self-check passed on the GPU, no NaN terminations, 1.22 s per iteration.
+**Smoke test** (cluster job 15124411, debug A40, 1024 environments, 20 iterations): self-check passed on the GPU, no NaN terminations, 1.22 s per iteration.
 
 **Training** (jobs 15131803, 15131805, 15131807; one V100 each, 4096 environments, 3000 iterations): 2 h 46 min, about 28,600 steps/s, 2.8 to 3.4 s per iteration. Self-check passed on the GPU in all three. No NaN terminations, no sensor overflow. The A40, A100 and L40S queues were full on 2026-11-30, so the runs used V100s; the GPU type changes speed, not the result.
 
@@ -119,7 +119,7 @@ Training-time metrics at the end, seed 42 (with exploration noise): chord correc
 
 **Development changes** (`rl_eval.py --split dev`, 66 changes never trained on, 256 rollouts each, no exploration noise):
 
-| Seed | CARC job | Held | Clean | Terminated early |
+| Seed | Job | Held | Clean | Terminated early |
 |---|---|---:|---:|---:|
 | 42 | 15143800 | 0.443 | 0.082 | 0 |
 | 1 | 15143801 | 0.451 | 0.106 | 0 |
@@ -132,7 +132,7 @@ Training-time metrics at the end, seed 42 (with exploration noise): chord correc
 
 ### Sound rule and training split, same three seeds (2026-12-01, commit `33df59d`)
 
-Six evaluations of the three checkpoints above (CARC jobs 15187325 to 15187330: dev and train for seeds 42, 1 and 2; 256 rollouts per change, no exploration noise), scored with the sound rule (`strum/sound_rule.py`, the main score) as well as the strict rule. Full tables in [rl-results.md](rl-results.md), made by `scripts/rl_results.py`. No early terminations, no sound-sensor overflow.
+Six evaluations of the three checkpoints above (cluster jobs 15187325 to 15187330: dev and train for seeds 42, 1 and 2; 256 rollouts per change, no exploration noise), scored with the sound rule (`strum/sound_rule.py`, the main score) as well as the strict rule. Full tables in [rl-results.md](rl-results.md), made by `scripts/rl_results.py`. No early terminations, no sound-sensor overflow.
 
 | Split | Changes | Sound | Held | Clean | Ready ≤ 0.221 s |
 |---|---:|---:|---:|---:|---:|
@@ -170,7 +170,7 @@ The learned policy is not hurt where the calibrated holds fail, likely because i
 
 ### v3 conditions, three seeds each (2026-12-02)
 
-Seven conditions from [experiment-plan-v3.md](experiment-plan-v3.md), each v2 plus one change, seeds 42, 1 and 2, 3000 iterations on CARC V100s (training jobs 15274699 to 15274719). v3-long continues each v2 run to 6000 iterations; its last checkpoint is `model_5998.pt`, because a resumed run counts on from iteration 2999. All 21 runs passed the self-check on the GPU and finished; no scoring job failed. Scored on dev (256 rollouts per change) and train (64), plus dev under a hidden 1 and 2 mm shift across the strings for touch, shift and touch+shift. Full tables in [rl-results.md](rl-results.md).
+Seven conditions from [experiment-plan-v3.md](experiment-plan-v3.md), each v2 plus one change, seeds 42, 1 and 2, 3000 iterations on cluster V100s (training jobs 15274699 to 15274719). v3-long continues each v2 run to 6000 iterations; its last checkpoint is `model_5998.pt`, because a resumed run counts on from iteration 2999. All 21 runs passed the self-check on the GPU and finished; no scoring job failed. Scored on dev (256 rollouts per change) and train (64), plus dev under a hidden 1 and 2 mm shift across the strings for touch, shift and touch+shift. Full tables in [rl-results.md](rl-results.md).
 
 | Condition | Dev sound | Dev 95% CI | Train sound | Train 95% CI | Dev, change from v2 | Seeds better than v2 | Dev, arm moves | Dev ready ≤ 0.221 s |
 |---|---:|---|---:|---|---:|---:|---:|---:|
@@ -201,7 +201,7 @@ Per-chord verdicts on the two failure kinds (plan predictions for assign, postur
 
 ### Held-out, run once (2026-12-03)
 
-v3-assign is the best learned condition on dev; v2 is the baseline, v3-residual the upper bound. Held-out split (66 changes, never used for any choice), 256 rollouts per change, three seeds, on the laptop (`rl_eval.py`, same code as CARC):
+v3-assign is the best learned condition on dev; v2 is the baseline, v3-residual the upper bound. Held-out split (66 changes, never used for any choice), 256 rollouts per change, three seeds, on the laptop (`rl_eval.py`, same code as on the cluster):
 
 | | Train | Dev | Held-out | Held-out vs v2, paired [95% interval] | Held-out, arm moves | Held-out ready ≤ 221 ms |
 |---|---:|---:|---:|---|---:|---:|
@@ -226,6 +226,8 @@ v3-full = `v3-assign+posture`; level 2 = the same trained without every change i
 | Out of any of the four | | 72–75% | 64–68% | −5 to −9 |
 
 The prediction (each chord within 15 points of v3-full) failed. The two-finger chords mostly compose from contacts seen in other chords; the three-finger chords fail in every seed, although G is Em7 plus the ring finger on E3. Leaving an unseen chord is nearly free. This is the project's first composition penalty: sequencing known contact sets costs nothing (level 1, songs), but a new set of three simultaneous contacts does not compose from its parts.
+
+Later evidence narrows this (round 5 results below): Dm puts the middle finger on the G string, which v4 misses even when trained on Dm (46%), so most of Dm's drop is that trap; for G, v4 still reaches its places but touches a string that should ring.
 
 ### Level 3: told the strum deadline (2026-12-03)
 
@@ -273,7 +275,7 @@ Exploratory: shifts and directions were not chosen before the runs, and the harm
 
 ## v3 conditions (2026-12-02)
 
-Built in `strum/rl` and selected with `VARIANT` in the CARC jobs ([experiment-plan-v3.md](experiment-plan-v3.md)):
+Built in `strum/rl` and selected with `VARIANT` in the cluster jobs ([experiment-plan-v3.md](experiment-plan-v3.md)):
 
 | Variant | Change |
 |---|---|
@@ -310,6 +312,49 @@ Round 4 (v4 runs, three seeds, 6000 iterations, dev sound rule): control v3-assi
 | `v3-cue` | Deadlines and the on-cue reward of v3-timing, but the policy is not told the time | Level 3 control: is v4+timing's gain the reward or knowing the deadline? (v4+cue against v4+timing) |
 
 Runs: `bash slurm/submit_v5.sh`. Checked locally (CPU): self-check passes for v5 (1 to 7) and v4+cue (1 to 6; 7 applies only with the time input); PPO runs for v5.
+
+### Round 4 and 5 results (2026-12-05)
+
+Three seeds per variant. Round 6 (below) adds seeds 3 and 4 for v4 and v4+cue and revises several of these numbers.
+
+Dev sound rule, mean ± s.d. over seeds (3; v5: 5): v4 84.0 ± 2.6, v4+timing 91.9 ± 5.9, v4+cue 94.1 ± 5.4, v5 82.4 ± 5.0. Intervals: 95% bootstrap, paired over the same changes, and where stated also resampling seeds.
+
+- **A reward trap.** Policies rewarded for reaching and touching (v2 to v4) fail the chords that put the middle finger on the G string, the farthest from the palm (10 of 26 chords; v4: 54% of changes into them, train + dev). A minor, one finger on that string, sounds in 1 of 30 such policies; Cmaj7, one finger on the near string, in all of them. For v3-full, success falls with the distance from the palm to the farthest pressed string (Spearman −0.79) more than with the number of fingers (−0.39). A hand short of the far string still collects the reach, clearance and posture rewards and most of the contact share.
+- **The on-cue reward removes it.** After the deadline the policy gets +2 per step while the chord is right and −2 while it is not. No episode ends early, so this equals +4 × chord right plus a constant the policy cannot change. v4+cue − v4, training changes: +37 points [24, 50] into middle-finger chords, −3 [−8, +4] into the rest; A minor 0% → 100% in every seed. Dev: +10.1 [5.1, 15.5], [2.2, 18.0] with seeds resampled; every v4+cue seed (88.1–98.7%) beats every v4 seed (81.1–86.2%). v4+timing − v4: +7.9 [3.2, 13.1], [−0.5, +15.6] with seeds resampled. Whether the deadline matters or only the larger weight on the whole chord is open.
+- **Knowing the deadline.** v4+cue − v4+timing: +2.2 [−6.9, +11.3] with seeds resampled. Nothing detectable.
+- **The cost.** In 2 of 3 v4+cue seeds E minor is lost entirely (the index finger never reaches A2); v4+cue leaves 2–7 chords half-learned against 10–12 for v4, but loses whole ones.
+- **Curriculum.** v4 − v3-assign+posture, both 6000 iterations: +2.1 [−0.2, +4.9].
+- **v5** (changes every 1.2–3.5 s, on-cue weight 4): dev 82.4%, below v4+timing; it is the best of these policies in songs ([rl-songs.md](rl-songs.md)).
+- **Level 2 with v4** (v4+chordout): Em7 75%, Csus4 95%, G 21%, Dm 17%; trained with them, v4 scores 100%, 100%, 100%, 46%. G unseen against G trained on: fingers reached 97% against 100%, weakest press 3.1 against 3.7 N, the hand on a string that should ring for 16% of the hold against 0%, stray-free holds 1% against 47%. Leaving an unseen chord: 82% against 79% on dev.
+
+## Round 6 (2026-12-05)
+
+Runs: `bash slurm/submit_v6.sh` (its header lists every job). New variant `v3-outcome`: chord bonus weight 7 instead of 3, no deadlines; v4+outcome gets the +4 for the whole chord that the on-cue reward gives, from the switch on.
+
+| Question | Runs | Written before the results |
+|---|---|---|
+| Does the destination still decide the score? | Held-out, once: v4, v4+cue, v4+timing (3 seeds), v5 (5) | Predicted from each destination's training mean: 80.0%, 95.6%, 89.8%, 83.6% |
+| Is the song gap the physics step? | Dev at 2 ms for every policy with song results | If 2 ms falls far below 4 ms for the policies that fail in songs, yes; if not, the next suspect is starting each change from the policy's own grip |
+| Does the on-cue fix reach unseen chords? | v4+cue+chordout (3 seeds) | Dm high and G low: the fix carries over and G's gap is composition. G high: G's failure was also the trap. Dm low: the fix is learned chord by chord |
+| How often is a whole chord lost? | v4 and v4+cue, seeds 3 and 4 | Rates over 5 seeds |
+| Is the deadline needed, or only the weight? | v4+outcome (3 seeds) | Middle finger on G about 0.9 and A minor about 1.0: the weight. Like v4: the deadline gating |
+
+### Round 6 results (2026-12-06)
+
+Raw output: [rl-summary-round6.txt](rl-summary-round6.txt) (`scripts/rl_round6_summary.py`). Intervals: 95% bootstrap, paired over the same changes, resampling seeds where stated.
+
+| Question | Result | Prediction |
+|---|---|---|
+| Does the destination still decide the score? | Held-out on the seeds trained when the prediction was written: v4 80.0%, v4+cue 95.5%, v4+timing 89.5%, v5 83.7%. With five seeds: v4 80.9%, v4+cue 90.0% | Held (each within 0.3 points) |
+| Is the song gap the physics step? | Dev at 2 ms against 4 ms: 10 of 11 policy seeds within 1.4 points; v5 seed 4 drops 7.1 | Not the physics step; next suspect: starting each change from the policy's own grip |
+| Does the on-cue fix reach unseen chords? | v4+cue+chordout: Dm 0% in every seed (94% trained on it); G 57% (21% for v4+chordout), still on an open string for 14% of the hold; in 2 of 3 seeds another unseen chord mostly lost | Dm low: the fix is learned chord by chord |
+| How often is a whole chord lost? | E minor on dev, per seed: v4+cue 0.00, 0.00, 0.79, 0.00, 0.99 (lost in 3 of 5); v4 never below 0.49; v4+timing keeps it in all 3 | Rates over 5 seeds |
+| Is the deadline needed, or only the weight? | v4+outcome: middle-finger chords 61% (+5.5 [−5.6, +16.6] over v4), below v4+cue (−20.6 [−35.1, −6.1]); A minor in 2 of 3 seeds | Like v4 on the trapped chords: the deadline matters, not only the weight |
+
+- **Five seeds.** Dev, mean ± s.d.: v4 84.8 ± 2.9, v4+cue 89.4 ± 7.7, v5 82.4 ± 5.0 (v4+timing 91.9 ± 5.9, three seeds). v4+cue − v4 on dev: +4.6 [−2.9, +12.6] with seeds resampled, within seed noise; on the first three seeds it was +10.1, and seeds 3 and 4 are the weakest.
+- **The trap fix holds on every split.** v4+cue − v4, changes into middle-finger chords, seeds and changes resampled: +26 [13, 40] train, +18 [2, 35] dev, +25 [9, 41] held-out. Other chords: −4 [−9, +1]. A minor is learned in 1 of 35 training runs without the deadline reward (v2 to v4); Cmaj7, one finger on the near string, in 33 of 35.
+- **The explanation is incomplete.** If a near-miss were simply paid too well against the whole chord, v4+outcome's larger chord bonus should have helped about as much as the on-cue reward. It did not, and why the timing of the reward matters is open.
+- **Level 3, readiness.** Ready within 144 ms on dev: v4+timing − v4 +23 points [12, 33]; v4+cue − v4 +16 [−0.4, +34], held-out +19 [3, 36]. v4+timing − v4+cue: +6 [−12, +25] ready, +2.5 [−7, +12] sound. Even v4+timing has only 62% of dev changes ready within 144 ms, against 92% that sound right after 3 s. The destination chord also predicts readiness within 144 ms, to within 1.6 points (v4, v4+cue, v4+timing, v5).
 
 ## Ideas from published work, not yet in
 

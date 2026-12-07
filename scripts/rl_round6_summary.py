@@ -18,7 +18,7 @@ for run in ("v4", "v4+cue", "v4+chordout", "v4+cue+chordout"):
         for r in csv.DictReader(open(f)):
             if r["target"] in ("Em7", "Csus4", "G", "Dm"): agg[r["target"]].append(float(r["sound_held"]))
     print(f"{run:17s}", {t: round(st.mean(v), 3) for t, v in sorted(agg.items())})
-print("\n== Em on dev, per seed (Ekta: v4+cue lost Em in 2 of 3 seeds)")
+print("\n== Em on dev, per seed (v4+cue lost Em in 2 of the first 3 seeds)")
 for run in ("v4", "v4+cue"):
     row = {}
     for f in glob.glob(f"outputs/rl-eval-dev-{run}-s*-*/results.csv"):

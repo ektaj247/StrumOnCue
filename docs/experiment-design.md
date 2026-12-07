@@ -1,6 +1,6 @@
-# RL experiment: design, running on CARC, and evaluation
+# RL experiment: design, running on a cluster, and evaluation
 
-How the RL experiment is defined, how it runs on CARC, how results come back and how they are scored. Task details are in [rl-fretting.md](rl-fretting.md); the strumming hand trains the same way with `slurm/strum_train.sbatch` ([rl-strumming.md](rl-strumming.md)).
+How the RL experiment is defined, how it runs on a Slurm GPU cluster, how results come back and how they are scored. Task details are in [rl-fretting.md](rl-fretting.md); the strumming hand trains the same way with `slurm/strum_train.sbatch` ([rl-strumming.md](rl-strumming.md)).
 
 ## 1. The experiment
 
@@ -18,13 +18,13 @@ A policy controls the fretting hand's fingers. It is given a target chord and mu
 | Reward | Reaching at two scales, unused fingers clear, correct contacts, a bonus for the whole chord clean, penalties for unwanted force and jerky actions | [rl-fretting.md](rl-fretting.md) |
 | Split | 518 training, 66 development, 66 held-out changes, matched by structure | [manifests/rl_split_v2.json](../manifests/rl_split_v2.json) |
 
-## 3. What goes to CARC
+## 3. What goes to the cluster
 
-CARC gets the code and the chord table through Git, and jobs start with Slurm.
+The cluster gets the code and the chord table through Git, and jobs start with Slurm.
 
 **Once:** clone with the submodule (the Shadow Hand model), create the Python environment with mjlab at `external/mjlab_hand/.venv` (the job scripts expect that path), log in to Weights & Biases (project `strum-on-cue`) and run `mkdir -p logs`.
 
-**Each run:** commit and push locally, `git pull` on CARC, then from the project root:
+**Each run:** commit and push locally, `git pull` on the cluster, then from the project root:
 
 ```bash
 # 20-iteration smoke test on the debug queue
@@ -52,9 +52,9 @@ Settings come in as environment variables (`NUM_ENVS`, `ITERATIONS`, `SEED`, `RU
 | What | Where | How |
 |---|---|---|
 | Training curves | W&B | browser, live |
-| Job output and errors | `logs/fret-train-<jobid>.out` and `.err` on CARC | `scp`, or read there |
+| Job output and errors | `logs/fret-train-<jobid>.out` and `.err` on the cluster | `scp`, or read there |
 | Checkpoints | `logs/rsl_rl/strum_fret/<run>/model_N.pt` | the final one of each run is copied to `outputs/rl-checkpoints/<run>/` and committed, for local scoring, songs and videos |
-| Evaluation | `outputs/rl-eval-<split>-<jobid>/summary.json` and `results.csv` | committed to Git (small); numbers go into the run log and the report |
+| Evaluation | `outputs/rl-eval-<split>-<jobid>/summary.json` and `results.csv` | committed to Git (small); numbers go into the run log |
 
 Curves to watch: `Metrics/chord/transition_success`, `Metrics/chord/clean_success`, `Metrics/chord/hold_success`, `Episode_Reward/chord_ok`, `Episode_Reward/unwanted` and `Episode_Metrics/substep_unwanted`. Training metrics come from the exploring policy, so they sit below what `rl_eval.py` reports for the same checkpoint.
 
@@ -69,16 +69,14 @@ Curves to watch: `Metrics/chord/transition_success`, `Metrics/chord/clean_succes
 
 **Tables.** `python scripts/rl_results.py outputs/rl-eval-* --markdown docs/rl-results.md --json outputs/rl-results.json` averages the seeds (± the spread between seeds) and splits every score by arm move, by number of moving fingers and by target chord, with the matched training changes beside the development and held-out ones.
 
-The next benchmark (patterns, tempos and test factors) is drafted in [benchmark-v2.md](benchmark-v2.md).
+The second benchmark (patterns, tempos and test factors), used by strumming RL: [benchmark-v2.md](benchmark-v2.md).
 
-## 7. Status and what is not in this round
+## 7. Status and what is not done
 
-Done for the human-like setup (2026-11-29 and 30): the RL scene uses the human-like grip with scripted arm placement; the frozen table is exported with frets up to 4; the 518 / 66 / 66 split is fixed; the Run 1 follow-up changes are in; evaluation scores the sound rule and ready time; three seeds are trained.
+Done: the RL scene uses the human-like grip with scripted arm placement and the frozen table (frets up to 4); the 518 / 66 / 66 split is fixed; evaluation scores the sound rule, the strict rule and ready time; fretting v2 to v5 (three seeds, five for v5), the timing stage, strumming (residual, v2, v3) and songs with both hands learned. Jobs per round: `slurm/submit_v4.sh`, `submit_v5.sh`, `submit_v6.sh`.
 
-Not in this round:
+Not done:
 
-- **Confirming final numbers in native MuJoCo**, which sees every contact (RL runs in MuJoCo Warp at 4 ms, calibration in native MuJoCo at 2 ms).
-- **A timing stage**, where the policy is given the deadline from the strum. Comparing goal formats (a timeline of upcoming notes against chord labels) and songs played by the learned hand both depend on it.
-- **Ideas from published work** ([research/published-work.md](research/published-work.md)).
-
-The demo songs are played by the scripted player.
+- **Confirming final numbers in native MuJoCo**, which sees every contact (fretting RL runs in MuJoCo Warp at 4 ms; the song scene runs at 2 ms).
+- **Comparing goal formats** (a timeline of upcoming notes against chord labels).
+- **The remaining ideas from published work** ([research/published-work.md](research/published-work.md)).

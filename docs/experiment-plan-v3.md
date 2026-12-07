@@ -8,11 +8,11 @@ Can a learned dexterous policy reach multi-finger contact configurations on time
 
 | Level | New at test time | Experiment | Status |
 |---|---|---|---|
-| 1 | Chord changes between practised chords | 518 / 66 / 66 split | Done. No gap for any condition; held-out sound v2 40.9%, v3-full 73.8%, v3-residual 100% |
-| 2 | Chords never seen: Em7, Csus4, G, Dm | v3-chordout: trained without them; each of their string–fret contacts and finger assignments appears in at least two training chords | Done. Em7 and Csus4 compose (85%, 83%); G and Dm do not (11%, 16%) |
-| 3 | Chord change × deadline | Timing stage (v3-timing): the fretting policy sees the time to the next strum | Done. No gain over a control trained as long without the deadline, in changes or in songs |
-| 4 | Rhythm × tempo | Strumming RL: held-out tempos 102 and 138, held-out pattern × tempo pairs | Done. Residual strumming: no gap (F1 0.995–0.999); from scratch: no notes |
-| 5 | Whole songs | Both learned hands together on the demo songs | Done. Song F1 0.90–0.99 (scripted player 0.95–1.00) |
+| 1 | Chord changes between practised chords | 518 / 66 / 66 split | Done. No gap for any of 14 policies (within 0.6 points of the destination prediction); held-out sound v2 40.9%, v3-full 73.8%, v4+cue 90.0%, v3-residual 100% |
+| 2 | Chords never seen: Em7, Csus4, G, Dm | v3-chordout: trained without them; each of their finger–string–fret contacts appears in at least one training chord | Done. v3-full: Em7 and Csus4 compose (85%, 83%); G and Dm do not (11%, 16%). v4: 75%, 95%, 21%, 17%. G's fingers reach their places but touch a string that should ring; Dm is weak even when trained on (v4: 46%) |
+| 3 | Chord change × deadline | Timing stage (v3-timing): the fretting policy sees the time to the next strum | Done. Knowing the deadline: no gain over a control trained as long (v3), nor over the same reward without it (v4+timing against v4+cue: +6 points [−12, +25] ready within 144 ms, +2.5 [−7, +12] sound; five seeds of v4+cue). Rewarding the chord after the deadline makes changes faster (v4+timing − v4: +23 points [12, 33] ready within 144 ms) and lifts middle-finger chords 56% → 81% (v4 → v4+cue) |
+| 4 | Rhythm × tempo | Strumming RL: held-out tempos 102 and 138, held-out pattern × tempo pairs | Done. No gap: residual F1 0.995–0.999; from scratch, strum-v1 plays no notes, strum-v2 (dense stroke rewards) 0.996–0.999 |
+| 5 | Song excerpts | Both learned hands together on the demo songs | Done. Residual hands, 8 bars: song F1 0.90–0.99 (scripted player 0.95–1.00). Full-command hands (v5, strum-v2-ref), shorter excerpts: 0.75, chord right at 52% of strokes (v4+cue 36%, v4+timing 31%); readiness on isolated changes does not predict readiness in songs |
 
 Every level reports two numbers side by side: success on the basic skills involved (holding each chord, single strokes) and on the new combination. Each prediction below is marked held or failed in [rl-levels.md](rl-levels.md).
 
@@ -87,6 +87,8 @@ The path term makes strum imitation plus task reward: the policy never sees the 
 | 1 mm toward the hand | 0.947 (112 extra notes) | 12/12 |
 | 1 mm away from the hand | 0.791 (35% missed) | 0/12 |
 
+Measured before the velocity lead moved into the action; not re-measured under shift.
+
 **Predictions:**
 
 | | Prediction |
@@ -101,4 +103,4 @@ Riptide is played at 160 BPM, above every training tempo, so in the songs (level
 
 ## Compute
 
-Local RTX 4060 (mjlab, 1024 environments): building, self-checks, short runs, evaluation and videos. CARC: the full three-seed runs.
+Local RTX 4060 (mjlab, 1024 environments): building, self-checks, short runs, evaluation and videos. Cluster: the full three-seed runs.

@@ -4,7 +4,7 @@ const VERSIONS = {
   both: { label: 'Both hands learned', text: 'Both hands learned (planned pose or stroke plus learned corrections), trained separately and never on this song. An excerpt.' },
   residual: { label: 'Learned fretting', text: 'Fretting hand learned (planned pose plus learned corrections); strumming planned. An excerpt.' },
   v2: { label: 'First learned fretting', text: 'Our first fretting hand, learned from scratch; strumming planned. It gets some chords wrong. An excerpt.' },
-  scratch: { label: 'Strumming learned from scratch', text: 'Strumming hand learned from scratch: it found a reward loophole and skips the strokes. An excerpt.' },
+  scratch: { label: 'First strumming learned from scratch', text: 'Our first strumming hand learned from scratch: it found a reward loophole and skips the strokes. An excerpt.' },
 };
 
 const SONGS = [

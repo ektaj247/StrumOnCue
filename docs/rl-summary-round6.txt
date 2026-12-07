@@ -29,6 +29,6 @@ v4+cue            {'Csus4': 0.989, 'Dm': 0.94, 'Em7': 1.0, 'G': 1.0}
 v4+chordout       {'Csus4': 0.951, 'Dm': 0.165, 'Em7': 0.749, 'G': 0.209}
 v4+cue+chordout   {'Csus4': 0.746, 'Dm': 0.0, 'Em7': 0.672, 'G': 0.565}
 
-== Em on dev, per seed (Ekta: v4+cue lost Em in 2 of 3 seeds)
+== Em on dev, per seed (v4+cue lost Em in 2 of the first 3 seeds)
 v4      {'1': 0.85, '2': 0.77, '3': 0.55, '4': 0.49, '42': 1.0}
 v4+cue  {'1': 0.0, '2': 0.0, '3': 0.79, '4': 0.0, '42': 0.99}
